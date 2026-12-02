@@ -1,6 +1,6 @@
 # Weiherer Straße 111: Umbau zu 7 Wohnungen
 
-* `umbau_rundgang.html`: begehbares 3D-Modell (Bestand, Umbau A Außentreppe, Umbau B Innentreppe umschaltbar). Braucht Internet für three.js.
+* `umbau_rundgang.html`: begehbares 3D-Modell (Bestand, Umbau A Außentreppe, Umbau B Innentreppe umschaltbar). Eigenständige Datei, three.js ist eingebettet, läuft ohne Internet.
 * `variante_innentreppe.md`: Variante B mit innenliegendem Treppenhaus, Vergleich mit A.
 * `bestand.html`: korrigierter Bestandsrundgang (Gelände +0,41, Hauseingangstreppe 10 Steigungen).
 * `plaene/`: Grundrisse EG, OG, DG (Bestand, Umbau) und Schnitte A-A, B-B als SVG.
