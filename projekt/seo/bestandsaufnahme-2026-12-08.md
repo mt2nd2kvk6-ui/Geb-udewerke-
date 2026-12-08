@@ -97,6 +97,15 @@ CLS überall 0. Kein seitliches Scrollen bei 390 px auf allen Seiten.
 
 Den Meisterbrief aufzunehmen ergibt Sinn, er ist ein starkes Vertrauenssignal. Er steht jetzt als „Meisterbrief im Team“ auf Preisrahmen, Über uns und in der Beschreibung der Metallarbeiten. Das Wort „Meisterbetrieb“ sollte erst verwendet werden, wenn der Betrieb mit diesem Meister in der Handwerksrolle eingetragen ist. [PRÜFEN: Eintrag in der Handwerksrolle]
 
+## Nachprüfung am Nachmittag (08.12.2026)
+
+- **Hausmeisterservice:** URL-Prüfung weiter „URL ist Google nicht bekannt“. Maßnahme bleibt Priorität 1: Indexierung in der Search Console beantragen.
+- **Preisseite:** indexiert, zuletzt gecrawlt am 03.11.2026. Google zeigt also noch die alten Festpreise. Nach dem Hochladen Indexierung beantragen, sonst stehen bis zum nächsten Crawl alte Preise in den Suchergebnissen.
+- **Treppenhausreinigung, Entrümpelung:** indexiert (zuletzt gecrawlt 01.11.2026), Navigationspfade und Bewertungssterne als Rich Results erkannt.
+- **Google Analytics 4:** In OpenSEO ist weiterhin kein Google-Konto für Analytics verbunden (keine Property sichtbar). Verbinden unter Projekt, Einstellungen, Integrationen.
+- **PageSpeed Insights:** Die öffentliche Schnittstelle war am 08.12. ausgelastet (Tageslimit). Gemessen wurde lokal mit Lighthouse 12.8, Ergebnisse für die drei Entwürfe stehen in `projekt/entwuerfe/2026-12/LIESMICH.md`.
+- **Entwürfe und SEO:** Alle drei Gestaltungsentwürfe übernehmen Titel, Beschreibungen, Überschriften, Texte und Strukturdaten unverändert aus `website/`. Die Wahl des Entwurfs ändert an der Suchmaschinenoptimierung nichts. Die Startseite hat je nach Entwurf 3.096 bis 3.148 Wörter (Minimum 1.000).
+
 ## Nicht erreichbare Quellen
 
 - Seobility: Credits aufgebraucht bis 17.12.2026.

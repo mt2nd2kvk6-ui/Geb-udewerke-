@@ -421,4 +421,35 @@
       });
     });
   }
+  /* ---------- Ortsschild (Gestaltungsentwurf C): Ort wählen, Schild, Antwort und WhatsApp-Text passen sich an.
+     Ohne JavaScript bleibt das Schild auf Bruchsal stehen, die Auswahl schadet nicht. ---------- */
+  var ortswahl = $('[data-ortswahl]');
+  if (ortswahl) {
+    var ortFeld = $('select', ortswahl), ortName = $('[data-ort-name]', ortswahl), ortKreis = $('[data-ort-kreis]', ortswahl);
+    var ortAntwort = $('[data-ort-antwort]', ortswahl), ortWa = $('[data-ort-wa]', ortswahl);
+    var ruhigOrt = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ortSetzen = function (ort, kreis) {
+      ortName.textContent = ort || 'Ihr Ort';
+      ortName.setAttribute('data-lang', ort.length > 15 ? 'xl' : ort.length > 10 ? 'l' : '');
+      ortKreis.textContent = ort ? kreis : 'weiter weg?';
+      ortAntwort.textContent = ort ? ort + ' liegt in unserem Einsatzgebiet. Die Anfahrt ist im Preis enthalten.'
+        : 'Ihr Objekt liegt außerhalb? Fragen Sie kurz nach, dann sagen wir Ihnen, ob es passt.';
+      if (ortWa) ortWa.href = 'https://api.whatsapp.com/send?phone=491637221790&text=' +
+        encodeURIComponent('Hallo Gebäudewerke, ich habe eine Anfrage zu einem Objekt' + (ort ? ' in ' + ort : '') + '.');
+    };
+    ortFeld.addEventListener('change', function () {
+      var o = ortFeld.options[ortFeld.selectedIndex], ort = o.value, kreis = o.getAttribute('data-kreis') || '';
+      if (ruhigOrt || !ortName.animate) { ortSetzen(ort, kreis); return; }
+      var teile = [ortName, ortKreis], weg = { duration: 140, easing: 'ease-in', fill: 'forwards' };
+      var a = teile.map(function (t) { return t.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-40%)', opacity: 0 }], weg); });
+      a[0].onfinish = function () {
+        ortSetzen(ort, kreis);
+        teile.forEach(function (t, i) {
+          t.animate([{ transform: 'translateY(45%)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+            { duration: 240, delay: i * 40, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
+        });
+      };
+      if (window.gwEreignis) window.gwEreignis('ort_gewaehlt', { ort: ort || 'anderer' });
+    });
+  }
 })();

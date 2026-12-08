@@ -55,7 +55,7 @@ for von, s in inhalte.items():
 # Relaunch 12/2026: Ankertexte mit Hauptkeyword zeigen nur auf ihre Seite (projekt/seo/keyword-map.md),
 # auch in der Form „… in Bruchsal“ / „… für Bruchsal“ / „… aus Bruchsal“.
 import json
-KW = json.load(open(os.path.join(os.path.dirname(WEB), 'projekt', 'seo', 'hauptkeywords.json'), encoding='utf-8'))
+KW = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'projekt', 'seo', 'hauptkeywords.json'), encoding='utf-8'))
 KW_ZIEL = {k: '/' + (s_ if s_ != 'index.html' else '') for s_, k in KW.items() if not s_.startswith('ratgeber/') and k.endswith('Bruchsal') and s_ != 'index.html'}
 KW_ZIEL['Hausmeister Bruchsal'] = '/hausmeisterservice.html'
 KW_ZIEL['Hausmeisterservice Preise'] = '/preise.html'

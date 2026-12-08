@@ -2,7 +2,7 @@
 """Setzt Title/Description/H1/Textstellen aus projekt/seo/meta_2026.py in die Seiten ein.
 Ersetzt jeweils alle Kopien (title, og:title, twitter:title, JSON-LD name/headline/description)."""
 import html, json, os, re, sys
-BASIS = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); WEB = os.path.join(BASIS, 'website')
+BASIS = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); WEB = os.environ.get('GW_WEB') or os.path.join(BASIS, 'website')
 sys.path.insert(0, os.path.join(BASIS, 'projekt', 'seo')); from meta_2026 import SPEC
 def attr(t): return html.escape(t, quote=True).replace('&#x27;', "'")
 def js(t): return json.dumps(t, ensure_ascii=False)[1:-1]

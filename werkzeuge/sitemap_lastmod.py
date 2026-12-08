@@ -17,7 +17,7 @@ Aufruf: python3 werkzeuge/sitemap_lastmod.py [--live JJJJ-MM-TT] [--pruefen]"""
 import datetime, glob, html, os, re, subprocess, sys
 
 BASIS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WEB = os.path.join(BASIS, 'website')
+WEB = os.environ.get('GW_WEB') or os.path.join(BASIS, 'website')
 LIVE = sys.argv[sys.argv.index('--live') + 1] if '--live' in sys.argv else datetime.date.today().isoformat()
 PRUEFEN = '--pruefen' in sys.argv
 STAND_1611 = '0638e7d'          # letzter Live-Stand vor dem Relaunch

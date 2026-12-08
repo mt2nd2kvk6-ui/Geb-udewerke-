@@ -1,0 +1,151 @@
+/* Gebäudewerke, Entwurf B „Ordner“ (12/2026)
+   IDEE: das Ordnerregal der Hausverwaltung. Jede Leistung ist ein Ordnerrücken mit Rückenschild und Griffloch,
+   wer klickt, zieht den Ordner heraus. Unterseiten wirken wie abgeheftete Blätter: weiß, mit Linien, gelocht.
+   SCHRIFT: Vollkorn 600 für Überschriften und Zahlen (Versalziffern), Atkinson Hyperlegible Next für Text und Bedienung.
+   FARBE: weißes Papier, Tinte in Dunkelblau, Ordnerfarben nur im Regal und als Registerfarbe.
+   BEWEGUNG: Beim Laden zieht jemand den ersten Ordner ein Stück heraus. Seitenwechsel blättern kurz nach links.
+   Vorladen (liest werkzeuge/layout_anwenden.py):
+   @preload assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2
+   @preload assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2
+   @preload assets/fonts/vollkorn-latin-600-normal.woff2 */
+
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("{{BASIS}}assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:optional}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("{{BASIS}}assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:optional}
+@font-face{font-family:"Vollkorn";src:url("{{BASIS}}assets/fonts/vollkorn-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:optional}
+
+/* @basis */
+
+:root{
+  --werkblau:#14305A;--werkblau-2:#1E4178;--tinte:#1D2630;--schiefer:#4F5A66;
+  --beton:#F3F4F5;--linie:#D6DBE0;--rand-feld:#7E8994;--gelb:#E9B10C;--gold:#9C7400;
+  --wa:#1C7C47;--wa-2:#176A3C;
+  --font:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Vollkorn",Georgia,"Times New Roman",serif;--schmal:var(--serif);
+  /* Ordnerfarben */
+  --o-blau:#2D5592;--o-hellblau:#5E89B6;--o-grau:#6E7883;--o-weiss:#ECEEF0;--o-gruen:#2F7A4D;
+  --o-eis:#9FB9CF;--o-orange:#C9622B;--o-gelb:#E2B020;--o-rot:#A83A2E;--o-schwarz:#2B3036;
+  --kurve:cubic-bezier(.2,.7,.2,1);
+}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.24s ease-in both blatt-weg}
+::view-transition-new(root){animation:.34s var(--kurve) both blatt-her}
+@keyframes blatt-weg{to{opacity:0;transform:translateX(-18px)}}
+@keyframes blatt-her{from{opacity:0;transform:translateX(18px)}}
+
+body{font-size:18px;line-height:1.62;letter-spacing:.005em}
+h1,h2,h3,.pseudo-h2,.pseudo-h3,.blatt__titel,.riesennummer,.ablauf__nr,.heute-gross,.heute-grad b{font-family:var(--serif);font-weight:600;font-variant-numeric:lining-nums}
+h1{font-size:clamp(34px,4.3vw,56px);line-height:1.08;letter-spacing:-.01em}
+h2,.pseudo-h2{font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-.005em}
+h3,.pseudo-h3{font-size:clamp(20px,1.5vw,22px);line-height:1.25}
+h4,.pseudo-h4,.nav__link,.btn,.kopf__tel,.leistung a,.faq summary,.siegel__name{font-family:var(--font);font-weight:700}
+.faq summary{font-weight:700;font-size:clamp(17px,1.3vw,19px)}
+/* Atkinson zeichnet die Null mit Schrägstrich. Nummern zum Wählen und Preise deshalb in Vollkorn mit Versalziffern */
+.kopf__tel,.btn__gross,.preistabelle .preis,.anfrage__tel b,.kopfbeleg__preis,.kontakt-daten dd a[href^="tel"],.kontakt dd a[href^="tel"]{font-family:var(--serif);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.btn{border-radius:4px}
+.feld input,.feld textarea,.feld select,.themen .thema,.fuer button,.laufband__pfeil,.menue-knopf,.cookie-banner__knopf{border-radius:4px}
+.nav__link[aria-current]::after{background:var(--werkblau);height:2px}
+.nav__unter{border-top:2px solid var(--werkblau);box-shadow:0 10px 24px rgba(20,48,90,.1)}
+
+/* ---------- Startseite: das Regal ---------- */
+.hero--ordner{background:#fff;padding-block:clamp(36px,5vw,72px) 0;overflow:hidden}
+.ordner-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.ordner-text{align-self:center;padding-bottom:clamp(36px,5vw,72px)}
+.h1-ort{font-family:var(--font);font-size:clamp(17px,1.3vw,19px);line-height:1.4;font-weight:700;letter-spacing:0;color:var(--schiefer);margin:0 0 1rem;max-width:28em}
+.h1-claim{margin:0;font-family:var(--serif);font-size:clamp(46px,6vw,86px);line-height:1;font-weight:600;letter-spacing:-.018em;color:var(--werkblau);text-wrap:balance;max-width:8.5em}
+.hero--ordner .intro{font-size:clamp(18px,1.35vw,20px);color:var(--schiefer);max-width:30em;margin:1.3rem 0 0}
+.hero__vertrauen{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;padding:0;margin:20px 0 0;font-size:15.5px;color:var(--schiefer)}
+.hero__vertrauen li{margin:0}
+.hero__vertrauen strong{color:var(--werkblau)}
+.hero__vertrauen a{display:inline-flex;align-items:center;gap:9px;font-weight:700}
+.cta .btn--rand{background:#fff}
+
+.regal{position:relative;padding:0 6px}
+.regal ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(3px,.4vw,6px);align-items:end;height:clamp(300px,31vw,420px)}
+.regal li{margin:0;height:100%;display:flex;align-items:flex-end}
+/* Regalboden */
+.regal::after{content:"";display:block;height:16px;margin:0 -6px;background:#C9CED3;border-top:3px solid #B3B9C0;box-shadow:0 10px 0 #E7EAED}
+.ordner{--f:var(--o-blau);--schrift:#14202C;position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:12% 12% 0;background:var(--f);color:var(--schrift);text-decoration:none;
+  border-radius:3px 3px 0 0;box-shadow:inset 2px 0 0 rgba(255,255,255,.18),inset -2px 0 0 rgba(0,0,0,.14);transition:transform .28s var(--kurve)}
+.ordner:hover,.ordner:focus-visible{transform:translateY(-16px)}
+.ordner:focus-visible{outline:3px solid var(--werkblau);outline-offset:3px}
+.ordner__schild{flex:0 0 58%;width:100%;display:flex;align-items:center;justify-content:center;background:#FBFBF9;border:1px solid rgba(0,0,0,.12);padding:8px 0}
+.ordner__schild span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:clamp(13px,1.05vw,15.5px);line-height:1.1;white-space:nowrap;letter-spacing:.01em}
+.ordner__loch{margin-top:auto;margin-bottom:26%;width:min(70%,30px);aspect-ratio:1;border-radius:50%;background:#1A1F25;box-shadow:0 0 0 3px #DDE1E5,0 0 0 4px rgba(0,0,0,.25)}
+.ordner--vor{animation:herausziehen .5s var(--kurve) .7s both}
+.ordner--vor:hover,.ordner--vor:focus-visible{transform:translateY(-16px)}
+@keyframes herausziehen{from{transform:none}to{transform:translateY(-16px)}}
+.regal li:nth-child(1) .ordner{--f:var(--o-blau)}
+.regal li:nth-child(2) .ordner{--f:var(--o-hellblau)}
+.regal li:nth-child(3) .ordner{--f:var(--o-grau)}
+.regal li:nth-child(4) .ordner{--f:var(--o-weiss);box-shadow:inset 0 0 0 1px #C5CBD1}
+.regal li:nth-child(5) .ordner{--f:var(--o-gruen)}
+.regal li:nth-child(6) .ordner{--f:var(--o-eis)}
+.regal li:nth-child(7) .ordner{--f:var(--o-orange)}
+.regal li:nth-child(8) .ordner{--f:var(--o-gelb)}
+.regal li:nth-child(9) .ordner{--f:var(--o-rot)}
+.regal li:nth-child(10) .ordner{--f:var(--o-schwarz)}
+.regal__notiz{margin:14px 0 0;font-size:15.5px;color:var(--schiefer)}
+
+/* ---------- Seiten wie abgeheftete Blätter ---------- */
+.abschnitt,.abschnitt--kalk,.bewertungen,.abschnitt.bewertungen,.stimme{background:#fff}
+.abschnitt+.abschnitt,.abschnitt+.stimme,.stimme+.abschnitt,.vertrauen+.abschnitt,.abschnitt+.cta-band{border-top:1px solid var(--linie)}
+.abschnitt--kalk{background:#fff;box-shadow:inset 0 3px 0 var(--werkblau)}
+.seitenkopf{background:#fff;border-bottom:3px solid var(--werkblau)}
+.vertrauen{border-bottom:1px solid var(--linie)}
+.pruefliste,.kosten,.inhalt-verzeichnis,.lage,.leistung--info,.einsatz{background:var(--beton)}
+.abschnitt--kalk .pruefliste,.abschnitt--kalk .kosten{background:var(--beton)}
+.pruefliste li::before,.kosten li::before,.haken li::before{background-color:#fff;border:2px solid var(--werkblau);border-radius:2px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314305A' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")}
+.bewertung figure,.abschnitt.bewertungen:not(.abschnitt--kalk) .bewertung figure{background:#fff;border:1px solid var(--linie)}
+.stimme__karte{border-left:3px solid var(--werkblau)}
+.stimme blockquote p{font-family:var(--serif);font-weight:600}
+
+/* Steckbrief als gelochtes Blatt */
+.datenblatt{border:1px solid #C9D0D7;padding:26px 26px 14px 54px;background:#fff;box-shadow:3px 3px 0 #E4E8EC}
+.datenblatt::before,.datenblatt::after{content:"";position:absolute;left:18px;width:16px;height:16px;border-radius:50%;background:#F1F3F5;box-shadow:inset 1px 1px 2px rgba(0,0,0,.22)}
+.datenblatt::before{top:28%}.datenblatt::after{top:68%}
+.datenblatt__titel{font-family:var(--serif);font-size:22px}
+.datenblatt dl>div{border-top:1px solid var(--linie)}
+
+.preistabelle thead th{background:#fff;color:var(--werkblau);border-bottom:2px solid var(--werkblau);font-size:15px}
+.preistabelle .preis{font-weight:700}
+.tabellen-rahmen{border-color:#C9D0D7}
+.formular{border-color:#C9D0D7;box-shadow:3px 3px 0 #E4E8EC}
+
+/* Ablauf: Ziffern groß in Vollkorn */
+.ablauf__nr{font-size:clamp(52px,5.2vw,72px);color:var(--werkblau)}
+.ablauf li{border-top:1px solid var(--werkblau)}
+
+/* Register: Reiter wie bei Trennblättern */
+.register{gap:4px;border-bottom:2px solid var(--werkblau)}
+.register button{border-radius:6px 6px 0 0;background:var(--beton);padding:12px 16px 10px;border:1px solid var(--linie);border-bottom:0}
+.register button::before{width:12px;height:12px;border-radius:2px}
+.register button[aria-selected="true"]{background:#fff;border-color:var(--werkblau);box-shadow:inset 0 3px 0 var(--farbe)}
+.register button[aria-selected="true"]::after{background:#fff;height:2px;bottom:-2px}
+.blatt{border-top:1px solid var(--linie)}
+
+/* Kontaktblock und Fuß */
+.cta-band,.kontakt{background:var(--werkblau)}
+.riesennummer{font-family:var(--serif);font-weight:600;letter-spacing:0}
+.fuss{background:var(--beton);color:var(--schiefer);border-top:3px solid var(--werkblau)}
+.fuss a,.fuss__titel,.fuss__siegel-titel{color:var(--werkblau)}
+.fuss__titel{font-family:var(--serif);font-size:19px}
+.fuss__logo img{content:url("{{BASIS}}assets/img/logo-quer.svg")}
+.fuss__siegel,.fuss__unten{border-top-color:var(--linie)}
+.fuss__google .sterne svg{color:var(--gold)}
+.fuss :focus-visible{outline-color:var(--werkblau)}
+
+@media (max-width:1023px){
+  .ordner-raster{grid-template-columns:minmax(0,1fr);gap:8px}
+  .ordner-text{padding-bottom:20px}
+  .regal ul{height:clamp(220px,58vw,320px)}
+}
+@media (max-width:640px){
+  .h1-claim{font-size:clamp(42px,12vw,54px)}
+  .regal ul{gap:3px}
+  .ordner{padding:10% 9% 0}
+  .ordner__schild span{font-size:12.5px}
+  .ordner__loch{width:62%}
+  .hero__vertrauen li:not(:first-child){display:none}
+  .datenblatt{padding-left:46px}
+  .datenblatt::before,.datenblatt::after{left:14px}
+}

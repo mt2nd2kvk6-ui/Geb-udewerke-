@@ -1,0 +1,141 @@
+/* Gebäudewerke, Entwurf A „Hausnummer“ (12/2026)
+   IDEE: das blaue Emailleschild mit weißem Rand, wie es an jedem Haus in Bruchsal hängt.
+   Auf der Startseite trägt es die Telefonnummer, auf den Unterseiten rahmt es Kontakt und Steckbrief.
+   SCHRIFT: Signika (für Leitsysteme gezeichnet), 400 Text, 600 Bedienung, 700 Überschriften und Ziffern.
+   FARBE: Emailleblau trägt, Fassadengrau als Wechselgrund, Gelb nur für Fokus auf dunklem Grund.
+   BEWEGUNG: einmal beim Laden wird das Schild angeschraubt, sonst nur Rückmeldung auf Handlungen.
+   Vorladen (liest werkzeuge/layout_anwenden.py):
+   @preload assets/fonts/signika-latin-400-normal.woff2
+   @preload assets/fonts/signika-latin-700-normal.woff2
+   @preload assets/fonts/signika-latin-600-normal.woff2 */
+
+@font-face{font-family:"Signika";src:url("{{BASIS}}assets/fonts/signika-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:optional}
+@font-face{font-family:"Signika";src:url("{{BASIS}}assets/fonts/signika-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:optional}
+@font-face{font-family:"Signika";src:url("{{BASIS}}assets/fonts/signika-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:optional}
+
+/* @basis */
+
+:root{
+  --werkblau:#0E2C50;--werkblau-2:#173A66;--emaille:#1E4383;--emaille-2:#16346A;
+  --tinte:#17212C;--schiefer:#4A5563;--beton:#EDEFEE;--fassade:#E4E7E6;--linie:#D2D8DD;--rand-feld:#7B8794;
+  --gelb:#FFC20E;--gold:#A87A00;--wa:#1C7C47;--wa-2:#176A3C;
+  --font:"Signika",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--schmal:var(--font);
+  --kurve:cubic-bezier(.2,.7,.2,1);--feder:cubic-bezier(.3,1.35,.5,1);
+}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.22s ease-in both blende-aus}
+::view-transition-new(root){animation:.32s var(--kurve) .05s both blende-ein}
+@keyframes blende-aus{to{opacity:0}}
+@keyframes blende-ein{from{opacity:0;transform:translateY(6px)}}
+
+body{font-size:clamp(17px,.25vw + 16.2px,18px)}
+h1,h2,h3,h4,.pseudo-h2,.pseudo-h3{font-weight:700;letter-spacing:-.005em}
+h1{font-size:clamp(34px,4.4vw,56px);line-height:1.05}
+h2,.pseudo-h2{font-size:clamp(28px,3vw,42px);line-height:1.1}
+h3,.pseudo-h3{font-weight:600}
+.btn{border-radius:10px;font-weight:600}
+.btn--voll,.btn--blau{background:var(--emaille)}
+.btn--voll:hover,.btn--blau:hover{background:var(--emaille-2)}
+.nav__link{font-weight:600}
+.nav__link[aria-current]::after{background:var(--emaille);height:3px;border-radius:2px}
+.nav__unter{border-top-color:var(--emaille);border-radius:0 0 10px 10px}
+.kopf__tel{font-weight:700}
+
+/* ---------- Startseite: Schild an der Fassade ---------- */
+.hero--schild{position:relative;padding:0;background:#fff;overflow:hidden}
+.schild-raster{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:clamp(520px,74vh,700px)}
+.schild-text{align-self:center;padding-block:clamp(36px,5vw,72px);padding-right:clamp(24px,4vw,64px)}
+.h1-ort{font-size:clamp(17px,1.3vw,19px);line-height:1.4;font-weight:600;letter-spacing:0;color:var(--schiefer);margin:0 0 1rem;max-width:30em}
+.h1-claim{margin:0;font-size:clamp(46px,6.2vw,90px);line-height:.98;font-weight:700;letter-spacing:-.022em;color:var(--werkblau);text-wrap:balance;max-width:9em}
+.hero--schild .intro{font-size:clamp(18px,1.4vw,20px);color:var(--schiefer);max-width:30em;margin:1.3rem 0 0}
+.hero__vertrauen{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;padding:0;margin:20px 0 0;font-size:15.5px;color:var(--schiefer)}
+.hero__vertrauen li{margin:0}
+.hero__vertrauen strong{color:var(--werkblau)}
+.hero__vertrauen a{display:inline-flex;align-items:center;gap:9px;font-weight:600}
+
+/* Die Fassade: graue Wand bis zum rechten Bildschirmrand, unten der Sockel */
+.fassade{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(40px,5vw,72px) 0 clamp(64px,7vw,96px) clamp(24px,4vw,56px)}
+.fassade::before{content:"";position:absolute;top:0;bottom:0;left:0;right:-100vw;background:var(--fassade);z-index:0}
+.fassade::after{content:"";position:absolute;left:0;right:-100vw;bottom:0;height:clamp(34px,4vw,48px);background:#C9CFD2;border-top:3px solid #B5BCC0;z-index:0}
+.fassade>*{position:relative;z-index:1}
+.hausnummer{position:relative;display:grid;justify-items:center;gap:4px;width:min(100%,540px);padding:clamp(30px,3.2vw,40px) clamp(52px,5vw,72px);border-radius:18px;background:linear-gradient(172deg,#2449887a,transparent 60%),var(--emaille);color:#fff;text-decoration:none;text-align:center;
+  box-shadow:inset 0 0 0 10px transparent,inset 0 0 0 10px var(--emaille),inset 0 0 0 14px #F4F6F8,0 0 0 2px #15325F,0 14px 22px -14px rgba(14,44,80,.6);
+  animation:anschrauben .55s var(--kurve) .15s both;transition:transform .15s var(--kurve)}
+.hausnummer:hover .hausnummer__zahl{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}
+.hausnummer:active{transform:translateY(1px)}
+.hausnummer:focus-visible{outline:4px solid var(--gelb);outline-offset:4px}
+.hausnummer__klein{font-size:15.5px;line-height:1.35;color:#DCE4EF}
+.hausnummer__zahl{font-weight:700;font-size:clamp(40px,4vw,56px);line-height:1.05;letter-spacing:.005em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.schraube{position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#D9DEE3;box-shadow:inset 0 -2px 0 #A9B2BB}
+.schraube::after{content:"";position:absolute;left:2px;right:2px;top:6px;height:2px;background:#7C8791;transform:rotate(-80deg);animation:drehen .45s var(--kurve) .6s both}
+.schraube--l{left:24px}.schraube--r{right:24px}
+.schraube--r::after{animation-delay:.72s}
+@keyframes anschrauben{from{opacity:0;transform:translateY(10px)}}
+@keyframes drehen{from{transform:rotate(-260deg)}}
+.fassade__notiz{margin:18px 0 0;font-size:15.5px;color:var(--schiefer);text-align:center;max-width:26em}
+
+/* Leistungen als Leiste unter dem Kopf */
+.leiste{border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);background:#fff}
+.leiste ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.leiste li{margin:0;border-right:1px solid var(--linie)}
+.leiste li:nth-child(5n){border-right:0}
+.leiste li:nth-child(-n+5){border-bottom:1px solid var(--linie)}
+.leiste a{display:block;padding:14px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:16px;color:var(--werkblau);text-decoration:none}
+.leiste a:hover{background:var(--beton);text-decoration:underline}
+
+/* ---------- Unterseiten ---------- */
+.seitenkopf{background:#fff;border-bottom:1px solid var(--linie)}
+.seitenkopf h1{color:var(--werkblau)}
+.abschnitt--kalk,.bewertungen,.abschnitt.bewertungen,.stimme{background:var(--beton)}
+.abschnitt.bewertungen:not(.abschnitt--kalk){background:#fff}
+.datenblatt{border:0;border-radius:14px;padding:30px 30px 18px;background:#fff;
+  box-shadow:inset 0 0 0 6px #fff,inset 0 0 0 8px var(--emaille),0 0 0 1px #CDD5DD}
+.datenblatt__titel{color:var(--emaille)}
+.datenblatt dl>div{border-top:1px solid var(--linie)}
+.pruefliste,.kosten,.inhalt-verzeichnis,.lage{border-radius:12px}
+.pruefliste li::before,.kosten li::before,.haken li::before{background-color:var(--emaille);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E");border-radius:6px}
+.tabellen-rahmen{border-radius:12px}
+.preistabelle thead th{background:var(--emaille)}
+.formular{border-radius:14px}
+.feld input,.feld textarea,.feld select{border-radius:8px}
+.stimme__karte{border-left-color:var(--emaille)}
+.hinweisbox{border-radius:12px;border-color:var(--emaille)}
+.abschnitt:not(.abschnitt--kalk) .hinweisbox{box-shadow:inset 5px 0 0 var(--emaille)}
+
+/* Ablauf: die Schritte als kleine Hausnummern */
+.ablauf__nr{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:10px;background:var(--emaille);color:#fff;font-size:30px;font-weight:700;
+  box-shadow:inset 0 0 0 4px var(--emaille),inset 0 0 0 6px #F4F6F8}
+.ablauf li{border-top:0;padding-top:0}
+.abschnitt--blau .ablauf__nr{color:#fff}
+
+/* Kontaktblock: großes Schild, nicht ganz bis zum Rand */
+.cta-band,.kontakt{background:var(--emaille);margin:clamp(24px,3vw,40px) clamp(8px,1.4vw,20px);border-radius:20px;
+  box-shadow:inset 0 0 0 clamp(10px,1.2vw,16px) var(--emaille),inset 0 0 0 calc(clamp(10px,1.2vw,16px) + 3px) #F4F6F8}
+.riesennummer{font-weight:700;letter-spacing:0}
+.cta-band__text p,.kontakt__satz,.cta-sterne{color:#DCE4EF}
+.fuss{background:var(--werkblau)}
+
+/* Register (Karteikarten) etwas runder, passend zum Schild */
+.blatt{border-radius:0 12px 12px 12px}
+.register button[aria-selected="true"]::after{background:var(--emaille)}
+
+@media (max-width:1023px){
+  .schild-raster{grid-template-columns:minmax(0,1fr);min-height:0}
+  .schild-text{padding-right:0;padding-bottom:28px}
+  .fassade{padding:36px var(--rand) 64px;margin:0 calc(-1 * var(--rand))}
+  .fassade::before,.fassade::after{right:0}
+  .leiste ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .leiste li,.leiste li:nth-child(5n){border-right:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+  .leiste li:nth-child(2n){border-right:0}
+  .leiste li:nth-last-child(-n+2){border-bottom:0}
+}
+@media (max-width:640px){
+  .h1-claim{font-size:clamp(42px,12vw,56px)}
+  .hausnummer{width:100%;padding:30px 36px}
+  .hausnummer__zahl{font-size:clamp(34px,10.4vw,46px)}
+  .schraube--l{left:15px}.schraube--r{right:15px}
+  .hausnummer__klein{font-size:14.5px}
+  .hero__vertrauen li:not(:first-child){display:none}
+  .cta-band,.kontakt{margin-inline:6px;border-radius:14px}
+  .leiste a{white-space:normal;overflow:visible;hyphens:manual;line-height:1.3;padding:13px 14px}
+}

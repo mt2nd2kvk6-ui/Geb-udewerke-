@@ -4,7 +4,7 @@ Aufklappbare Bereiche (<details>) zählen mit, Skripte, Styles und SVG nicht.
 Gezählt wird die Seite so, wie der Server sie ausliefert (lokaler Testserver, inkl. auslieferung.php).
 Aufruf: python3 werkzeuge/wortzahl.py [--speichern DATEI] [--server http://127.0.0.1:8095]"""
 import html, json, os, re, sys, urllib.request, urllib.error
-BASIS = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); WEB = os.path.join(BASIS, 'website')
+BASIS = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); WEB = os.environ.get('GW_WEB') or os.path.join(BASIS, 'website')
 SERVER = sys.argv[sys.argv.index('--server') + 1] if '--server' in sys.argv else 'http://127.0.0.1:8095'
 WORT = re.compile(r'[0-9A-Za-zÄÖÜäöüßéèàáç]+(?:[-’\'][0-9A-Za-zÄÖÜäöüßéèàáç]+)*')
 

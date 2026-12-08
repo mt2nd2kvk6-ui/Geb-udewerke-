@@ -1,0 +1,113 @@
+/* Gebäudewerke, Entwurf C „Ortsschild“ (12/2026)
+   IDEE: das gelbe Ortsschild am Ortseingang. Auf der Startseite wählt man seinen Ort, das Schild springt um
+   und sagt, ob wir hinkommen. Anfahrt ist im Preis, wer weiter weg ist, fragt kurz nach.
+   SCHRIFT: Archivo als variable Schrift. Schmal (75 %) auf dem Schild wie die Straßenschrift, breit (115 bis 125 %)
+   für Überschriften, normal für Text. Eine Datei für alles.
+   FARBE: Weiß, Ortsgelb als Fläche für Schild und Kontaktblock, Dunkelblau für Schrift und Fuß, Schwarz nur auf dem Schild.
+   BEWEGUNG: Nur wenn jemand einen Ort wählt, klappt der Name um. Seitenwechsel blenden über.
+   Vorladen (liest werkzeuge/layout_anwenden.py):
+   @preload assets/fonts/archivo-variabel.woff2 */
+
+@font-face{font-family:"Archivo";src:url("{{BASIS}}assets/fonts/archivo-variabel.woff2") format("woff2");font-weight:400 700;font-stretch:75% 125%;font-style:normal;font-display:optional}
+
+/* @basis */
+
+:root{
+  --werkblau:#0D2B4F;--werkblau-2:#1A3E68;--tinte:#18222D;--schiefer:#4C5763;
+  --beton:#F1F2F0;--linie:#D7DBD9;--rand-feld:#7A8590;
+  --gelb:#F6C500;--gelb-2:#E2B400;--gold:#A87A00;--schwarz:#000;--pfosten:#9AA2A9;--boden:#E4E6E3;
+  --wa:#1C7C47;--wa-2:#176A3C;
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--schmal:var(--font);
+  --kurve:cubic-bezier(.2,.7,.2,1);
+}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.2s ease-in both c-aus}
+::view-transition-new(root){animation:.3s var(--kurve) .04s both c-ein}
+@keyframes c-aus{to{opacity:0}}
+@keyframes c-ein{from{opacity:0}}
+
+body{font-size:18px;line-height:1.6}
+h1,h2,h3,.pseudo-h2,.pseudo-h3,.blatt__titel{font-weight:700;font-stretch:112%;letter-spacing:-.012em}
+h1{font-size:clamp(32px,4vw,52px);line-height:1.06}
+h2,.pseudo-h2{font-size:clamp(27px,2.8vw,40px);line-height:1.1}
+h3,.pseudo-h3{font-size:clamp(19px,1.4vw,21px);font-stretch:105%;letter-spacing:-.005em}
+.btn{border-radius:6px;font-weight:600}
+.nav__link{font-weight:600}
+.nav__link[aria-current]::after{background:var(--gelb);height:4px}
+.nav__unter{border-top-color:var(--gelb)}
+.riesennummer,.ablauf__nr,.heute-gross,.heute-grad b{font-stretch:90%;font-weight:700}
+::selection{background:var(--gelb);color:#000}
+
+/* ---------- Startseite: Schild links, Text rechts ---------- */
+.hero--ort{position:relative;background:#fff;padding-block:clamp(36px,5vw,72px) 0;overflow:hidden}
+.ort-raster{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-areas:"schild text";gap:clamp(28px,5vw,88px);align-items:start}
+.ort-text{grid-area:text;padding-bottom:clamp(24px,3vw,48px)}
+.ortswahl{grid-area:schild;display:grid;justify-items:start}
+.h1-ort{font-size:clamp(17px,1.3vw,19px);line-height:1.4;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--schiefer);margin:0 0 1rem;max-width:30em}
+.h1-claim{margin:0;font-size:clamp(42px,5.2vw,76px);line-height:1;font-weight:700;font-stretch:118%;letter-spacing:-.025em;color:var(--werkblau);text-wrap:balance;max-width:9em}
+.hero--ort .intro{font-size:clamp(18px,1.35vw,20px);color:var(--schiefer);max-width:31em;margin:1.3rem 0 0}
+.hero__vertrauen{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;padding:0;margin:20px 0 0;font-size:15.5px;color:var(--schiefer)}
+.hero__vertrauen li{margin:0}
+.hero__vertrauen strong{color:var(--werkblau)}
+.hero__vertrauen a{display:inline-flex;align-items:center;gap:9px;font-weight:600}
+
+/* Das Schild auf zwei Pfosten, die Pfosten stehen auf dem Gehweg */
+.schildmast{position:relative;width:min(100%,480px);padding-bottom:clamp(48px,5vw,72px);border-bottom:5px solid #C7CCC8}
+.schildmast::before,.schildmast::after{content:"";position:absolute;bottom:0;top:40%;width:12px;background:linear-gradient(90deg,#B9C0C6,var(--pfosten) 60%,#868E95);z-index:0}
+.schildmast::before{left:22%}.schildmast::after{right:22%}
+.ortsschild{position:relative;z-index:1;display:grid;justify-items:center;gap:2px;padding:clamp(22px,2.6vw,32px) 20px clamp(18px,2vw,26px);background:var(--gelb);color:var(--schwarz);border-radius:14px;
+  box-shadow:inset 0 0 0 8px var(--gelb),inset 0 0 0 11px var(--schwarz),0 12px 20px -14px rgba(0,0,0,.45);text-align:center;overflow:hidden}
+.ortsschild__name{display:block;font-weight:600;font-stretch:75%;font-size:clamp(44px,5.4vw,74px);line-height:1.02;letter-spacing:.005em;white-space:nowrap;max-width:100%}
+.ortsschild__name[data-lang="l"]{font-size:clamp(36px,4.3vw,58px)}
+.ortsschild__name[data-lang="xl"]{font-size:clamp(32px,3.7vw,50px);white-space:normal;line-height:1}
+.ortsschild__kreis{display:block;font-weight:600;font-stretch:80%;font-size:clamp(16px,1.5vw,21px);line-height:1.2}
+.ortswahl__feld{display:grid;gap:8px;width:min(100%,480px);margin-top:22px}
+.ortswahl__feld label{font-weight:600;font-size:16px;color:var(--werkblau)}
+.ortswahl__feld select{font:inherit;font-size:17px;font-weight:600;min-height:52px;padding:10px 44px 10px 14px;border:2px solid var(--werkblau);border-radius:6px;color:var(--werkblau);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D2B4F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center/20px no-repeat;appearance:none;cursor:pointer}
+.ortswahl__feld select:focus-visible{outline:3px solid var(--werkblau);outline-offset:2px}
+.ortswahl__antwort{margin:4px 0 6px;font-size:16.5px;color:var(--tinte);min-height:3.2em}
+.ortswahl__feld .btn{justify-self:start}
+
+/* ---------- Unterseiten ---------- */
+.seitenkopf{background:#fff;border-bottom:clamp(14px,1.6vw,22px) solid var(--boden);box-shadow:inset 0 -4px 0 #C7CCC8}
+.abschnitt--kalk,.bewertungen,.abschnitt.bewertungen,.stimme{background:var(--beton)}
+.abschnitt.bewertungen:not(.abschnitt--kalk){background:#fff}
+.datenblatt{border:1px solid var(--linie);border-radius:10px;padding:22px 24px 12px}
+.datenblatt__titel{display:inline-block;padding:5px 14px 4px;background:var(--gelb);color:#000;border-radius:7px;font-stretch:85%;font-size:19px;box-shadow:inset 0 0 0 3px var(--gelb),inset 0 0 0 5px #000}
+.pruefliste,.kosten,.inhalt-verzeichnis,.lage,.formular,.tabellen-rahmen,.hinweisbox{border-radius:10px}
+.pruefliste li::before,.kosten li::before,.haken li::before{border-radius:5px}
+.stimme__karte{border-left-color:var(--gelb)}
+.preistabelle thead th{background:var(--werkblau)}
+.ablauf__nr{font-size:clamp(52px,5vw,72px);font-stretch:120%;color:var(--werkblau)}
+.ablauf li{border-top:4px solid var(--gelb)}
+.register button[aria-selected="true"]::after{background:var(--gelb);height:4px}
+.blatt{border-radius:0 10px 10px 10px}
+
+/* Kontaktblock in Ortsgelb */
+.cta-band,.kontakt{background:var(--gelb);color:var(--tinte)}
+.cta-band h2,.kontakt h2{color:var(--werkblau)}
+.cta-band__text p,.kontakt__satz,.cta-sterne,.kontakt dt{color:#2A2F33}
+.riesennummer{color:var(--werkblau)}
+.riesennummer:hover{text-decoration-color:var(--werkblau)}
+.cta-sterne a,.cta-band a:not(.btn):not(.riesennummer),.kontakt dd a,.kontakt a:not(.btn){color:var(--werkblau)}
+.cta-band .btn--hellrand,.kontakt .btn--hellrand,.cta-band .btn--rand,.kontakt .btn--rand{color:var(--werkblau);border-color:var(--werkblau)}
+.cta-band .btn--hellrand:hover,.kontakt .btn--hellrand:hover{background:rgba(255,255,255,.35)}
+.kontakt dl>div{border-top-color:rgba(13,43,79,.3)}
+.kontakt :focus-visible,.cta-band :focus-visible{outline-color:var(--werkblau)}
+.kontakt .btn--voll,.cta-band .btn--voll{background:var(--werkblau)}
+.fuss{background:var(--werkblau)}
+.fuss__google .sterne svg{color:var(--gelb)}
+
+@media (max-width:1023px){
+  .ort-raster{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "schild";gap:4px}
+  .ort-text{padding-bottom:12px}
+  .schildmast{width:min(100%,460px)}
+}
+@media (max-width:640px){
+  .h1-claim{font-size:clamp(40px,11.4vw,54px)}
+  .ortsschild__name{font-size:clamp(38px,13vw,56px)}
+  .ortsschild__name[data-lang="l"]{font-size:clamp(30px,9.6vw,44px)}
+  .ortsschild__name[data-lang="xl"]{font-size:clamp(28px,8.4vw,38px)}
+  .hero__vertrauen li:not(:first-child){display:none}
+  .schildmast{padding-bottom:44px}
+}

@@ -4,7 +4,7 @@ der metrisch identischen Liberation Sans), Duplikate, Title = H1, Wörter aus Ti
 Aufruf: python3 werkzeuge/seo_pruefen.py [--tabelle]"""
 import glob, html, json, os, re, sys
 from PIL import ImageFont
-BASIS = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); WEB = os.path.join(BASIS, 'website')
+BASIS = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); WEB = os.environ.get('GW_WEB') or os.path.join(BASIS, 'website')
 FONT = '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
 T_MAX, D_MAX = 575, 990
 F20, F14 = ImageFont.truetype(FONT, 20), ImageFont.truetype(FONT, 14)

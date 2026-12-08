@@ -12,7 +12,7 @@ Aufruf: python3 werkzeuge/preise_pruefen.py [--liste]   (--liste gibt jede Funds
 import glob, html, os, re, sys
 
 BASIS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WEB = os.path.join(BASIS, 'website')
+WEB = os.environ.get('GW_WEB') or os.path.join(BASIS, 'website')
 BETRAG = re.compile(r'(?<![\d.,])(\d{1,3}(?:\.\d{3})*)(?:,\d{2})?(?:&nbsp;|\s| | )?€')
 # Untere Grenze einer Spanne: „67–94 €“, „67 bis 94 €“
 LUECKE = r'(?:&nbsp;|\s| | )?'

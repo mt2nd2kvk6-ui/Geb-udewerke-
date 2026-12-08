@@ -38,7 +38,7 @@ BEWERTUNGEN PFLEGEN (Inhaber):
 import glob, hashlib, html, json, os, re, sys
 
 BASIS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WEB = os.path.join(BASIS, 'website')
+WEB = os.environ.get('GW_WEB') or os.path.join(BASIS, 'website')
 PROFIL = json.load(open(os.path.join(BASIS, 'projekt', 'google-profil.json'), encoding='utf-8'))
 PRUEFEN = '--pruefen' in sys.argv
 
@@ -171,7 +171,13 @@ def css_klein(css):
     return css.strip()
 
 
-CSS = css_klein(open(os.path.join(WEB, 'assets', 'css', 'style.css'), encoding='utf-8').read())
+CSS_QUELLE = open(os.path.join(WEB, 'assets', 'css', 'style.css'), encoding='utf-8').read()
+CSS = css_klein(CSS_QUELLE)
+# Schriften zum Vorladen stehen als Anweisung in style.css (Kommentar), damit ein Wechsel der Gestaltung
+# nur die CSS-Datei betrifft:  @preload assets/fonts/x.woff2  (jede Seite)
+#                              @preload-start assets/fonts/y.woff2  (nur Startseite)
+PRELOAD = re.findall(r'@preload\s+(\S+\.woff2)', CSS_QUELLE)
+PRELOAD_START = re.findall(r'@preload-start\s+(\S+\.woff2)', CSS_QUELLE)
 
 
 def version(pfad):
@@ -187,18 +193,16 @@ JS_KLASSE = "<script>document.documentElement.classList.add('js')</script>"
 
 
 def kopf_block(b, seite=''):
-    # Fira Sans 400 und 600 auf jeder Seite, die schmale Fira Sans Condensed nur auf der Startseite (Aushang oben)
-    schmal = (f'<link rel="preload" href="{b}assets/fonts/fira-sans-condensed-600.woff2" as="font" type="font/woff2" crossorigin>\n'
-              if seite == 'index.html' else '')
+    # Vorzuladende Schriften aus style.css (@preload / @preload-start), siehe oben
+    liste = PRELOAD + (PRELOAD_START if seite == 'index.html' else [])
+    vorladen = ''.join(f'<link rel="preload" href="{b}{f}" as="font" type="font/woff2" crossorigin>\n' for f in liste)
     return ('<!-- layout:kopf-start (automatisch: werkzeuge/layout_anwenden.py, nicht von Hand ändern) -->\n'
             f'<link rel="icon" href="{b}favicon.ico" sizes="48x48">\n'
             f'<link rel="icon" href="{b}favicon.svg" type="image/svg+xml">\n'
             f'<link rel="icon" type="image/png" sizes="32x32" href="{b}favicon-32.png">\n'
             f'<link rel="apple-touch-icon" href="{b}apple-touch-icon.png">\n'
             f'<link rel="manifest" href="{b}site.webmanifest">\n'
-            f'<link rel="preload" href="{b}assets/fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>\n'
-            f'<link rel="preload" href="{b}assets/fonts/fira-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
-            f'{schmal}'
+            f'{vorladen}'
             f'{JS_KLASSE}\n'
             f'<style>{CSS.replace("{{BASIS}}", b)}</style>\n'
             f'<script src="{b}assets/js/consent.js?v={V_CONSENT}" defer></script>\n'

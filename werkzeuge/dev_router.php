@@ -1,8 +1,10 @@
 <?php
 /* Lokaler Testserver, bildet die Regeln aus website/htaccess.txt nach.
    Start (im Projektordner):  php -S 127.0.0.1:8080 -t website werkzeuge/dev_router.php
+   Anderer Ordner:            GW_WEB=$PWD/ausgabe/entwuerfe/a-hausnummer php -S 127.0.0.1:8101 -t ausgabe/entwuerfe/a-hausnummer werkzeuge/dev_router.php
+                              (-t und GW_WEB müssen auf denselben Ordner zeigen, sonst fehlen Bilder, Schriften und Skripte)
    HTML wird wie mit mod_deflate auf dem Server komprimiert ausgeliefert. */
-$web = realpath(__DIR__ . '/../website');
+$web = getenv('GW_WEB') ?: realpath(__DIR__ . '/../website');   // GW_WEB: anderer Ordner, z. B. ausgabe/entwuerfe/a-hausnummer
 $pfad = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 chdir($web);
 function gw_dev_gzip() {

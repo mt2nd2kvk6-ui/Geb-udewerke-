@@ -5,7 +5,11 @@
    Pfade: {{BASIS}} wird pro Seite durch "" (Hauptordner) oder "/" ersetzt.
    Idee und Regeln: projekt/design/DESIGN.md. Das Aushangblatt ist das eine auffällige Element.
    Schrift: Fira Sans 400/600 für alles, Fira Sans Condensed 600 nur für Ziffern zum Wählen und Ablesen
-   (SIL OFL 1.1, Lizenz in assets/fonts/). Bewegung nur über transform und opacity. */
+   (SIL OFL 1.1, Lizenz in assets/fonts/). Bewegung nur über transform und opacity.
+   Vorladen (liest werkzeuge/layout_anwenden.py):
+   @preload assets/fonts/fira-sans-400.woff2
+   @preload assets/fonts/fira-sans-600.woff2
+   @preload-start assets/fonts/fira-sans-condensed-600.woff2 */
 
 @font-face{font-family:"Fira Sans";src:url("{{BASIS}}assets/fonts/fira-sans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:optional}
 @font-face{font-family:"Fira Sans";src:url("{{BASIS}}assets/fonts/fira-sans-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:optional}
