@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hausmeisterservice Bruchsal | Gebäudewerke</title>
+<meta name="description" content="Hausmeisterservice, Reinigung, Gartenpflege und Winterdienst in Bruchsal und im Landkreis Karlsruhe. Vier Leute aus Hambrücken, eigenes Personal, Festpreis nach dem Ortstermin.">
+<link rel="preload" href="schriften/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Entwurf 2 „Die Jungs“
+   Idee: Die Leute stehen vorne. Vier Namen mit Zuständigkeit, dazu ein echter Satz aus einer Google-Bewertung.
+   Schrift: Familjen Grotesk, eine Grotesk mit Ecken und Kanten.
+   Bewegung: das Foto wird beim Laden einmal aufgezogen, sonst Ruhe. Die Kürzel sind Platzhalter für echte Porträts. */
+@font-face{font-family:"Familjen";src:url(schriften/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--werkblau:#0D2B4F;--mittel:#324E70;--kohle:#232B33;--leise:#4A5A6C;--linie:#D8DFE8;--papier:#F2F5F8;--gelb:#FFD21E;--rand:max(5vw,20px);
+  --u-kopf:"Familjen",system-ui,sans-serif;--u-kopf-gewicht:700;--u-blau:#0D2B4F;--u-fg:#1B232C;--u-leise:#4A5A6C;--u-linie:#D8DFE8;--u-feld:#F2F5F8;--ruf-bg:#fff;--ruf-fg:#0D2B4F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:18px/1.55 "Familjen",system-ui,sans-serif;color:#1B232C;background:#fff;overflow-x:clip}
+img{max-width:100%;height:auto}
+a:focus-visible{outline:3px solid var(--werkblau);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--rand)}
+.kopf__in{display:flex;align-items:center;gap:32px;height:84px}
+.kopf__logo img{display:block;width:156px}
+.kopf nav{margin-left:auto;display:flex;gap:28px}
+.kopf nav a{color:var(--kohle);text-decoration:none;font-size:16.5px}
+.kopf nav a:hover{color:var(--werkblau);text-decoration:underline;text-underline-offset:4px}
+.kopf__tel{display:inline-flex;align-items:center;gap:8px;background:var(--werkblau);color:#fff;font-weight:700;text-decoration:none;font-size:17px;padding:11px 18px;border-radius:999px}
+.kopf__tel svg,.btn svg{width:19px;height:19px;flex:none}
+.held{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center;padding-block:clamp(16px,3vh,40px) clamp(24px,4vh,48px)}
+h1{margin:0;color:var(--werkblau)}
+.spruch{display:block;font-weight:700;font-size:clamp(42px,5.2vw,80px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.spruch span{display:block}
+.spruch span+span{color:var(--kohle)}
+.unter{display:block;margin-top:22px;font-size:clamp(19px,1.5vw,21px);font-weight:400;line-height:1.45;color:var(--leise);max-width:28em;letter-spacing:0}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:12px 26px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:background-color .15s,border-color .15s}
+.btn--ruf{background:var(--werkblau);color:#fff}
+.btn--ruf:hover{background:#163C69}
+.btn--wa{color:#1C7C47;border:2px solid #1C7C47}
+.btn--wa:hover{background:#EAF6EF}
+.bild{position:relative}
+.bild img{display:block;width:100%;aspect-ratio:4/3.3;object-fit:cover;border-radius:28px 28px 28px 4px}
+.stimme{position:absolute;left:-28px;bottom:-22px;max-width:330px;margin:0;padding:18px 20px;background:#fff;border-radius:16px;box-shadow:0 16px 40px -18px rgba(13,43,79,.5)}
+.stimme p{margin:0 0 8px;font-size:19px;line-height:1.3;font-weight:700;color:var(--werkblau)}
+.stimme footer{font-size:14.5px;color:var(--leise)}
+.stimme .sterne{display:block;margin-bottom:2px}
+.sterne{color:#E0A400;letter-spacing:1px}
+.team{list-style:none;margin:0;padding:0 0 clamp(32px,5vh,56px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.team li{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--linie);border-radius:18px;background:#fff}
+.kuerzel{flex:none;width:58px;height:58px;display:grid;place-items:center;background:var(--werkblau);color:#fff;font-weight:700;font-size:21px;letter-spacing:.02em;border-radius:14px 14px 14px 3px}
+.team li:nth-child(2) .kuerzel{background:var(--mittel)}
+.team li:nth-child(3) .kuerzel{background:var(--kohle)}
+.team li:nth-child(4) .kuerzel{background:#1E4A7A}
+.team b{display:block;font-size:17px;line-height:1.2}
+.team div span{display:block;font-size:14.5px;line-height:1.35;color:var(--leise)}
+.team-titel{margin:0 0 12px;font-size:16px;font-weight:700;color:var(--kohle)}
+@media (prefers-reduced-motion:no-preference){
+  .bild img{animation:aufziehen .9s cubic-bezier(.2,.8,.2,1) both}
+  .stimme{animation:rein .5s .7s ease-out both}
+  @keyframes aufziehen{from{clip-path:inset(0 0 100% 0 round 28px)}to{clip-path:inset(0 0 0 0 round 28px 28px 28px 4px)}}
+  @keyframes rein{from{opacity:0;transform:translateY(10px)}}
+}
+@media (max-width:1100px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.kopf nav{display:none}.kopf__tel{margin-left:auto}}
+@media (max-width:760px){
+  .kopf__in{height:68px}.kopf__logo img{width:132px}
+  .kopf__tel span{display:none}.kopf__tel{padding:11px 13px}
+  .held{grid-template-columns:minmax(0,1fr);padding-block:8px 40px}
+  .spruch{font-size:clamp(38px,11vw,54px)}
+  .bild{margin-inline:calc(-1 * var(--rand))}
+  .bild img{border-radius:0;aspect-ratio:16/10;animation:none}
+  .stimme{position:relative;left:auto;bottom:auto;margin:-36px var(--rand) 0;max-width:none}
+  .btn{flex:1 1 100%;justify-content:center}
+  .team{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .team li{flex-direction:column;align-items:flex-start;gap:10px;padding:12px}
+}
+/*@unterbau*/
+.u-wir{display:none}
+</style>
+</head>
+<body>
+<!--@vorschau-->
+<header class="kopf">
+  <div class="wrap kopf__in">
+    <a class="kopf__logo" href="./" aria-label="Gebäudewerke, zur Startseite"><img src="logo/logo-quer.svg" width="156" height="40" alt="Gebäudewerke"></a>
+    <nav aria-label="Hauptmenü"><a href="#leistungen">Leistungen</a><a href="preise.html">Preise</a><a href="ueber-uns.html">Über uns</a><a href="kontakt.html">Kontakt</a></nav>
+    <a class="kopf__tel" href="tel:+491637221790"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>0163 7221790</span></a>
+  </div>
+</header>
+
+<main id="inhalt">
+<section class="wrap held" aria-labelledby="titel">
+  <div>
+    <h1 id="titel"><span class="spruch"><span>Vier Jungs aus Hambrücken.</span><span>Ein Anruf, und Ihr Haus läuft.</span></span>
+      <span class="unter">Hausmeisterservice, Reinigung, Gartenpflege und Winterdienst für Bruchsal und den Landkreis Karlsruhe. Mit eigenem Personal und einem festen Ansprechpartner für Ihr Objekt.</span></h1>
+    <div class="knoepfe">
+      <a class="btn btn--ruf" href="tel:+491637221790"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Anrufen: 0163 7221790</a>
+      <a class="btn btn--wa" href="https://api.whatsapp.com/send?phone=491637221790&amp;text=Hallo%20Geb%C3%A4udewerke%2C%20ich%20habe%20eine%20Anfrage%20zu%20einem%20Objekt.">WhatsApp</a>
+    </div>
+  </div>
+  <figure class="bild" style="margin:0">
+    <img src="fotos/handwerkerkoordination-bruchsal.webp" width="1200" height="900" alt="Zwei Mitarbeiter in Arbeitskleidung besprechen einen Auftrag in der Werkstatt" fetchpriority="high">
+    <blockquote class="stimme">
+      <p>„… war ich mit den Jungs echt sehr zufrieden.“</p>
+      <footer><span class="sterne" aria-label="5 von 5 Sternen">★★★★★</span>Google-Bewertung, November 2026</footer>
+    </blockquote>
+  </figure>
+</section>
+
+<section class="wrap" aria-labelledby="team-titel">
+  <h2 class="team-titel" id="team-titel">Wer bei Ihnen klingelt</h2>
+  <ul class="team">
+    <li><span class="kuerzel" aria-hidden="true">FA</span><div><b>Fatih Altun</b><span>Schlösser, Metall und Reparaturen</span></div></li>
+    <li><span class="kuerzel" aria-hidden="true">EY</span><div><b>Enes Yesildag</b><span>Hausverwaltungen und Wohnungsübergaben</span></div></li>
+    <li><span class="kuerzel" aria-hidden="true">BK</span><div><b>Burak Kartal</b><span>Reinigung und Gartenpflege</span></div></li>
+    <li><span class="kuerzel" aria-hidden="true">JB</span><div><b>Julian Bender</b><span>Hausmeisterservice und Winterdienst</span></div></li>
+  </ul>
+</section>
+</main>
+
+<!--@unterbau-->
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hausmeisterservice Bruchsal | Gebäudewerke</title>
+<meta name="description" content="Hausmeisterservice, Reinigung, Gartenpflege und Winterdienst in Bruchsal und im Landkreis Karlsruhe. Vier Leute aus Hambrücken, eigenes Personal, Festpreis nach dem Ortstermin.">
+<link rel="preload" href="schriften/mona-sans-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Entwurf 3 „Um die Ecke“
+   Idee: Die Karte zeigt, wie nah wir sind. Hambrücken in der Mitte, Ringe alle 5 km, jeder Ort lässt sich antippen.
+   Schrift: Mona Sans, breit in der Überschrift, normal im Text.
+   Bewegung: beim Laden breiten sich die Ringe einmal aus. Beim Antippen zieht sich eine Linie zum Ort. */
+@font-face{font-family:"Mona";src:url(schriften/mona-sans-wdth.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{--werkblau:#0D2B4F;--nacht:#081A30;--mittel:#324E70;--leise:#4A5A6C;--linie:#D8DFE8;--gelb:#FFD21E;--rand:max(5vw,20px);
+  --u-kopf:"Mona",system-ui,sans-serif;--u-kopf-gewicht:800;--u-kopf-breite:108%;--u-blau:#0D2B4F;--u-fg:#17212C;--u-leise:#4A5A6C;--u-linie:#D8DFE8;--u-feld:#F2F5F8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:18px/1.55 "Mona",system-ui,sans-serif;color:#17212C;background:#fff;overflow-x:clip}
+a:focus-visible,select:focus-visible,.ort:focus-visible{outline:3px solid var(--werkblau);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--rand)}
+.kopf__in{display:flex;align-items:center;gap:32px;height:84px}
+.kopf__logo img{display:block;width:156px}
+.kopf nav{margin-left:auto;display:flex;gap:28px}
+.kopf nav a{color:#232B33;text-decoration:none;font-size:16px}
+.kopf nav a:hover{color:var(--werkblau);text-decoration:underline;text-underline-offset:4px}
+.kopf__tel{display:inline-flex;align-items:center;gap:8px;color:var(--werkblau);font-weight:700;text-decoration:none;font-size:17px}
+.kopf__tel svg,.btn svg{width:19px;height:19px;flex:none}
+.held{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;padding-block:clamp(8px,2vh,24px) clamp(24px,4vh,48px)}
+h1{margin:0;color:var(--werkblau)}
+.spruch{display:block;font-weight:800;font-stretch:112%;font-size:clamp(42px,5.4vw,84px);line-height:.96;letter-spacing:-.03em;text-wrap:balance}
+.unter{display:block;margin-top:20px;font-size:clamp(19px,1.5vw,21px);font-weight:500;font-stretch:100%;line-height:1.4;color:#232B33;letter-spacing:0;max-width:27em}
+.held p{margin:12px 0 0;color:var(--leise);max-width:30em}
+.wo{margin-top:26px;padding:18px;border-radius:18px;background:#F2F5F8;max-width:520px}
+.wo label{display:block;font-weight:700;font-size:16px;margin-bottom:8px;color:var(--werkblau)}
+.wo select{width:100%;min-height:52px;padding:0 14px;border:1.5px solid #B9C4D2;border-radius:12px;background:#fff;font:500 17px "Mona",system-ui,sans-serif;color:#17212C}
+.antwort{margin:12px 0 0!important;min-height:3.1em;font-size:16.5px;color:#232B33!important}
+.antwort b{color:var(--werkblau)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:12px 24px;border-radius:12px;font-weight:700;font-size:18px;text-decoration:none;transition:background-color .15s}
+.btn--ruf{background:var(--werkblau);color:#fff}
+.btn--ruf:hover{background:#163C69}
+.btn--wa{background:#E9F5EE;color:#155E36}
+.btn--wa:hover{background:#D7EEDF}
+.google{margin:18px 0 0!important;font-size:15.5px}.google b{color:#17212C}.sterne{color:#E0A400;letter-spacing:1px}
+.karte{position:relative;background:var(--werkblau);border-radius:28px;overflow:hidden;aspect-ratio:480/520}
+.karte svg{display:block;width:100%;height:100%}
+.ring{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.2}
+.ort{cursor:pointer}
+.ort circle{fill:#9FB4CE;transition:fill .2s,r .2s}
+.ort text{fill:#C9D4E2;font:500 12.5px "Mona",system-ui,sans-serif;transition:fill .2s}
+.ort.klein text{font-size:11px}
+.ort:hover circle,.ort.an circle{fill:var(--gelb)}
+.ort:hover text,.ort.an text{fill:#fff;font-weight:700}
+.ort.an circle{r:6}
+.ort.gross text{font-size:14px;font-weight:700;fill:#fff}
+.basis circle{fill:var(--gelb)}
+.basis text{fill:#fff;font:800 16px "Mona",system-ui,sans-serif;font-stretch:110%}
+.basis .zusatz{font:500 11.5px "Mona",system-ui,sans-serif;fill:#FFE27A}
+.weg{stroke:var(--gelb);stroke-width:2.5;stroke-dasharray:6 6;fill:none;opacity:0;transition:opacity .2s}
+.weg.an{opacity:1}
+.karte .legende{position:absolute;left:18px;bottom:14px;margin:0;font-size:13px;color:#C9D4E2}
+.stempel{position:absolute;right:18px;top:18px;padding:10px 14px;border-radius:14px;background:#fff;color:var(--werkblau);font-size:14px;line-height:1.25;text-align:center}
+.stempel b{display:block;font-size:26px;font-weight:800;font-stretch:110%}
+.stempel i{font-style:normal;color:#E0A400;letter-spacing:1px}
+.leiste{border-top:1px solid var(--linie)}
+.leiste ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 22px}
+.leiste li{flex:none}
+.leiste a{display:block;padding:16px 0;color:#232B33;text-decoration:none;font-size:15.5px;font-weight:600}
+.leiste a:hover{color:var(--werkblau);text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+  .ring{transform-box:view-box;transform-origin:213px 145px;animation:welle 1.1s cubic-bezier(.2,.8,.2,1) both}
+  .ring:nth-of-type(2){animation-delay:.1s}.ring:nth-of-type(3){animation-delay:.2s}.ring:nth-of-type(4){animation-delay:.3s}
+  .weg.an{animation:ziehen .6s ease-out both}
+  @keyframes welle{from{transform:scale(.2);opacity:0}}
+  @keyframes ziehen{from{stroke-dashoffset:120}}
+}
+@media (max-width:980px){.kopf nav{display:none}.kopf__tel{margin-left:auto}}
+@media (max-width:860px){
+  .kopf__in{height:68px}.kopf__logo img{width:132px}
+  .kopf__tel span{display:none}
+  .held{grid-template-columns:minmax(0,1fr)}
+  .spruch{font-size:clamp(38px,11vw,56px);font-stretch:104%}
+  .btn{flex:1 1 100%;justify-content:center}
+  .leiste ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .leiste a{white-space:nowrap}
+}
+/*@unterbau*/
+</style>
+</head>
+<body>
+<!--@vorschau-->
+<header class="kopf">
+  <div class="wrap kopf__in">
+    <a class="kopf__logo" href="./" aria-label="Gebäudewerke, zur Startseite"><img src="logo/logo-quer.svg" width="156" height="40" alt="Gebäudewerke"></a>
+    <nav aria-label="Hauptmenü"><a href="#leistungen">Leistungen</a><a href="preise.html">Preise</a><a href="ueber-uns.html">Über uns</a><a href="kontakt.html">Kontakt</a></nav>
+    <a class="kopf__tel" href="tel:+491637221790"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>0163 7221790</span></a>
+  </div>
+</header>
+
+<main id="inhalt">
+<section class="wrap held" aria-labelledby="titel">
+  <div>
+    <h1 id="titel"><span class="spruch">Bruchsal ist für uns um die Ecke.</span>
+      <span class="unter">Hausmeisterservice, Reinigung und Gartenpflege aus Hambrücken. Für Bruchsal und den Landkreis Karlsruhe.</span></h1>
+    <p>Kurze Wege heißt: Wir sind schnell da, auch wenn's mal eilt. Und die Anfahrt zahlen Sie nicht extra.</p>
+    <div class="wo">
+      <label for="ortwahl">Wo steht Ihr Objekt?</label>
+      <select id="ortwahl">
+        <option value="">Ort wählen</option>
+        <option>Bad Schönborn</option>
+        <option>Bretten</option>
+        <option>Bruchsal</option>
+        <option>Büchenau</option>
+        <option>Eggenstein-Leopoldshafen</option>
+        <option>Forst</option>
+        <option>Graben-Neudorf</option>
+        <option>Heidelsheim</option>
+        <option>Helmsheim</option>
+        <option>Karlsdorf-Neuthard</option>
+        <option>Karlsruhe</option>
+        <option>Kraichtal</option>
+        <option>Kronau</option>
+        <option>Linkenheim-Hochstetten</option>
+        <option>Obergrombach</option>
+        <option>Philippsburg</option>
+        <option>Stutensee</option>
+        <option>Ubstadt-Weiher</option>
+        <option>Untergrombach</option>
+        <option>Waghäusel</option>
+        <option>Weingarten (Baden)</option>
+        <option>Östringen</option>
+        <option value="anders">Woanders</option>
+      </select>
+      <p class="antwort" id="antwort" aria-live="polite">Wählen Sie Ihren Ort, oder tippen Sie ihn auf der Karte an.</p>
+    </div>
+    <div class="knoepfe">
+      <a class="btn btn--ruf" href="tel:+491637221790"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>0163 7221790 anrufen</a>
+      <a class="btn btn--wa" id="wa" href="https://api.whatsapp.com/send?phone=491637221790&amp;text=Hallo%20Geb%C3%A4udewerke%2C%20ich%20habe%20eine%20Anfrage%20zu%20einem%20Objekt.">WhatsApp</a>
+    </div>
+    <p class="google"><span class="sterne" aria-hidden="true">★★★★★</span> <b>5,0</b> bei Google, 17 Bewertungen. Meisterbrief im Team.</p>
+  </div>
+  <div class="karte">
+    <svg viewBox="0 0 480 520" role="group" aria-label="Karte des Einsatzgebiets rund um Hambrücken">
+      <circle class="ring" cx="213" cy="145" r="80"/><circle class="ring" cx="213" cy="145" r="160"/><circle class="ring" cx="213" cy="145" r="240"/><circle class="ring" cx="213" cy="145" r="320"/>
+      <line class="weg" id="weg" x1="213" y1="145" x2="213" y2="145"/>
+      <g class="ort gross" data-ort="Bruchsal" data-km="8" tabindex="0" role="button" aria-label="Bruchsal, ca. 8 km"><circle cx="278" cy="259" r="4.5"/><text x="288" y="263" text-anchor="start">Bruchsal</text></g>
+      <g class="ort klein" data-ort="Büchenau" data-km="9" tabindex="0" role="button" aria-label="Büchenau, ca. 9 km"><circle cx="238" cy="286" r="3"/><text x="229" y="290" text-anchor="end">Büchenau</text></g>
+      <g class="ort klein" data-ort="Heidelsheim" data-km="13" tabindex="0" role="button" aria-label="Heidelsheim, ca. 13 km"><circle cx="327" cy="312" r="3"/><text x="336" y="317" text-anchor="start">Heidelsheim</text></g>
+      <g class="ort klein" data-ort="Helmsheim" data-km="12" tabindex="0" role="button" aria-label="Helmsheim, ca. 12 km"><circle cx="342" cy="287" r="3"/><text x="351" y="291" text-anchor="start">Helmsheim</text></g>
+      <g class="ort klein" data-ort="Obergrombach" data-km="13" tabindex="0" role="button" aria-label="Obergrombach, ca. 13 km"><circle cx="266" cy="353" r="3"/><text x="275" y="358" text-anchor="start">Obergrombach</text></g>
+      <g class="ort klein" data-ort="Untergrombach" data-km="12" tabindex="0" role="button" aria-label="Untergrombach, ca. 12 km"><circle cx="236" cy="331" r="3"/><text x="245" y="335" text-anchor="start">Untergrombach</text></g>
+      <g class="ort " data-ort="Forst" data-km="5" tabindex="0" role="button" aria-label="Forst, ca. 5 km"><circle cx="258" cy="209" r="4.5"/><text x="267" y="213" text-anchor="start">Forst</text></g>
+      <g class="ort " data-ort="Karlsdorf-Neuthard" data-km="6" tabindex="0" role="button" aria-label="Karlsdorf-Neuthard, ca. 6 km"><circle cx="210" cy="239" r="4.5"/><text x="203" y="229" text-anchor="end">Karlsdorf-Neuthard</text></g>
+      <g class="ort " data-ort="Ubstadt-Weiher" data-km="7" tabindex="0" role="button" aria-label="Ubstadt-Weiher, ca. 7 km"><circle cx="315" cy="190" r="4.5"/><text x="324" y="194" text-anchor="start">Ubstadt-Weiher</text></g>
+      <g class="ort " data-ort="Bad Schönborn" data-km="8" tabindex="0" role="button" aria-label="Bad Schönborn, ca. 8 km"><circle cx="334" cy="115" r="4.5"/><text x="343" y="119" text-anchor="start">Bad Schönborn</text></g>
+      <g class="ort " data-ort="Östringen" data-km="13" tabindex="0" role="button" aria-label="Östringen, ca. 13 km"><circle cx="407" cy="90" r="4.5"/><text x="407" y="79" text-anchor="middle">Östringen</text></g>
+      <g class="ort " data-ort="Kronau" data-km="8" tabindex="0" role="button" aria-label="Kronau, ca. 8 km"><circle cx="317" cy="84" r="4.5"/><text x="326" y="88" text-anchor="start">Kronau</text></g>
+      <g class="ort " data-ort="Waghäusel" data-km="7" tabindex="0" role="button" aria-label="Waghäusel, ca. 7 km"><circle cx="179" cy="39" r="4.5"/><text x="188" y="43" text-anchor="start">Waghäusel</text></g>
+      <g class="ort " data-ort="Philippsburg" data-km="8" tabindex="0" role="button" aria-label="Philippsburg, ca. 8 km"><circle cx="112" cy="62" r="4.5"/><text x="121" y="66" text-anchor="start">Philippsburg</text></g>
+      <g class="ort " data-ort="Graben-Neudorf" data-km="5" tabindex="0" role="button" aria-label="Graben-Neudorf, ca. 5 km"><circle cx="149" cy="186" r="4.5"/><text x="140" y="190" text-anchor="end">Graben-Neudorf</text></g>
+      <g class="ort " data-ort="Stutensee" data-km="14" tabindex="0" role="button" aria-label="Stutensee, ca. 14 km"><circle cx="147" cy="362" r="4.5"/><text x="138" y="366" text-anchor="end">Stutensee</text></g>
+      <g class="ort " data-ort="Bretten" data-km="21" tabindex="0" role="button" aria-label="Bretten, ca. 21 km"><circle cx="405" cy="416" r="4.5"/><text x="414" y="420" text-anchor="start">Bretten</text></g>
+      <g class="ort " data-ort="Kraichtal" data-km="15" tabindex="0" role="button" aria-label="Kraichtal, ca. 15 km"><circle cx="435" cy="233" r="4.5"/><text x="429" y="223" text-anchor="end">Kraichtal</text></g>
+      <g class="ort " data-ort="Weingarten (Baden)" data-km="15" tabindex="0" role="button" aria-label="Weingarten (Baden), ca. 15 km"><circle cx="199" cy="390" r="4.5"/><text x="190" y="394" text-anchor="end">Weingarten (Baden)</text></g>
+      <g class="ort " data-ort="Linkenheim-Hochstetten" data-km="12" tabindex="0" role="button" aria-label="Linkenheim-Hochstetten, ca. 12 km"><circle cx="59" cy="253" r="4.5"/><text x="68" y="257" text-anchor="start">Linkenheim-Hochstetten</text></g>
+      <g class="ort " data-ort="Eggenstein-Leopoldshafen" data-km="15" tabindex="0" role="button" aria-label="Eggenstein-Leopoldshafen, ca. 15 km"><circle cx="39" cy="321" r="4.5"/><text x="48" y="325" text-anchor="start">Eggenstein-Leopoldshafen</text></g>
+      <g class="ort " data-ort="Karlsruhe" data-km="23" tabindex="0" role="button" aria-label="Karlsruhe, ca. 23 km"><circle cx="51" cy="469" r="4.5"/><text x="60" y="473" text-anchor="start">Karlsruhe</text></g>
+      <g class="basis" aria-hidden="true"><circle cx="213" cy="145" r="8"/><text x="213" y="124" text-anchor="middle">Hambrücken</text><text class="zusatz" x="213" y="170" text-anchor="middle">Hier sitzen wir</text></g>
+    </svg>
+    <p class="legende">Ringe alle 5 km um Hambrücken</p>
+  </div>
+</section>
+
+<nav class="wrap leiste" aria-label="Leistungen">
+  <ul>
+    <li><a href="hausmeisterservice.html">Hausmeister</a></li>
+    <li><a href="treppenhausreinigung.html">Treppenhaus</a></li>
+    <li><a href="gebaeudereinigung.html">Gebäudereinigung</a></li>
+    <li><a href="bueroreinigung.html">Büro und Praxis</a></li>
+    <li><a href="gartenpflege.html">Garten</a></li>
+    <li><a href="winterdienst.html">Winterdienst</a></li>
+    <li><a href="kleinreparaturen.html">Reparaturen</a></li>
+    <li><a href="metallarbeiten-schloesser.html">Schlösser</a></li>
+    <li><a href="entruempelung.html">Entrümpelung</a></li>
+    <li><a href="wohnungsuebergabe.html">Übergaben</a></li>
+  </ul>
+</nav>
+</main>
+
+<!--@unterbau-->
+<script>
+(function(){
+  var wahl=document.getElementById('ortwahl'),antwort=document.getElementById('antwort'),weg=document.getElementById('weg'),wa=document.getElementById('wa');
+  var orte=[].slice.call(document.querySelectorAll('.ort')),waBasis=wa.href.split('&text=')[0];
+  function setze(name){
+    orte.forEach(function(o){o.classList.toggle('an',o.dataset.ort===name)});
+    var o=orte.filter(function(x){return x.dataset.ort===name})[0];
+    if(o){
+      var c=o.querySelector('circle');weg.setAttribute('x2',c.getAttribute('cx'));weg.setAttribute('y2',c.getAttribute('cy'));
+      weg.classList.remove('an');void weg.getBoundingClientRect();weg.classList.add('an');
+      antwort.innerHTML='<b>'+name+'</b> liegt ca. '+o.dataset.km+' km Luftlinie von uns. Die Anfahrt ist im Preis.';
+      wa.href=waBasis+'&text='+encodeURIComponent('Hallo Gebäudewerke, ich habe eine Anfrage zu einem Objekt in '+name+'.');
+    }else{
+      weg.classList.remove('an');
+      antwort.innerHTML=name==='anders'?'Schreiben Sie uns kurz per WhatsApp, wo das Objekt steht. Wir sagen sofort, ob wir hinfahren.':'Wählen Sie Ihren Ort, oder tippen Sie ihn auf der Karte an.';
+      wa.href=waBasis+'&text='+encodeURIComponent(name==='anders'?'Hallo Gebäudewerke, fahrt ihr auch nach ':'Hallo Gebäudewerke, ich habe eine Anfrage zu einem Objekt.');
+    }
+  }
+  wahl.addEventListener('change',function(){setze(wahl.value)});
+  orte.forEach(function(o){
+    function los(){wahl.value=o.dataset.ort;setze(o.dataset.ort)}
+    o.addEventListener('click',los);
+    o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();los()}});
+  });
+})();
+</script>
+</body>
+</html>

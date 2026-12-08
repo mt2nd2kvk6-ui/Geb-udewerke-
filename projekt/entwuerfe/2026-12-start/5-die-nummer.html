@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hausmeisterservice Bruchsal | Gebäudewerke</title>
+<meta name="description" content="Hausmeisterservice, Reinigung, Gartenpflege und Winterdienst in Bruchsal und im Landkreis Karlsruhe. Vier Leute aus Hambrücken, eigenes Personal, Festpreis nach dem Ortstermin.">
+<link rel="preload" href="schriften/league-gothic-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Entwurf 5 „Die Nummer“
+   Idee: Die Telefonnummer ist die Überschrift. Riesig, mitten im Bild, und die ganze Zahl ist der Knopf.
+   Schrift: League Gothic für die Nummer (schmal, laut), Hanken Grotesk für alles andere.
+   Bewegung: einmal beim Laden rollen die Ziffern wie ein Zählwerk auf die Nummer. */
+@font-face{font-family:"League Gothic";src:url(schriften/league-gothic-wdth.woff2) format("woff2");font-weight:400;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Hanken";src:url(schriften/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--werkblau:#0D2B4F;--nacht:#081A30;--mittel:#324E70;--hell:#C9D4E2;--leise:#4A5A6C;--gelb:#FFD21E;--rand:max(5vw,20px);
+  --u-kopf:"Hanken",system-ui,sans-serif;--u-kopf-gewicht:800;--u-blau:#0D2B4F;--u-fg:#17212C;--u-leise:#4A5A6C;--u-linie:#D8DFE8;--u-feld:#F2F5F8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:18px/1.55 "Hanken",system-ui,sans-serif;color:#17212C;background:#fff;overflow-x:clip}
+a:focus-visible{outline:3px solid var(--gelb);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--rand)}
+.buehne{position:relative;min-height:100svh;display:flex;flex-direction:column;color:#fff;background:var(--nacht)}
+.buehne__bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 40%}
+.buehne::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,26,48,.96) 0%,rgba(8,26,48,.9) 50%,rgba(13,43,79,.4) 80%,rgba(13,43,79,.15) 100%)}
+.buehne>*:not(.buehne__bild){position:relative;z-index:2}
+.kopf__in{display:flex;align-items:center;gap:32px;height:84px}
+.kopf__logo img{display:block;width:156px}
+.kopf nav{margin-left:auto;display:flex;gap:28px}
+.kopf nav a{color:var(--hell);text-decoration:none;font-size:16px}
+.kopf nav a:hover{color:#fff}
+.held{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(16px,4vh,56px)}
+h1{margin:0;max-width:16em}
+.spruch{display:block;font-weight:800;font-size:clamp(32px,3.5vw,54px);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.nummer{display:inline-flex;align-items:baseline;margin:clamp(10px,2vh,22px) 0 0 -4px;color:#fff;text-decoration:none;font-family:"League Gothic",Impact,sans-serif;font-size:clamp(74px,11vw,164px);line-height:1;letter-spacing:.01em;white-space:nowrap}
+.nummer .block{display:inline-flex}
+.nummer .block+.block{margin-left:.18em}
+.z{position:relative;display:inline-block;height:1em;overflow:hidden}
+.mass{visibility:hidden}
+.band{position:absolute;left:50%;top:0;margin-left:-.5em;width:1em;text-align:center;display:flex;flex-direction:column;transform:translateY(calc((var(--d) + 10) * -1em))}
+.band i{font-style:normal;height:1em;line-height:1}
+.nummer::after{content:"";align-self:center;width:.36em;height:.36em;margin-left:.16em;border-radius:50%;background:var(--gelb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230D2B4F' d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z'/%3E%3C/svg%3E") center/52% no-repeat;transition:transform .2s}
+.nummer:hover::after{transform:scale(1.1) rotate(-8deg)}
+.nummer:hover{color:#FFF4C2}
+.hinweis{margin:6px 0 0;color:var(--hell);font-size:17px}
+.unter{display:block;margin-top:clamp(16px,2.5vh,28px);font-size:clamp(18px,1.4vw,20px);font-weight:500;line-height:1.45;color:#fff;max-width:32em}
+.reihe{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 20px;border-radius:12px;font-weight:700;font-size:17px;text-decoration:none;background:#1C7C47;color:#fff}
+.btn:hover{background:#21915A}
+.google{display:flex;align-items:center;gap:10px;font-size:15.5px;color:var(--hell)}
+.google b{color:#fff;font-size:20px}
+.sterne{color:var(--gelb);letter-spacing:1px}
+.leiste{background:#fff}
+.leiste ul{list-style:none;margin:0 auto;padding:0 var(--rand);max-width:1240px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 22px}
+.leiste li{flex:none}
+.leiste a{display:block;padding:18px 0;color:var(--werkblau);text-decoration:none;font-size:15.5px;font-weight:700;white-space:nowrap}
+.leiste a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+  .band{animation:rollen 1.25s cubic-bezier(.15,.75,.2,1) both;animation-delay:calc(var(--i) * 55ms + .15s)}
+  @keyframes rollen{from{transform:translateY(0)}}
+}
+@media (max-width:980px){.kopf nav{display:none}}
+@media (max-width:760px){
+  .buehne{min-height:0}
+  .buehne::before{background:linear-gradient(180deg,rgba(8,26,48,.78) 0%,rgba(8,26,48,.92) 45%,rgba(8,26,48,.97) 100%)}
+  .kopf__in{height:68px}.kopf__logo img{width:132px}
+  .held{padding-block:18px 36px}
+  .nummer{flex-wrap:wrap;font-size:clamp(78px,25vw,112px);white-space:normal}
+  .nummer .block:first-child{flex-basis:100%}
+  .nummer .block+.block{margin-left:0}
+  .nummer .block:nth-child(3){margin-left:.18em}.nummer .block:nth-child(4){margin-left:.18em}
+  .nummer::after{display:none}
+  .leiste ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+}
+/*@unterbau*/
+</style>
+</head>
+<body>
+<!--@vorschau-->
+<div class="buehne">
+  <img class="buehne__bild" src="fotos/hausmeisterservice-bruchsal.webp" width="1200" height="900" alt="" fetchpriority="high">
+  <header class="kopf">
+    <div class="wrap kopf__in">
+      <a class="kopf__logo" href="./" aria-label="Gebäudewerke, zur Startseite"><img src="logo/logo-quer-weiss.svg" width="156" height="40" alt="Gebäudewerke"></a>
+      <nav aria-label="Hauptmenü"><a href="#leistungen">Leistungen</a><a href="preise.html">Preise</a><a href="ueber-uns.html">Über uns</a><a href="kontakt.html">Kontakt</a></nav>
+    </div>
+  </header>
+
+  <main id="inhalt" class="wrap held">
+    <h1 id="titel"><span class="spruch">Dreckig, kaputt oder zugeschneit? Rufen Sie die Jungs an.</span></h1>
+    <a class="nummer" href="tel:+491637221790" aria-label="0163 7221790 anrufen">
+      <span class="block" aria-hidden="true"><span class="z"><span class="mass">0</span><span class="band" style="--d:0;--i:0"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="z"><span class="mass">1</span><span class="band" style="--d:1;--i:1"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="z"><span class="mass">6</span><span class="band" style="--d:6;--i:2"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="z"><span class="mass">3</span><span class="band" style="--d:3;--i:3"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span>
+      <span class="block" aria-hidden="true"><span class="z"><span class="mass">7</span><span class="band" style="--d:7;--i:4"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="z"><span class="mass">2</span><span class="band" style="--d:2;--i:5"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="z"><span class="mass">2</span><span class="band" style="--d:2;--i:6"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span>
+      <span class="block" aria-hidden="true"><span class="z"><span class="mass">1</span><span class="band" style="--d:1;--i:7"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="z"><span class="mass">7</span><span class="band" style="--d:7;--i:8"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span>
+      <span class="block" aria-hidden="true"><span class="z"><span class="mass">9</span><span class="band" style="--d:9;--i:9"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="z"><span class="mass">0</span><span class="band" style="--d:0;--i:10"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span>
+    </a>
+    <p class="hinweis">Anrufen, kurz erzählen, wir kommen zum Ortstermin. Kostenlos.</p>
+    <span class="unter">Hausmeisterservice, Reinigung und Gartenpflege in Bruchsal und im Landkreis Karlsruhe. Aus Hambrücken, mit eigenem Personal und Meisterbrief im Team.</span>
+    <div class="reihe">
+      <a class="btn" href="https://api.whatsapp.com/send?phone=491637221790&amp;text=Hallo%20Geb%C3%A4udewerke%2C%20ich%20habe%20eine%20Anfrage%20zu%20einem%20Objekt.">Lieber per WhatsApp</a>
+      <span class="google"><span class="sterne" aria-hidden="true">★★★★★</span><b>5,0</b> bei Google, 17 Bewertungen</span>
+    </div>
+  </main>
+
+  <nav class="leiste" aria-label="Leistungen">
+    <ul>
+      <li><a href="hausmeisterservice.html">Hausmeister</a></li>
+      <li><a href="treppenhausreinigung.html">Treppenhaus</a></li>
+      <li><a href="gebaeudereinigung.html">Gebäudereinigung</a></li>
+      <li><a href="bueroreinigung.html">Büro und Praxis</a></li>
+      <li><a href="gartenpflege.html">Garten</a></li>
+      <li><a href="winterdienst.html">Winterdienst</a></li>
+      <li><a href="kleinreparaturen.html">Reparaturen</a></li>
+      <li><a href="metallarbeiten-schloesser.html">Schlösser</a></li>
+      <li><a href="entruempelung.html">Entrümpelung</a></li>
+      <li><a href="wohnungsuebergabe.html">Übergaben</a></li>
+    </ul>
+  </nav>
+</div>
+
+<!--@unterbau-->
+</body>
+</html>

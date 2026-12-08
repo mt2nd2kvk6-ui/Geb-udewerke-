@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hausmeisterservice Bruchsal | Gebäudewerke</title>
+<meta name="description" content="Hausmeisterservice, Reinigung, Gartenpflege und Winterdienst in Bruchsal und im Landkreis Karlsruhe. Vier Leute aus Hambrücken, eigenes Personal, Festpreis nach dem Ortstermin.">
+<link rel="preload" href="schriften/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Entwurf 1 „Feierabend“
+   Idee: ein Plakat in Werkblau. Der Spruch ist das Bild, daneben das Sechseck aus dem Logo mit einem Foto der Jungs darin.
+   Schrift: Archivo, breit und fett für den Spruch, normal für Text.
+   Bewegung: einmal beim Laden setzen sich die Flächen des Logos um das Foto zusammen. */
+@font-face{font-family:"Archivo";src:url(schriften/archivo-wdth.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--werkblau:#0D2B4F;--nacht:#081A30;--mittel:#324E70;--hell:#C9D4E2;--gelb:#FFD21E;--rand:max(5vw,20px);
+  --u-kopf:"Archivo",system-ui,sans-serif;--u-kopf-gewicht:800;--u-kopf-breite:112%;--u-blau:#0D2B4F;--u-fg:#16202B;--u-leise:#4A5A6C;--u-linie:#D8DFE8;--u-feld:#EEF2F6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:18px/1.55 "Archivo",system-ui,sans-serif;color:#16202B;background:#fff;overflow-x:clip}
+img{max-width:100%;height:auto}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--rand)}
+.buehne{background:var(--werkblau);color:#fff;min-height:100svh;display:flex;flex-direction:column}
+.kopf__in{display:flex;align-items:center;gap:32px;height:84px}
+.kopf__logo img{display:block;width:156px}
+.kopf nav{margin-left:auto;display:flex;gap:28px}
+.kopf nav a{color:var(--hell);text-decoration:none;font-size:16px}
+.kopf nav a:hover{color:#fff}
+.kopf__tel{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700;text-decoration:none;font-size:17px;padding:10px 16px;border:1.5px solid rgba(255,255,255,.35);border-radius:10px}
+.kopf__tel:hover{border-color:#fff}
+.kopf__tel svg,.btn svg{width:19px;height:19px;flex:none}
+.held{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,72px);align-items:center;padding-block:clamp(24px,4vh,56px)}
+h1{margin:0}
+.spruch{display:block;font-weight:800;font-stretch:118%;font-size:clamp(46px,6.3vw,98px);line-height:.93;letter-spacing:-.025em}
+.spruch span{display:block}
+.unter{display:block;margin-top:clamp(20px,3vh,32px);font-size:clamp(19px,1.5vw,22px);font-weight:600;line-height:1.35;color:#fff;max-width:30em}
+.held p{margin:10px 0 0;color:var(--hell);max-width:32em}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:12px 24px;border-radius:12px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .15s,background-color .15s}
+.btn--ruf{background:var(--gelb);color:var(--werkblau)}
+.btn--ruf:hover{background:#FFE15C}
+.btn--wa{color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn--wa:hover{border-color:#fff}
+.btn:active{transform:translateY(1px)}
+.belege{display:flex;flex-wrap:wrap;gap:8px 28px;margin:26px 0 0;padding:0;list-style:none;font-size:15.5px;color:var(--hell)}
+.belege li{display:block}
+.belege svg{width:16px;height:16px;color:var(--gelb)}
+.belege b{color:#fff}
+.zeichen{position:relative;justify-self:end;width:min(100%,540px)}
+.zeichen svg{display:block;width:100%;height:auto;overflow:visible}
+.stempel{position:absolute;left:-6%;bottom:8%;width:132px;height:132px;border-radius:50%;background:#fff;color:var(--werkblau);display:grid;place-content:center;text-align:center;transform:rotate(-9deg);box-shadow:0 10px 30px -12px rgba(0,0,0,.55);line-height:1.1}
+.stempel b{font-size:38px;font-weight:800;font-stretch:112%;letter-spacing:-.02em}
+.stempel small{font-size:13px;font-weight:600}
+.stempel i{display:block;margin:2px auto 4px;color:#E0A400;font-style:normal;font-size:15px;letter-spacing:1px}
+.leiste{background:var(--nacht)}
+.leiste ul{list-style:none;margin:0 auto;padding:0 var(--rand);max-width:1240px;display:flex;flex-wrap:wrap;justify-content:space-between}
+.leiste li{flex:none}
+.leiste a{display:block;padding:18px 0;color:var(--hell);text-decoration:none;font-size:15.5px;font-weight:600;white-space:nowrap}
+.leiste a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+  .teil{animation:einrasten .9s cubic-bezier(.2,.8,.2,1) both}
+  .teil--1{--dx:-60px;--dy:34px}.teil--2{--dx:60px;--dy:34px;animation-delay:.08s}.teil--3{--dx:0px;--dy:-60px;animation-delay:.16s}
+  .foto{animation:aufblenden 1s .2s ease-out both}
+  .stempel{animation:aufkleben .5s .85s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes einrasten{from{transform:translate(var(--dx),var(--dy));opacity:0}}
+  @keyframes aufblenden{from{opacity:0;transform:scale(1.06)}}
+  @keyframes aufkleben{from{opacity:0;transform:rotate(-9deg) scale(1.4)}}
+}
+@media (max-width:980px){.kopf nav{display:none}.kopf__tel{margin-left:auto}}
+@media (max-width:760px){
+  .buehne{min-height:0}
+  .kopf__in{height:68px}.kopf__logo img{width:132px}
+  .kopf__tel span{display:none}.kopf__tel{padding:10px 12px}
+  .held{grid-template-columns:minmax(0,1fr);padding-block:20px 36px}
+  .spruch{font-size:clamp(40px,12.4vw,60px);font-stretch:108%}
+  .zeichen{width:min(78%,340px)}
+  .stempel{width:104px;height:104px;left:-12%}.stempel b{font-size:30px}
+  .btn{flex:1 1 100%;justify-content:center}
+  .leiste ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;gap:22px}
+}
+/*@unterbau*/
+</style>
+</head>
+<body>
+<!--@vorschau-->
+<div class="buehne">
+  <header class="kopf">
+    <div class="wrap kopf__in">
+      <a class="kopf__logo" href="./" aria-label="Gebäudewerke, zur Startseite"><img src="logo/logo-quer-weiss.svg" width="156" height="40" alt="Gebäudewerke"></a>
+      <nav aria-label="Hauptmenü"><a href="#leistungen">Leistungen</a><a href="preise.html">Preise</a><a href="ueber-uns.html">Über uns</a><a href="kontakt.html">Kontakt</a></nav>
+      <a class="kopf__tel" href="tel:+491637221790"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>0163 7221790</span></a>
+    </div>
+  </header>
+
+  <main id="inhalt">
+  <section class="wrap held" aria-labelledby="titel">
+    <div>
+      <h1 id="titel"><span class="spruch"><span>Wir machen</span><span>Ihr Haus.</span><span>Sie machen</span><span>Feierabend.</span></span>
+        <span class="unter">Hausmeisterservice, Reinigung und Gartenpflege in Bruchsal. Von vier Jungs aus Hambrücken.</span></h1>
+      <p>Treppenhaus, Hecke, Winterdienst, tropfender Hahn: ein Anruf, ein fester Ansprechpartner, ein Festpreis nach dem Ortstermin.</p>
+      <div class="knoepfe">
+        <a class="btn btn--ruf" href="tel:+491637221790"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>0163 7221790 anrufen</a>
+        <a class="btn btn--wa" href="https://api.whatsapp.com/send?phone=491637221790&amp;text=Hallo%20Geb%C3%A4udewerke%2C%20ich%20habe%20eine%20Anfrage%20zu%20einem%20Objekt.">Per WhatsApp schreiben</a>
+      </div>
+      <ul class="belege">
+        <li><b>Meisterbrief</b> im Team</li>
+        <li><b>Eigenes Personal</b>, keine Subunternehmer</li>
+        <li><b>Anfahrt</b> im Preis</li>
+      </ul>
+    </div>
+    <div class="zeichen">
+      <svg viewBox="0 0 400 460" role="img" aria-label="Zwei Mitarbeiter in Arbeitskleidung, eingefasst in das Sechseck aus dem Gebäudewerke-Logo">
+        <defs><clipPath id="sechseck"><polygon points="200,58 346,140 346,318 200,400 54,318 54,140"/></clipPath></defs>
+        <image class="foto" clip-path="url(#sechseck)" href="fotos/handwerkerkoordination-bruchsal.webp" x="-40" y="58" width="480" height="360" preserveAspectRatio="xMidYMid slice"/>
+        <polygon class="teil teil--1" fill="#fff" points="20,130 200,28 200,62 20,164"/>
+        <polygon class="teil teil--2" fill="#5F7EA6" points="200,28 380,130 346,150 200,62"/>
+        <polygon class="teil teil--3" fill="#FFD21E" points="380,300 380,334 200,436 200,402"/>
+      </svg>
+      <div class="stempel" aria-label="5,0 von 5 Sternen bei Google, 17 Bewertungen"><b>5,0</b><i aria-hidden="true">★★★★★</i><small>17 Bewertungen<br>bei Google</small></div>
+    </div>
+  </section>
+  </main>
+
+  <nav class="leiste" aria-label="Leistungen">
+    <ul>
+      <li><a href="hausmeisterservice.html">Hausmeister</a></li>
+      <li><a href="treppenhausreinigung.html">Treppenhaus</a></li>
+      <li><a href="gebaeudereinigung.html">Gebäudereinigung</a></li>
+      <li><a href="bueroreinigung.html">Büro und Praxis</a></li>
+      <li><a href="gartenpflege.html">Garten</a></li>
+      <li><a href="winterdienst.html">Winterdienst</a></li>
+      <li><a href="kleinreparaturen.html">Reparaturen</a></li>
+      <li><a href="metallarbeiten-schloesser.html">Schlösser</a></li>
+      <li><a href="entruempelung.html">Entrümpelung</a></li>
+      <li><a href="wohnungsuebergabe.html">Übergaben</a></li>
+    </ul>
+  </nav>
+</div>
+
+<!--@unterbau-->
+</body>
+</html>

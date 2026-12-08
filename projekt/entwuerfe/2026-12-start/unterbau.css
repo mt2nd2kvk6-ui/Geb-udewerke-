@@ -1,0 +1,46 @@
+/* Unterbau der Startseite: gleich in allen fünf Entwürfen, Farben und Schrift kommen aus den Variablen des Entwurfs.
+   Hier steht der Text für Suchmaschinen und KI-Antworten. Fragen sind zugeklappt, damit niemand weit scrollen muss. */
+.u-wrap{max-width:1240px;margin:0 auto;padding:0 var(--rand)}
+.u-block{padding:clamp(48px,6vw,88px) 0;background:var(--u-bg,#fff);color:var(--u-fg,#17212C)}
+.u-block h2{margin:0 0 20px;font-family:var(--u-kopf);font-weight:var(--u-kopf-gewicht,700);font-stretch:var(--u-kopf-breite,100%);font-size:clamp(26px,2.6vw,36px);line-height:1.1;letter-spacing:-.015em;color:var(--u-blau);text-wrap:balance}
+.u-block p{margin:0 0 14px;max-width:38em}
+.u-block a{color:var(--u-blau)}
+.u-liste{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));border-top:1px solid var(--u-linie)}
+.u-liste li{border-bottom:1px solid var(--u-linie)}
+.u-liste a{display:block;height:100%;padding:16px 18px 18px 0;text-decoration:none;color:inherit}
+.u-liste strong{display:block;margin-bottom:4px;color:var(--u-blau);font-size:18px}
+.u-liste span{display:block;font-size:15.5px;line-height:1.45;color:var(--u-leise)}
+.u-liste a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.u-hinweis{margin-top:20px!important;font-size:15.5px;color:var(--u-leise)}
+.u-wir{background:var(--u-feld,#F4F6F9)}
+.u-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,80px)}
+.u-team{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.u-team li{font-size:15.5px;line-height:1.4;color:var(--u-leise)}
+.u-team b{display:block;color:var(--u-fg);font-size:17px}
+.u-orte{font-size:15.5px;color:var(--u-leise)}
+.u-zusagen{margin:22px 0 0;display:grid;gap:12px}
+.u-zusagen div{padding-top:12px;border-top:1px solid var(--u-linie)}
+.u-zusagen dt{font-weight:700;color:var(--u-fg)}
+.u-zusagen dd{margin:2px 0 0;font-size:15.5px;color:var(--u-leise)}
+.u-faq{columns:2 380px;column-gap:clamp(24px,4vw,64px)}
+.u-faq details{break-inside:avoid;border-top:1px solid var(--u-linie)}
+.u-faq summary{list-style:none;cursor:pointer;padding:14px 32px 14px 0;font-weight:700;position:relative}
+.u-faq summary::-webkit-details-marker{display:none}
+.u-faq summary::after{content:"";position:absolute;right:6px;top:22px;width:9px;height:9px;border-right:2px solid var(--u-blau);border-bottom:2px solid var(--u-blau);transform:rotate(45deg)}
+.u-faq details[open] summary::after{transform:rotate(-135deg);top:26px}
+.u-faq details>div{padding:0 0 14px;font-size:16px;color:var(--u-leise)}
+.u-faq details p{margin:0 0 10px}
+.u-faq summary:focus-visible,.u-liste a:focus-visible{outline:3px solid var(--u-blau);outline-offset:2px}
+.u-fuss{background:#081A30;color:#C9D4E2;padding:48px 0 96px;font-size:15.5px}
+.u-fuss__in{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-start}
+.u-fuss p{margin:0}
+.u-fuss a{color:#fff}
+.rufleiste{display:none}
+@media (max-width:760px){
+  .u-zwei,.u-team{grid-template-columns:minmax(0,1fr)}
+  .rufleiste{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(8,26,48,.96)}
+  .rufleiste a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:10px;font-weight:700;font-size:17px;text-decoration:none}
+  .rufleiste__tel{background:var(--ruf-bg,#FFD21E);color:var(--ruf-fg,#0D2B4F)}
+  .rufleiste__wa{background:#1C7C47;color:#fff}
+  .rufleiste svg{width:20px;height:20px}
+}
