@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hausmeisterservice Bruchsal | Gebäudewerke</title>
+<meta name="description" content="Hausmeisterservice, Reinigung, Gartenpflege und Winterdienst in Bruchsal und im Landkreis Karlsruhe. Vier Jungs aus Hambrücken, eigenes Personal, Festpreis nach dem Ortstermin.">
+<link rel="preload" href="schriften/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Runde 3, Entwurf 3 „Sticker“
+   Idee: Ein großes Foto, auf das die wichtigsten Fakten als Aufkleber geklebt sind, wie auf dem Werkzeugkoffer. Man kann sie mit der Maus oder dem Finger verschieben.
+   Schrift: Rubik (rund, kräftig, freundlich) für alles.
+   Bewegung: Beim Laden klatschen die Sticker nacheinander aufs Bild. Bei „Bewegung reduzieren“ sind sie sofort da. */
+@font-face{font-family:"Rubik";src:url(schriften/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--blau:#0D2B4F;--nacht:#081A30;--hell:#E8EEF5;--gelb:#FFD21E;--leise:#4A5A6C;--rand:max(5vw,20px);
+  --b-blau:#0D2B4F;--b-nacht:#081A30;--b-hell:#E8EEF5;--b-papier:#F4F6F9;--b-leise:#4A5A6C;--b-linie:#D8DFE8;--b-akzent:#FFD21E;--b-akzent-fg:#0D2B4F;--b-r:22px;
+  --b-kopf:"Rubik",system-ui,sans-serif;--b-kopf-w:800;--b-kopf-ls:-.035em;--b-kopf-tt:none}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:18px/1.55 "Rubik",system-ui,sans-serif;color:#17212C;background:#fff;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blau);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--rand)}
+.kopf__in{display:flex;align-items:center;gap:28px;height:84px}
+.kopf__logo img{width:156px}
+.kopf nav{margin-left:auto;display:flex;gap:26px}
+.kopf nav a{color:var(--leise);text-decoration:none;font-size:16px;font-weight:500}
+.kopf nav a:hover{color:var(--blau)}
+.kopf__tel{display:inline-flex;align-items:center;gap:8px;background:var(--blau);color:#fff;font-weight:700;text-decoration:none;font-size:17px;padding:11px 18px;border-radius:999px}
+.kopf__tel svg{width:18px;height:18px}
+.held{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(12px,2vw,28px) clamp(48px,5vw,72px)}
+.held h1{margin:0}
+.spruch{display:block;font-size:clamp(56px,5.5vw,82px);font-weight:800;line-height:.92;letter-spacing:-.045em;color:var(--blau)}
+.unter{display:block;margin-top:24px;font-size:clamp(18px,1.4vw,21px);font-weight:400;line-height:1.5;color:var(--leise);max-width:29em}
+.unter b{color:#17212C;font-weight:600}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none}
+.btn svg{width:20px;height:20px}
+.btn--ruf{background:var(--blau);color:#fff}
+.btn--ruf:hover{background:var(--nacht)}
+.btn--wa{background:#1C7C47;color:#fff}
+.alles{margin-top:34px}
+.alles p{margin:0 0 10px;font-size:15.5px;color:var(--leise)}
+.alles ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.alles a{display:block;padding:8px 14px;border-radius:999px;background:var(--hell);color:var(--blau);font-size:15.5px;font-weight:600;text-decoration:none}
+.alles a:hover{background:var(--blau);color:#fff}
+/* Foto mit Stickern */
+.tafel__flaeche{position:relative}
+.tafel__foto{border-radius:30px;overflow:hidden;aspect-ratio:4/3.3}
+.tafel__foto img{width:100%;height:100%;object-fit:cover}
+.kleber{list-style:none;margin:0;padding:0}
+.st{position:absolute;left:var(--l);top:var(--t);z-index:2;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r)) scale(var(--s,1));filter:drop-shadow(0 8px 12px rgba(8,26,48,.28))}
+.st.zieht{cursor:grabbing;--s:1.07;z-index:5;filter:drop-shadow(0 18px 22px rgba(8,26,48,.32))}
+.st__form{display:block;background:#fff;padding:6px;color:inherit;text-decoration:none}
+.st__in{display:grid;place-content:center;text-align:center;line-height:1.05}
+.st--stern{--l:63%;--t:-7%;--r:11deg}
+.st--stern .st__form,.st--stern .st__in{clip-path:polygon(50.0% 0.0%,59.1% 10.0%,71.7% 5.0%,75.6% 17.9%,89.1% 18.8%,86.9% 32.2%,98.7% 38.9%,91.0% 50.0%,98.7% 61.1%,86.9% 67.8%,89.1% 81.2%,75.6% 82.1%,71.7% 95.0%,59.1% 90.0%,50.0% 100.0%,40.9% 90.0%,28.3% 95.0%,24.4% 82.1%,10.9% 81.2%,13.1% 67.8%,1.3% 61.1%,9.0% 50.0%,1.3% 38.9%,13.1% 32.2%,10.9% 18.8%,24.4% 17.9%,28.3% 5.0%,40.9% 10.0%)}
+.st--stern .st__form{width:224px;height:224px;padding:7px}
+.st--stern .st__in{width:100%;height:100%;background:var(--gelb);color:var(--blau)}
+.st--stern small{font-size:15px;font-weight:600}
+.st--stern b{display:block;font-size:62px;font-weight:900;letter-spacing:-.05em;line-height:.9;margin:2px 0 4px}
+.st--kreis{--l:-5%;--t:9%;--r:-9deg}
+.st--kreis .st__form,.st--kreis .st__in{border-radius:50%}
+.st--kreis .st__in{width:152px;height:152px;background:var(--blau);color:#fff;font-size:15px}
+.st--kreis b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--gelb);margin-top:3px}
+.st--kreis svg{width:22px;height:22px;margin:0 auto 4px;color:var(--gelb)}
+.st--google{--l:4%;--t:73%;--r:-4deg}
+.st--google .st__form{border-radius:18px;padding:0}
+.st--google .st__in{padding:14px 20px;border-radius:18px;background:#fff;border:2px solid var(--blau);color:var(--blau);font-size:14.5px}
+.st--google b{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.st--google .sterne{display:block;color:#E3A600;font-size:19px;letter-spacing:2px;margin-bottom:4px}
+.st--ruf{--l:52%;--t:73%;--r:5deg}
+.st--ruf .st__form{border-radius:999px}
+.st--ruf .st__in{padding:15px 26px;border-radius:999px;background:var(--hell);color:var(--blau);font-size:17px;font-weight:600}
+.st--ruf b{font-weight:800}
+.st--hex{--l:80%;--t:34%;--r:-7deg}
+.st--hex .st__form,.st--hex .st__in{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.st--hex .st__form{width:178px;height:154px}
+.st--hex .st__in{width:100%;height:100%;background:var(--nacht);color:#fff;font-size:15px;padding:0 16px}
+.st--hex b{display:block;color:var(--gelb);font-size:18px;font-weight:800;margin-bottom:2px}
+.st--tag{--l:24%;--t:90%;--r:2deg}
+.st--tag .st__form,.st--tag .st__in{clip-path:polygon(12% 0,100% 0,100% 100%,12% 100%,0 50%)}
+.st--tag .st__in{padding:12px 22px 12px 40px;background:var(--gelb) radial-gradient(circle at 22px 50%,#fff 0 6px,transparent 7px);color:var(--blau);font-size:16px;font-weight:600}
+.st--tag b{font-weight:800}
+.tipp{display:flex;align-items:center;gap:14px;margin-top:62px;font-size:15px;color:var(--leise)}
+.tipp button{font:inherit;font-weight:600;color:var(--blau);background:none;border:1.5px solid var(--blau);border-radius:999px;padding:6px 14px;cursor:pointer}
+.tipp button:hover{background:var(--blau);color:#fff}
+@media (prefers-reduced-motion:no-preference){
+  .st{transition:filter .2s}
+  .js .st{animation:klatsch .42s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.25s + var(--n) * .13s)}
+  @keyframes klatsch{from{opacity:0;transform:translate(0,-10px) rotate(calc(var(--r) - 14deg)) scale(1.7)}}
+  .st.zieht{transition:none}
+}
+@media (max-width:1100px){.kopf nav{display:none}.kopf__tel{margin-left:auto}}
+@media (max-width:900px){
+  .kopf__in{height:68px}.kopf__logo img{width:132px}
+  .kopf__tel span{display:none}.kopf__tel{padding:11px 13px}
+  .held{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:6px}
+  .spruch{font-size:clamp(50px,15vw,74px)}
+  .unter{margin-top:16px}
+  .btn{flex:1 1 100%}
+  .tafel{margin:14px 6px 0}
+  .tafel__foto{aspect-ratio:4/3.6;border-radius:22px}
+  .st--stern .st__form{width:136px;height:136px;padding:5px}
+  .st--stern small{font-size:11px}.st--stern b{font-size:38px}
+  .st--stern{--l:62%;--t:-9%}
+  .st--kreis .st__in{width:96px;height:96px;font-size:11px}.st--kreis b{font-size:13px}.st--kreis svg{width:16px;height:16px;margin-bottom:2px}
+  .st--kreis .st__form{padding:4px}
+  .st--kreis{--l:-4%;--t:6%}
+  .st--hex .st__form{width:116px;height:100px;padding:4px}.st--hex .st__in{font-size:11px;padding:0 10px}.st--hex b{font-size:13px}
+  .st--hex{--l:76%;--t:40%}
+  .st--google .st__in{padding:8px 12px;font-size:11px}.st--google b{font-size:20px}.st--google .sterne{font-size:13px}
+  .st--google{--l:-2%;--t:70%}
+  .st--ruf .st__form{padding:4px}.st--ruf .st__in{padding:9px 14px;font-size:12.5px}
+  .st--ruf{--l:40%;--t:80%}
+  .st--tag .st__form{padding:4px}.st--tag .st__in{padding:8px 14px 8px 30px;font-size:12px;background-position:0 0;background-image:radial-gradient(circle at 16px 50%,#fff 0 4px,transparent 5px)}
+  .st--tag{--l:8%;--t:93%}
+  .tipp{margin-top:44px;flex-wrap:wrap}
+  .alles{margin-top:6px}
+  .held>div:first-child{display:contents}
+  .held h1{order:1}.knoepfe{order:2;margin-top:0}.tafel{order:3}.alles{order:4}
+}
+/*@unterbau*/
+</style>
+</head>
+<body>
+<!--@vorschau-->
+<header class="kopf">
+  <div class="wrap kopf__in">
+    <a class="kopf__logo" href="./" aria-label="Gebäudewerke, zur Startseite"><img src="logo/logo-quer.svg" width="156" height="40" alt="Gebäudewerke"></a>
+    <nav aria-label="Hauptmenü"><a href="#leistungen">Leistungen</a><a href="preise.html">Preise</a><a href="#team">Über uns</a><a href="#aktion">Neukunden-Aktion</a><a href="kontakt.html">Kontakt</a></nav>
+    <a class="kopf__tel" href="tel:+491637221790"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>0163 7221790</span></a>
+  </div>
+</header>
+
+<main id="inhalt" class="wrap held">
+  <div>
+    <h1><span class="spruch">Ihr Haus. Unser Ding.</span>
+      <span class="unter"><b>Hausmeisterservice, Reinigung, Garten und Winterdienst in Bruchsal und Umgebung.</b> Von vier Jungs aus Hambrücken, die selbst ans Telefon gehen und selbst anpacken.</span></h1>
+    <div class="knoepfe">
+      <a class="btn btn--ruf" href="tel:+491637221790"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>0163 7221790 anrufen</a>
+      <a class="btn btn--wa" href="https://api.whatsapp.com/send?phone=491637221790&amp;text=Hallo%20Geb%C3%A4udewerke%2C%20ich%20habe%20eine%20Anfrage%20zu%20einem%20Objekt.">WhatsApp schreiben</a>
+    </div>
+    <div class="alles">
+      <p>Alles, was am Haus anfällt:</p>
+      <ul>
+        <li><a href="hausmeisterservice.html">Hausmeisterservice</a></li><li><a href="treppenhausreinigung.html">Treppenhaus</a></li><li><a href="gebaeudereinigung.html">Gebäudereinigung</a></li><li><a href="bueroreinigung.html">Büro und Praxis</a></li><li><a href="gartenpflege.html">Garten</a></li><li><a href="winterdienst.html">Winterdienst</a></li><li><a href="kleinreparaturen.html">Reparaturen</a></li><li><a href="metallarbeiten-schloesser.html">Schlösser</a></li><li><a href="entruempelung.html">Entrümpelung</a></li><li><a href="wohnungsuebergabe.html">Übergaben</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tafel">
+    <div class="tafel__flaeche">
+    <div class="tafel__foto"><img src="fotos/hausmeisterservice-bruchsal.webp" width="1200" height="900" alt="Mitarbeiter von Gebäudewerke bei der Arbeit an einem Wohnhaus" fetchpriority="high"></div>
+    <ul class="kleber" aria-label="Kurz gesagt">
+      <li class="st st--stern" style="--n:0"><a class="st__form" href="#aktion" draggable="false"><span class="st__in"><small>bis zu</small><b>−20 %</b><small>für Neukunden</small></span></a></li>
+      <li class="st st--kreis" style="--n:1"><span class="st__form"><span class="st__in"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Echt aus<b>Hambrücken</b></span></span></li>
+      <li class="st st--hex" style="--n:2"><span class="st__form"><span class="st__in"><b>Meisterbrief</b>im Team</span></span></li>
+      <li class="st st--google" style="--n:3"><span class="st__form"><span class="st__in"><span class="sterne" aria-hidden="true">★★★★★</span><span><b>5,0</b> bei Google</span>17 Bewertungen</span></span></li>
+      <li class="st st--ruf" style="--n:4"><span class="st__form"><span class="st__in"><span><b>Kein Callcenter.</b> Wir gehen selbst ran.</span></span></span></li>
+      <li class="st st--tag" style="--n:5"><span class="st__form"><span class="st__in"><span><b>Festpreis</b> nach dem Ortstermin</span></span></span></li>
+    </ul>
+    </div>
+    <p class="tipp">Die Sticker lassen sich verschieben. Ehrlich, probieren Sie's. <button type="button" id="neu">Neu kleben</button></p>
+  </div>
+</main>
+
+<!--@unterbau-->
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var st=[].slice.call(document.querySelectorAll('.st'));
+  st.forEach(function(el){
+    var sx,sy,ox=0,oy=0,weg=0;
+    el.addEventListener('pointerdown',function(e){
+      if(e.button>0)return;
+      el.style.animation='none';
+      sx=e.clientX;sy=e.clientY;ox=parseFloat(el.style.getPropertyValue('--dx'))||0;oy=parseFloat(el.style.getPropertyValue('--dy'))||0;weg=0;
+      el.setPointerCapture(e.pointerId);el.classList.add('zieht');
+    });
+    el.addEventListener('pointermove',function(e){
+      if(!el.classList.contains('zieht'))return;
+      var dx=e.clientX-sx,dy=e.clientY-sy;weg=Math.max(weg,Math.abs(dx)+Math.abs(dy));
+      el.style.setProperty('--dx',ox+dx+'px');el.style.setProperty('--dy',oy+dy+'px');
+    });
+    function los(){el.classList.remove('zieht')}
+    el.addEventListener('pointerup',los);el.addEventListener('pointercancel',los);
+    el.addEventListener('click',function(e){if(weg>6){e.preventDefault();e.stopImmediatePropagation()}},true);
+  });
+  document.getElementById('neu').addEventListener('click',function(){
+    st.forEach(function(el){el.style.removeProperty('--dx');el.style.removeProperty('--dy');el.style.animation='none';void el.offsetWidth;el.style.animation=''});
+  });
+})();
+</script>
+</body>
+</html>

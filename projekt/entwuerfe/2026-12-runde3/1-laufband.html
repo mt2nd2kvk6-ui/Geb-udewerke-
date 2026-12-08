@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hausmeisterservice Bruchsal | Gebäudewerke</title>
+<meta name="description" content="Hausmeisterservice, Reinigung, Gartenpflege und Winterdienst in Bruchsal und im Landkreis Karlsruhe. Vier Leute aus Hambrücken, eigenes Personal, Festpreis nach dem Ortstermin.">
+<link rel="preload" href="schriften/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/onest.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Runde 3, Entwurf 1 „Laufband“
+   Idee: Die Leistungen laufen in riesiger Schrift durchs Bild, wie Werbung auf einem Bauzaun. Davor ein Foto der Jungs mit Neukunden-Sticker.
+   Schrift: Big Shoulders Display (schmal, laut, industriell) für Laufband und Überschrift, Onest für Text.
+   Bewegung: Die drei Bänder laufen langsam gegeneinander. Bei „Bewegung reduzieren“ stehen sie. */
+@font-face{font-family:"Shoulders";src:url(schriften/big-shoulders-display.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Onest";src:url(schriften/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--blau:#0D2B4F;--nacht:#081A30;--mittel:#324E70;--hell:#C9D4E2;--gelb:#FFD21E;--rand:max(5vw,20px);
+  --b-blau:#0D2B4F;--b-nacht:#081A30;--b-hell:#E8EEF5;--b-papier:#F4F6F9;--b-leise:#4A5A6C;--b-linie:#C9D4E2;--b-akzent:#FFD21E;--b-akzent-fg:#0D2B4F;--b-r:6px;
+  --b-kopf:"Shoulders",Impact,sans-serif;--b-kopf-w:800;--b-kopf-ls:0;--b-kopf-tt:uppercase}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:18px/1.55 "Onest",system-ui,sans-serif;color:#17212C;background:#fff;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--rand)}
+.buehne{position:relative;background:var(--blau);color:#fff;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.kopf__in{display:flex;align-items:center;gap:28px;height:84px;position:relative;z-index:3}
+.kopf__logo img{width:156px}
+.kopf nav{margin-left:auto;display:flex;gap:26px}
+.kopf nav a{color:var(--hell);text-decoration:none;font-size:16px}
+.kopf nav a:hover{color:#fff}
+.kopf__tel{display:inline-flex;align-items:center;gap:8px;background:var(--gelb);color:var(--blau);font-weight:700;text-decoration:none;font-size:17px;padding:11px 18px;border-radius:6px}
+.kopf__tel svg,.btn svg{width:19px;height:19px;flex:none}
+.baender{position:relative;z-index:1;margin-top:clamp(4px,1.5vh,20px);font-family:"Shoulders",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(64px,min(9vw,14.5vh),140px);line-height:.86;letter-spacing:-.005em;user-select:none}
+.band{display:flex;white-space:nowrap;width:max-content}
+.band span{display:inline-flex;align-items:center}
+.band i{display:inline-block;width:.3em;height:.34em;margin:0 .28em;background:var(--gelb);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.band--hohl span{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.38)}
+.band--hohl i{background:transparent;box-shadow:inset 0 0 0 3px rgba(255,212,30,.5)}
+.band--voll{color:#fff}
+.held{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:end;padding-block:clamp(20px,3vh,36px) clamp(28px,5vh,56px)}
+h1{margin:0}
+.spruch{display:block;font-family:"Shoulders",Impact,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(44px,4.6vw,72px);line-height:.92;letter-spacing:.005em}
+.unter{display:block;margin-top:16px;font-size:clamp(18px,1.4vw,20px);font-weight:400;line-height:1.45;color:var(--hell);max-width:30em}
+.unter b{color:#fff;font-weight:600}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:12px 24px;border-radius:6px;font-weight:700;font-size:18px;text-decoration:none;transition:background-color .15s,border-color .15s}
+.btn--ruf{background:var(--gelb);color:var(--blau)}
+.btn--ruf:hover{background:#FFE15C}
+.btn--wa{color:#fff;border:2px solid rgba(255,255,255,.4)}
+.btn--wa:hover{border-color:#fff}
+.belege{display:flex;flex-wrap:wrap;gap:6px 26px;margin:22px 0 0;padding:0;list-style:none;font-size:15.5px;color:var(--hell)}
+.belege b{color:#fff}
+.sterne{color:var(--gelb);letter-spacing:1px}
+.foto{position:relative;justify-self:end;width:min(100%,430px);margin-top:calc(-1 * clamp(80px,12vh,150px))}
+.foto figure{margin:0;padding:10px 10px 46px;background:#fff;transform:rotate(3deg);box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.foto figcaption{position:absolute;left:22px;bottom:12px;color:var(--blau);font:600 16px "Onest",sans-serif;transform:rotate(3deg);transform-origin:left bottom}
+.sticker{position:absolute;left:-46px;top:-34px;width:150px;height:150px;display:grid;place-content:center;text-align:center;border-radius:50%;background:var(--gelb);color:var(--blau);transform:rotate(-12deg);box-shadow:0 12px 24px -10px rgba(0,0,0,.5);text-decoration:none;line-height:1}
+.sticker small{font:700 13px "Onest",sans-serif}
+.sticker b{display:block;margin:2px 0;font:900 46px "Shoulders",Impact,sans-serif;letter-spacing:-.01em}
+.sticker:hover{transform:rotate(-6deg) scale(1.04)}
+.leiste{position:relative;z-index:2;background:var(--nacht)}
+.leiste ul{list-style:none;margin:0 auto;padding:0 var(--rand);max-width:1280px;display:flex;justify-content:space-between;gap:0 22px}
+.leiste li{flex:none}
+.leiste a{display:block;padding:17px 0;color:var(--hell);text-decoration:none;font-size:15.5px;font-weight:600;white-space:nowrap}
+.leiste a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+  .band{animation:laufen 46s linear infinite}
+  .band--rueck{animation-direction:reverse;animation-duration:54s}
+  .sticker{transition:transform .2s}
+  .foto figure{animation:rein .8s .1s cubic-bezier(.2,.8,.2,1) both}
+  .sticker{animation:kleben .45s .7s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes laufen{to{transform:translateX(-50%)}}
+  @keyframes rein{from{opacity:0;transform:rotate(9deg) translateY(30px)}}
+  @keyframes kleben{from{opacity:0;transform:rotate(-12deg) scale(1.5)}}
+}
+@media (max-width:1100px){.leiste ul{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}}
+@media (max-width:980px){.kopf nav{display:none}.kopf__tel{margin-left:auto}}
+@media (max-width:860px){
+  .buehne{min-height:0}
+  .kopf__in{height:68px}.kopf__logo img{width:132px}
+  .kopf__tel span{display:none}.kopf__tel{padding:11px 13px}
+  .baender{font-size:clamp(54px,17vw,84px)}
+  .band:nth-child(3){display:none}
+  .held{grid-template-columns:minmax(0,1fr)}
+  .spruch{font-size:clamp(40px,11.5vw,56px)}
+  .btn{flex:1 1 100%}
+  .foto{justify-self:center;margin:18px 0 0;width:min(86%,380px)}
+  .sticker{width:112px;height:112px;left:-26px;top:-26px}.sticker b{font-size:34px}.sticker small{font-size:11px}
+}
+/*@unterbau*/
+</style>
+</head>
+<body>
+<!--@vorschau-->
+<div class="buehne">
+  <header class="kopf">
+    <div class="wrap kopf__in">
+      <a class="kopf__logo" href="./" aria-label="Gebäudewerke, zur Startseite"><img src="logo/logo-quer-weiss.svg" width="156" height="40" alt="Gebäudewerke"></a>
+      <nav aria-label="Hauptmenü"><a href="#leistungen">Leistungen</a><a href="preise.html">Preise</a><a href="#team">Über uns</a><a href="#aktion">Neukunden-Aktion</a><a href="kontakt.html">Kontakt</a></nav>
+      <a class="kopf__tel" href="tel:+491637221790"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>0163 7221790</span></a>
+    </div>
+  </header>
+
+  <div class="baender" aria-hidden="true">
+    <div class="band band--hohl"><span>Hausmeister</span><i></i><span>Treppenhaus</span><i></i><span>Gartenpflege</span><i></i><span>Winterdienst</span><i></i><span>Hausmeister</span><i></i><span>Treppenhaus</span><i></i><span>Gartenpflege</span><i></i><span>Winterdienst</span><i></i><span>Hausmeister</span><i></i><span>Treppenhaus</span><i></i><span>Gartenpflege</span><i></i><span>Winterdienst</span><i></i><span>Hausmeister</span><i></i><span>Treppenhaus</span><i></i><span>Gartenpflege</span><i></i><span>Winterdienst</span><i></i></div>
+    <div class="band band--voll band--rueck"><span>Entrümpelung</span><i></i><span>Reparaturen</span><i></i><span>Schlösser</span><i></i><span>Glasreinigung</span><i></i><span>Entrümpelung</span><i></i><span>Reparaturen</span><i></i><span>Schlösser</span><i></i><span>Glasreinigung</span><i></i><span>Entrümpelung</span><i></i><span>Reparaturen</span><i></i><span>Schlösser</span><i></i><span>Glasreinigung</span><i></i><span>Entrümpelung</span><i></i><span>Reparaturen</span><i></i><span>Schlösser</span><i></i><span>Glasreinigung</span><i></i></div>
+    <div class="band band--hohl"><span>Büroreinigung</span><i></i><span>Übergaben</span><i></i><span>Gebäudereinigung</span><i></i><span>Mülltonnen</span><i></i><span>Büroreinigung</span><i></i><span>Übergaben</span><i></i><span>Gebäudereinigung</span><i></i><span>Mülltonnen</span><i></i><span>Büroreinigung</span><i></i><span>Übergaben</span><i></i><span>Gebäudereinigung</span><i></i><span>Mülltonnen</span><i></i><span>Büroreinigung</span><i></i><span>Übergaben</span><i></i><span>Gebäudereinigung</span><i></i><span>Mülltonnen</span><i></i></div>
+  </div>
+
+  <main id="inhalt" class="wrap held">
+    <div>
+      <h1 id="titel"><span class="spruch">Hecke, Schnee, Treppenhaus? Wir haben Bock drauf.</span>
+        <span class="unter"><b>Hausmeisterservice, Reinigung und Gartenpflege in Bruchsal.</b> Vier Jungs aus Hambrücken, eigenes Personal, Festpreis nach dem Ortstermin.</span></h1>
+      <div class="knoepfe">
+        <a class="btn btn--ruf" href="tel:+491637221790"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>0163 7221790 anrufen</a>
+        <a class="btn btn--wa" href="https://api.whatsapp.com/send?phone=491637221790&amp;text=Hallo%20Geb%C3%A4udewerke%2C%20ich%20habe%20eine%20Anfrage%20zu%20einem%20Objekt.">WhatsApp schreiben</a>
+      </div>
+      <ul class="belege">
+        <li><span class="sterne" aria-hidden="true">★★★★★</span> <b>5,0</b> bei Google</li>
+        <li><b>Meisterbrief</b> im Team</li>
+        <li><b>Anfahrt</b> im Preis</li>
+      </ul>
+    </div>
+    <div class="foto">
+      <figure><img src="fotos/handwerkerkoordination-bruchsal.webp" width="1200" height="900" alt="Zwei Mitarbeiter in Arbeitskleidung besprechen einen Auftrag" fetchpriority="high"><figcaption>Die Jungs. Aus Hambrücken.</figcaption></figure>
+      <a class="sticker" href="#aktion" aria-label="Neukunden-Aktion: bis zu 20 Prozent günstiger"><small>Neukunden</small><b>−20 %</b><small>bis zu</small></a>
+    </div>
+  </main>
+
+  <nav class="leiste" aria-label="Leistungen">
+    <ul>
+      <li><a href="hausmeisterservice.html">Hausmeisterservice</a></li><li><a href="treppenhausreinigung.html">Treppenhaus</a></li><li><a href="gebaeudereinigung.html">Gebäudereinigung</a></li><li><a href="bueroreinigung.html">Büro und Praxis</a></li><li><a href="gartenpflege.html">Garten</a></li><li><a href="winterdienst.html">Winterdienst</a></li><li><a href="kleinreparaturen.html">Reparaturen</a></li><li><a href="metallarbeiten-schloesser.html">Schlösser</a></li><li><a href="entruempelung.html">Entrümpelung</a></li><li><a href="wohnungsuebergabe.html">Übergaben</a></li>
+    </ul>
+  </nav>
+</div>
+
+<!--@unterbau-->
+</body>
+</html>
