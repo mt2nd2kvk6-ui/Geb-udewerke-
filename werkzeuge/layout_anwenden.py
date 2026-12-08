@@ -96,7 +96,7 @@ FUSS_LEISTUNGEN = [
     ('kleinreparaturen.html', 'Handwerkerservice'),
     ('metallarbeiten-schloesser.html', 'Schlösser und Metallarbeiten'),
 ]
-HAUPT = [('preise.html', 'Preise'), ('einsatzgebiet.html', 'Einsatzgebiet'),
+HAUPT = [('preise.html', 'Preisrahmen'), ('einsatzgebiet.html', 'Einsatzgebiet'),
          ('ratgeber/', 'Ratgeber'), ('ueber-uns.html', 'Über uns'), ('kontakt.html', 'Kontakt')]
 
 # Bewertungen: Seite -> (Variante, bevorzugtes Thema, Einfügen vor diesem Muster)
@@ -186,14 +186,19 @@ V_TRACKING = version('assets/js/tracking.js')
 JS_KLASSE = "<script>document.documentElement.classList.add('js')</script>"
 
 
-def kopf_block(b):
+def kopf_block(b, seite=''):
+    # Fira Sans 400 und 600 auf jeder Seite, die schmale Fira Sans Condensed nur auf der Startseite (Aushang oben)
+    schmal = (f'<link rel="preload" href="{b}assets/fonts/fira-sans-condensed-600.woff2" as="font" type="font/woff2" crossorigin>\n'
+              if seite == 'index.html' else '')
     return ('<!-- layout:kopf-start (automatisch: werkzeuge/layout_anwenden.py, nicht von Hand ändern) -->\n'
             f'<link rel="icon" href="{b}favicon.ico" sizes="48x48">\n'
             f'<link rel="icon" href="{b}favicon.svg" type="image/svg+xml">\n'
             f'<link rel="icon" type="image/png" sizes="32x32" href="{b}favicon-32.png">\n'
             f'<link rel="apple-touch-icon" href="{b}apple-touch-icon.png">\n'
             f'<link rel="manifest" href="{b}site.webmanifest">\n'
-            f'<link rel="preload" href="{b}assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{b}assets/fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{b}assets/fonts/fira-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'{schmal}'
             f'{JS_KLASSE}\n'
             f'<style>{CSS.replace("{{BASIS}}", b)}</style>\n'
             f'<script src="{b}assets/js/consent.js?v={V_CONSENT}" defer></script>\n'
@@ -204,14 +209,14 @@ def kopf_block(b):
 
 ALTE_KOPF_TEILE = [
     r'<link rel="icon"[^>]*>\n?', r'<link rel="apple-touch-icon"[^>]*>\n?', r'<link rel="manifest"[^>]*>\n?',
-    r'<link rel="preload"[^>]*\.woff2[^>]*>\n?', r'<style>.*?</style>\n?',
+    r'(?:<link rel="preload"[^>]*\.woff2[^>]*>\n?)+', r'<style>.*?</style>\n?',
     r'<script src="[^"]*assets/js/(?:consent|main|tracking)\.js[^"]*"[^>]*></script>\n?',
     r"<script>document\.documentElement\.classList\.add\('js'\)</script>\n?",
 ]
 
 
-def kopf_anwenden(s, b):
-    block = kopf_block(b)
+def kopf_anwenden(s, b, seite=''):
+    block = kopf_block(b, seite)
     m = re.search(r'<!-- layout:kopf-start.*?<!-- layout:kopf-ende -->', s, re.S)
     if m:
         return s[:m.start()] + block + s[m.end():]
@@ -257,17 +262,17 @@ def header(seite, b):
     return f'''
 <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
 <header class="kopf"><div class="wrap">
-<a class="kopf__logo" href="/"><img src="{b}assets/img/logo-quer-weiss.svg" width="1716" height="442" alt="Gebäudewerke Logo, zur Startseite"></a>
+<a class="kopf__logo" href="/"><img src="{b}assets/img/logo-quer.svg" width="1716" height="442" alt="Gebäudewerke Logo, zur Startseite"></a>
 <nav id="hauptnavigation" class="nav" aria-label="Hauptnavigation">
 <button class="menue-knopf nav__schliessen" type="button" aria-label="Menü schließen">{I_ZU}</button>
 <ul class="nav__liste">
 <li><button class="nav__link" type="button" data-untermenue aria-expanded="false" aria-controls="unter-leistungen"{knopf_cur}>Leistungen {I_RUNTER}</button>
 <ul class="nav__unter" id="unter-leistungen">{unter}</ul></li>
 {punkte}</ul>
-<div class="nav__mobil"><a class="btn btn--weiss" href="{TEL}" data-pos="kopf">{I_TEL}Anrufen: 0163 7221790</a><a class="btn btn--wa" href="{WA}" rel="noopener" target="_blank" data-pos="kopf">{I_WA}WhatsApp schreiben</a></div>
+<div class="nav__mobil"><a class="btn btn--voll" href="{TEL}" data-pos="kopf">{I_TEL}Anrufen: 0163 7221790</a><a class="btn btn--wa" href="{WA}" rel="noopener" target="_blank" data-pos="kopf">{I_WA}WhatsApp schreiben</a></div>
 </nav>
 <div class="kopf__aktionen">
-<a class="btn btn--rand kopf__tel" href="{TEL}" data-pos="kopf">{I_TEL}<span class="kopf__btntext">Anrufen</span></a>
+<a class="kopf__tel" href="{TEL}" data-pos="kopf">{I_TEL}<span><span class="visuell-versteckt">Anrufen: </span>0163 7221790</span></a>
 <a class="btn btn--wa kopf__wa" href="{WA}" rel="noopener" target="_blank" data-pos="kopf">{I_WA}<span class="kopf__btntext">WhatsApp</span></a>
 <button class="menue-knopf" id="menue-oeffnen" type="button" aria-controls="hauptnavigation" aria-expanded="false" aria-label="Menü öffnen">{I_MENUE}</button>
 </div>
@@ -298,31 +303,31 @@ def fuss_siegel():
     punkte = ''
     for k, t, u in VERZEICHNISSE:
         klasse = ' class="fuss__siegel--google"' if k == 'google' else ''
-        punkte += f'<li><a{klasse} href="{u}" rel="noopener" target="_blank" data-verzeichnis="{k}">{I_STERN}{t}</a></li>'
-    return f'<div class="fuss__siegel"><p class="fuss__siegel-titel">Bewerten Sie uns:</p><ul>{punkte}</ul></div>'
+        punkte += f'<li><a{klasse} href="{u}" rel="noopener" target="_blank" data-verzeichnis="{k}">{t}</a></li>'
+    return f'<div class="fuss__siegel"><p class="fuss__siegel-titel">Hier finden und bewerten Sie uns:</p><ul>{punkte}</ul></div>'
 
 
 def footer(seite, b, url, titel):
     leist = ''.join(f'<li><a href="{b}{h}">{t}</a></li>' for h, t in FUSS_LEISTUNGEN)
-    teilen = (f'<p class="teilen">Seite teilen: <a href="https://wa.me/?text={q(url)}" rel="noopener" target="_blank" data-teilen="whatsapp">Per WhatsApp teilen</a> · '
-              f'<a href="mailto:?subject={q(titel)}&amp;body={q(url)}" data-teilen="email">Per E-Mail teilen</a> · '
-              '<a href="https://www.instagram.com/gebaeudewerke" rel="noopener" target="_blank">Gebäudewerke auf Instagram</a></p>')
+    teilen = (f'<ul class="teilen"><li><a href="https://wa.me/?text={q(url)}" rel="noopener" target="_blank" data-teilen="whatsapp">Seite per WhatsApp teilen</a></li>'
+              f'<li><a href="mailto:?subject={q(titel)}&amp;body={q(url)}" data-teilen="email">Per E-Mail teilen</a></li>'
+              '<li><a href="https://www.instagram.com/gebaeudewerke" rel="noopener" target="_blank">Instagram</a></li></ul>')
     return f'''
 <footer class="fuss"><div class="wrap">
 <div class="fuss__raster">
 <div><a class="fuss__logo" href="/"><img src="{b}assets/img/logo-quer-weiss.svg" width="1716" height="442" alt="Gebäudewerke Logo, zur Startseite" loading="lazy"></a>
 <p class="fuss__text">Hausmeisterservice, Gebäudereinigung, Gartenpflege und Winterdienst für Wohnanlagen, Eigentümergemeinschaften und Gewerbe in Bruchsal und im Landkreis Karlsruhe.</p>
 <address>Gebäudewerke GbR<br>Allmend 2<br>76707 Hambrücken<br>Telefon und WhatsApp: <a href="{TEL}" data-pos="fuss">0163 7221790</a><br><a href="mailto:info@gebaeudewerke.de" data-pos="fuss">E-Mail an info@gebaeudewerke.de</a></address>
-<a class="fuss__google google-hinweis" href="{GOOGLE}" rel="noopener" target="_blank">{sterne()}<span>{SCHNITT_DE} Sterne · {ANZAHL} Bewertungen auf Google</span></a></div>
+<a class="fuss__google google-hinweis" href="{GOOGLE}" rel="noopener" target="_blank">{sterne()}<span>{SCHNITT_DE} Sterne aus {ANZAHL} Bewertungen auf Google</span></a></div>
 <div><p class="fuss__titel">Leistungen</p><ul>{leist}</ul></div>
-<div><p class="fuss__titel">Unternehmen</p><ul><li><a href="{b}preise.html">Preise und Richtpreise</a></li><li><a href="{b}einsatzgebiet.html">Einsatzgebiet</a></li><li><a href="{b}ueber-uns.html">Team und Unternehmen</a></li><li><a href="{b}ratgeber/">Ratgeber</a></li><li><a href="{b}karriere.html">Jobs bei Gebäudewerke</a></li><li><a href="{b}kontakt.html">Kontakt und Anfahrt</a></li></ul></div>
+<div><p class="fuss__titel">Unternehmen</p><ul><li><a href="{b}preise.html">Preisrahmen</a></li><li><a href="{b}einsatzgebiet.html">Einsatzgebiet</a></li><li><a href="{b}ueber-uns.html">Team und Unternehmen</a></li><li><a href="{b}ratgeber/">Ratgeber</a></li><li><a href="{b}karriere.html">Jobs bei Gebäudewerke</a></li><li><a href="{b}kontakt.html">Kontakt und Anfahrt</a></li></ul></div>
 <div><p class="fuss__titel">Erreichbarkeit</p><ul><li>Büro: Mo bis Fr 7 bis 17 Uhr</li><li>Notdienst: täglich 17 bis 24 Uhr</li><li><a href="{b}einsatzgebiet.html">Einsatzgebiet: Bruchsal und Landkreis Karlsruhe</a></li><li><a href="{WA}" rel="noopener" target="_blank" data-pos="fuss">Nachricht per WhatsApp</a></li></ul></div>
 </div>
 {fuss_siegel()}
 <div class="fuss__unten"><span>© 2026 Gebäudewerke GbR</span>{teilen}<ul><li><a href="{b}impressum.html">Impressum</a></li><li><a href="{b}datenschutz.html">Datenschutz</a></li><li><a href="{b}datenschutz.html#google-analytics" data-cookie-einstellungen>Cookie-Einstellungen</a></li></ul></div>
 </div></footer>
 <nav class="mobilleiste" aria-label="Schnellkontakt mobil">
-<a class="btn btn--weiss" href="{TEL}" data-pos="mobilleiste">{I_TEL}<span>Anrufen</span></a>
+<a class="btn btn--voll" href="{TEL}" data-pos="mobilleiste">{I_TEL}<span>Anrufen</span></a>
 <a class="btn btn--wa" href="{WA}" rel="noopener" target="_blank" data-pos="mobilleiste">{I_WA}<span>WhatsApp</span></a>
 </nav>
 '''
@@ -342,7 +347,7 @@ def bewertungen_html(variante, thema, hintergrund, ohne=None):
         karten += (f'<li class="bewertung"><figure>{sterne(int(r["sterne"]), True)}'
                    f'<blockquote><p>{text}</p></blockquote>'
                    f'<figcaption><span class="bewertung__initial" aria-hidden="true">{html.escape(r["name"][:1].upper())}</span>'
-                   f'<span><strong>{name}</strong><span>{monat(r["datum"])} · Google</span></span></figcaption></figure></li>')
+                   f'<span><strong>{name}</strong><span>auf Google, {monat(r["datum"])}</span></span></figcaption></figure></li>')
     klasse = 'abschnitt bewertungen' + (' abschnitt--kalk' if hintergrund == 'kalk' else '') + (' bewertungen--kompakt' if variante == 'kompakt' else '')
     titel = 'Was Kunden über uns sagen' if variante == 'voll' else 'Kundenstimmen auf Google'
     return f'''<!-- bewertungen:start
@@ -356,14 +361,14 @@ ausführen. Bewertungen ohne Text erscheinen nur in der Anzahl, nicht im Laufban
 <div class="bewertungen__kopf">
 <div><h2 id="bewertungen-titel">{titel}</h2>
 <p class="bewertungen__schnitt">{hinweis()}</p></div>
-<div class="btn-reihe"><a class="btn btn--voll" href="{SCHREIBEN}" rel="noopener" target="_blank">Bewertung schreiben</a></div>
+<div class="btn-reihe"><a class="btn btn--rand" href="{SCHREIBEN}" rel="noopener" target="_blank">Bewertung schreiben</a></div>
 </div>
 <div class="laufband" data-laufband tabindex="0" role="region" aria-label="Kundenstimmen, horizontal scrollbar">
 <div class="laufband__spur">
 <ul class="laufband__gruppe">{karten}</ul>
 </div>
 </div>
-<div class="bewertungen__fuss laufband__steuerung" hidden><button class="laufband__pfeil" type="button" data-richtung="-1" aria-label="Vorherige Bewertungen">{I_LINKS}</button><button class="laufband__pfeil" type="button" data-richtung="1" aria-label="Weitere Bewertungen">{I_RECHTS}</button><button class="laufband__knopf" type="button">{I_PAUSE}{I_PLAY}<span>Laufband anhalten</span></button></div>
+<div class="bewertungen__fuss laufband__steuerung" hidden><button class="laufband__pfeil" type="button" data-richtung="-1" aria-label="Vorherige Bewertungen">{I_LINKS}</button><button class="laufband__pfeil" type="button" data-richtung="1" aria-label="Weitere Bewertungen">{I_RECHTS}</button></div>
 </div></section>
 <!-- bewertungen:ende -->'''
 
@@ -408,7 +413,7 @@ def teaser_karte(m, b):
     thema = f'<span class="teaser__thema">{a["thema"]}</span>' if a['thema'] else ''
     return (f'<li><a class="teaser" href="{href}"><span class="teaser__bild"><img src="{bild}" width="800" height="600" alt="{html.escape(html.unescape(a['bildtext'] or ''), quote=True)}" loading="lazy" decoding="async"></span>'
             f'<span class="teaser__text">{thema}<span class="teaser__titel">{titel}</span>'
-            f'<span class="teaser__mehr" aria-hidden="true">Weiterlesen {I_PFEIL}</span></span></a></li>')
+            '</span></a></li>')
 
 
 def teaser_anwenden(main, b):
@@ -431,9 +436,9 @@ def vertrauen_html():
     return ('<!-- vertrauen:start (automatisch: werkzeuge/layout_anwenden.py) -->\n'
             '<div class="vertrauen"><div class="wrap"><ul class="vertrauen__liste">'
             f'<li class="vertrauen__google">{hinweis_kurz()}</li>'
-            f'<li>{I_SCHILD}<span><strong>Betriebshaftpflicht</strong><span>bis 5 Mio. Euro</span></span></li>'
-            f'<li>{I_TEAM}<span><strong>Eigenes Personal</strong><span>keine Subunternehmer</span></span></li>'
-            f'<li>{I_PREIS}<span><strong>Festpreis</strong><span>nach dem Ortstermin</span></span></li>'
+            '<li><strong>Betriebshaftpflicht</strong> bis 5 Mio. Euro</li>'
+            '<li><strong>Eigenes Personal</strong>, keine Subunternehmer</li>'
+            '<li><strong>Festpreis</strong> nach dem Ortstermin</li>'
             '</ul></div></div>\n<!-- vertrauen:ende -->')
 
 
@@ -465,9 +470,9 @@ def kontaktband_anwenden(main):
                 f'<div class="cta-band__text">{h2.group(0)}{p}</div>\n'
                 f'<a class="riesennummer" href="{TEL}" data-pos="kontaktblock">0163 7221790</a>\n'
                 f'<div class="cta-band__knoepfe"><a class="btn btn--wa btn--gross" href="{WA}" rel="noopener" target="_blank" data-pos="kontaktblock">{I_WA}'
-                f'<span class="btn__zwei"><span class="btn__klein">Auch mit Foto</span><span class="btn__gross">WhatsApp schreiben</span></span></a>'
-                f'<a class="btn btn--rand" href="/kontakt.html" data-pos="kontaktblock">Anfrage per Formular</a></div>\n'
-                f'<p class="cta-sterne">{hinweis_kurz()} · Mo bis Fr 7 bis 17 Uhr · Notdienst täglich 17 bis 24 Uhr</p>\n'
+                'WhatsApp schreiben</a>'
+                f'<a class="btn btn--hellrand" href="/kontakt.html" data-pos="kontaktblock">Anfrage per Formular</a></div>\n'
+                f'<p class="cta-sterne">Büro Montag bis Freitag 7 bis 17 Uhr, Notdienst täglich 17 bis 24 Uhr. Fotos gern per WhatsApp. {hinweis_kurz()}</p>\n'
                 '</div></section>')
     return re.sub(r'<section class="cta-band"[^>]*>.*?</section>', neu, main, flags=re.S)
 
@@ -505,7 +510,7 @@ def geprueft_anwenden(s, main):
     text = re.sub(r'<(script|style|svg)\b.*?</\1>', ' ', text, flags=re.S)
     woerter = len(re.findall(r'[0-9A-Za-zÄÖÜäöüß]+', html.unescape(re.sub(r'<[^>]+>', ' ', text))))
     teile.append(f'{max(1, round(woerter / 200))} Min. Lesezeit')
-    zeile = f'\n<p class="beitrag-geprueft">{" · ".join(teile)}</p>'
+    zeile = f'\n<p class="beitrag-geprueft">{", ".join(teile)}</p>'
     return main[:m.end()] + zeile + main[m.end():]
 
 
@@ -573,13 +578,13 @@ def org_vorlage():
 
 # ---------------------------------------------------------------- Relaunch 12/2026: Bewertung und Preis im Seitenkopf, Kundenstimme
 
-# Preisangabe je Leistungsseite, Werte aus der Preistabelle auf preise.html
+# Preisangabe je Leistungsseite, Werte aus dem Preisrahmen auf preise.html (Stand 12/2026)
 KOPF_PREIS = {
-    'hausmeisterservice.html': 'Richtpreis ab 111 € netto im Monat',
-    'bueroreinigung.html': 'ab 382 € netto im Monat (50 m², dreimal pro Woche)',
-    'gebaeudereinigung.html': 'Fensterreinigung ab 200 € netto',
-    'gartenpflege.html': 'Grünpflege bis 250 m² ab 128 € netto',
-    'winterdienst.html': 'ganze Saison ab 1.220 € netto (bis 120 m²)',
+    'hausmeisterservice.html': 'Preisrahmen 67 bis 94 € netto im Monat (bis 6 Einheiten)',
+    'bueroreinigung.html': 'Preisrahmen 229 bis 325 € netto im Monat (50 m², dreimal pro Woche)',
+    'gebaeudereinigung.html': 'Fensterreinigung 125 bis 170 € netto (bis 30 m²)',
+    'gartenpflege.html': 'Grünpflege bis 250 m² einmalig 125 € netto',
+    'winterdienst.html': 'Saison 732 bis 1.037 € netto (bis 120 m²)',
 }
 # Kundenstimme je Leistungsseite: echte Google-Bewertung aus projekt/google-profil.json, passend zum Thema
 STIMME = {
@@ -595,7 +600,7 @@ def kopfbeleg_html(seite):
     preis = KOPF_PREIS.get(seite, 'Festpreis nach kostenlosem Ortstermin')
     return ('<!-- kopfbeleg:start (automatisch: werkzeuge/layout_anwenden.py) -->'
             f'<p class="kopfbeleg" data-pos="hero"><a class="kopfbeleg__sterne" href="{GOOGLE}" rel="noopener" target="_blank">{sterne()}'
-            f'<span><b>{SCHNITT_DE}</b> · {ANZAHL} Bewertungen auf Google</span></a><span class="kopfbeleg__preis">{preis}</span></p>'
+            f'<span><b>{SCHNITT_DE}</b> von 5 Sternen, {ANZAHL} Bewertungen auf Google</span></a><span class="kopfbeleg__preis">{preis}</span></p>'
             '<!-- kopfbeleg:ende -->')
 
 
@@ -618,7 +623,7 @@ def stimme_anwenden(main, seite):
              f'<section class="stimme" aria-label="Kundenstimme" data-pos="kundenstimme"><div class="wrap"><figure class="stimme__karte">{sterne(int(r["sterne"]), True)}'
              f'<blockquote><p>{text}</p></blockquote>'
              f'<figcaption><span class="stimme__initial" aria-hidden="true">{html.escape(r["name"][:1].upper())}</span>'
-             f'<span><strong>{html.escape(r["name"])}</strong><span>{monat(r["datum"])} · Google-Bewertung</span></span></figcaption></figure>'
+             f'<span><strong>{html.escape(r["name"])}</strong><span>Google-Bewertung, {monat(r["datum"])}</span></span></figcaption></figure>'
              f'<a class="stimme__mehr" href="{GOOGLE}" rel="noopener" target="_blank">Alle {ANZAHL} Bewertungen auf Google, Schnitt {SCHNITT_DE}</a></div></section>\n'
              '<!-- stimme:ende -->')
     return main[:m.end()] + block + main[m.end():]
@@ -627,8 +632,8 @@ def stimme_anwenden(main, seite):
 # Produktbewertung je indexierbarer URL (Wunsch Inhaber 25.11.2026: Sterne unter jeder URL).
 # Werte aus projekt/google-profil.json, sichtbar im Fuß jeder Seite.
 KW = json.load(open(os.path.join(BASIS, 'projekt', 'seo', 'hauptkeywords.json'), encoding='utf-8'))
-ANGEBOT_ALLGEMEIN = {'@type': 'AggregateOffer', 'priceCurrency': 'EUR', 'lowPrice': '77', 'highPrice': '1785',
-                     'description': 'Richtpreise netto laut Preisliste, verbindlicher Festpreis nach kostenlosem Ortstermin.',
+ANGEBOT_ALLGEMEIN = {'@type': 'AggregateOffer', 'priceCurrency': 'EUR', 'lowPrice': '46', 'highPrice': '1517', 'offerCount': '27',
+                     'description': 'Preisrahmen netto, Anfahrt inklusive, verbindlicher Festpreis nach kostenlosem Ortstermin. Mindestauftragswert 125 € netto bei einmaligen Leistungen.',
                      'url': 'https://gebaeudewerke.de/preise.html'}
 
 
@@ -650,7 +655,14 @@ def produkt(graph, seite, s):
          'brand': {'@type': 'Brand', 'name': 'Gebäudewerke'},
          'aggregateRating': rating(),
          'offers': dict(dienst['offers']) if dienst else dict(ANGEBOT_ALLGEMEIN)}
+    # Google-Produkt-Snippets verlangen offerCount bei AggregateOffer (Hinweis Search Console, 12/2026)
+    if p['offers'].get('@type') == 'AggregateOffer' and 'offerCount' not in p['offers']:
+        p['offers']['offerCount'] = ANGEBOTE_ANZAHL.get(seite, '1')
     return p
+
+
+# Anzahl der Preiszeilen je Leistung auf preise.html
+ANGEBOTE_ANZAHL = {'hausmeisterservice.html': '3', 'winterdienst.html': '2', 'bueroreinigung.html': '4'}
 
 
 LEISTUNGEN_SEITEN = {x[0] for x in LEISTUNGEN}
@@ -701,7 +713,7 @@ def anwenden(seite):
     s = alt.replace(ALT_GOOGLE, GOOGLE)
     s = HINWEIS_MUSTER.sub(HINWEIS, s)   # Bewertungsangaben überall auf dem Stand von google-profil.json
     b = '/' if (seite.startswith('ratgeber/') or seite == '404.html') else ''
-    s = kopf_anwenden(s, b)
+    s = kopf_anwenden(s, b, seite)
     s = jsonld_anwenden(s, seite)
 
     titel = html.unescape(re.search(r'<title>(.*?)</title>', s, re.S).group(1).strip())

@@ -50,87 +50,26 @@
     });
   });
 
-  /* ---------- Sanftes Einblenden unterhalb des ersten Bildschirms ---------- */
-  if (!ruhig && 'IntersectionObserver' in window) spaeter(function () {
-    var auswahl = '.abschnitt__kopf,.kopfteil,.antwort,.umfang__gruppe,.ablauf>li,.teaser,.leistung,.person,.zusagen>li,' +
-      '.steckbrief,.stelle,.ratgeber-karte,.pruefliste,.kosten,.start-ratgeber>li,.faq';
-    var hoehe = window.innerHeight || 800;
-    var b = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('sichtbar'); b.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-    var unten = $$(auswahl).filter(function (el) { return el.getBoundingClientRect().top >= hoehe; });   // erst alles messen
-    unten.forEach(function (el) {                                                                        // dann schreiben
-      var i = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-      el.style.setProperty('--verz', (Math.min(i, 5) * 0.06) + 's');
-      el.classList.add('einblenden');
-      b.observe(el);
-    });
-  });
-
-  /* ---------- Bewertungen: Laufband ----------
-     Läuft über scrollLeft statt CSS-Animation: so gehen Wischen, Pfeile und Anhalten in jedem Browser.
-     Die Kopie der Karten dient nur der Schleife und steht nicht im HTML. Bei „Bewegung reduzieren“ steht
-     das Band, Pfeile und Wischen funktionieren trotzdem. */
+  /* ---------- Bewertungen: Band zum Wischen ----------
+     Kein Selbstlauf (Gestaltung 12/2026): Wer lesen will, wischt oder nutzt die Pfeile.
+     Am Ende springt der Pfeil an den Anfang zurück und umgekehrt. */
   spaeter(function () {
     $$('[data-laufband]').forEach(function (band) {
-      var gruppe = $('.laufband__gruppe', band);
       var steuer = band.parentElement && $('.laufband__steuerung', band.parentElement);
-      if (!gruppe) return;
-      if (!$('.laufband__gruppe[aria-hidden="true"]', band)) {
-        var kopie = gruppe.cloneNode(true);
-        kopie.setAttribute('aria-hidden', 'true');
-        $$('[role="img"]', kopie).forEach(function (e) { e.removeAttribute('role'); e.removeAttribute('aria-label'); e.setAttribute('aria-hidden', 'true'); });
-        gruppe.parentNode.appendChild(kopie);
-      }
-      var TEMPO = 0.045;                       // Pixel pro Millisekunde
-      var laeuft = !ruhig, sichtbar = true, ruheBis = 0, letzte = 0, pos = band.scrollLeft, breite = 0;
-      var knopf = steuer && $('.laufband__knopf', steuer), text = knopf && $('span', knopf);
-      var messen = function () { breite = gruppe.getBoundingClientRect().width + (parseFloat(getComputedStyle(gruppe.parentNode).columnGap) || 16); };
-      var karte = function () { var k = $('.bewertung', gruppe); return k ? k.getBoundingClientRect().width + 16 : 320; };
-      var anzeigen = function () {
-        if (text) text.textContent = laeuft ? 'Laufband anhalten' : 'Laufband fortsetzen';
-        if (knopf) knopf.classList.toggle('ist-pause', !laeuft);
-      };
-      var ruhe = function (ms) { ruheBis = performance.now() + ms; };
-      messen();
-      window.addEventListener('resize', messen, { passive: true });
-      ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { band.addEventListener(ev, function () { ruhe(4000); }, { passive: true }); });
-      var tick = function (t) {
-        if (laeuft && sichtbar && t > ruheBis && !band.matches(':focus-visible')) {
-          if (Math.abs(band.scrollLeft - pos) > 2) pos = band.scrollLeft;     // nach Wischen oder Pfeil dort weiter
-          pos += (letzte ? Math.min(50, t - letzte) : 16) * TEMPO;
-          if (breite && pos >= breite) pos -= breite;
-          band.scrollLeft = pos;
-        } else pos = band.scrollLeft;
-        letzte = t;
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      if (steuer) {
-        steuer.hidden = false;
-        $$('.laufband__pfeil', steuer).forEach(function (pf) {
-          pf.addEventListener('click', function () {
-            var r = +pf.getAttribute('data-richtung'), d = karte();
-            if (breite) {
-              if (r > 0 && band.scrollLeft + d >= breite) band.scrollLeft -= breite;
-              if (r < 0 && band.scrollLeft - d < 0) band.scrollLeft += breite;
-            }
-            ruhe(5000);
-            band.scrollBy({ left: r * d, behavior: ruhig ? 'auto' : 'smooth' });
-          });
+      if (!steuer) return;
+      var karte = function () { var k = $('.bewertung', band); return k ? k.getBoundingClientRect().width + 16 : 320; };
+      steuer.hidden = false;
+      $$('.laufband__pfeil', steuer).forEach(function (pf) {
+        pf.addEventListener('click', function () {
+          var r = +pf.getAttribute('data-richtung'), max = band.scrollWidth - band.clientWidth, ziel = band.scrollLeft + r * karte();
+          if (r > 0 && band.scrollLeft >= max - 4) ziel = 0;
+          if (r < 0 && band.scrollLeft <= 4) ziel = max;
+          band.scrollTo({ left: ziel, behavior: ruhig ? 'auto' : 'smooth' });
         });
-        if (knopf) knopf.addEventListener('click', function () {
-          laeuft = !laeuft;
-          if (laeuft) ruheBis = 0; else document.dispatchEvent(new CustomEvent('gw:laufband'));
-          anzeigen();
-        });
-        anzeigen();
-      }
-      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { sichtbar = e[0].isIntersecting; }).observe(band);
+      });
     });
   });
 
-  /* ---------- Zwei-Klick-Karte: Google Maps erst nach Klick ---------- */
   $$('[data-karte-laden]').forEach(function (knopf) {
     knopf.addEventListener('click', function () {
       var box = knopf.closest('.karte');
@@ -274,7 +213,7 @@
   function regeln(jetzt, w) {
     var b = berlin(jetzt), so = b.wt === 0 || feiertagBW(b), sa = b.wt === 6;
     var bis = so ? '9 Uhr' : sa ? '8 Uhr' : '7 Uhr', name = so && b.wt !== 0 ? 'Feiertag' : WT[b.wt];
-    setze('kopf', 'Bruchsal · ' + WT[b.wt] + ', ' + b.t + '. ' + MON[b.m - 1] + ' ' + b.j);
+    setze('kopf', 'Bruchsal, ' + WT[b.wt] + ', ' + b.t + '. ' + MON[b.m - 1] + ' ' + b.j);
     setze('datum', WT[b.wt].slice(0, 2) + ' ' + zwei(b.t) + '.' + zwei(b.m) + '.');
     setze('zeit', zwei(b.std) + ':' + zwei(b.min) + ' Uhr');
     setze('raeumen', 'Heute (' + name + '): Gehwege geräumt und gestreut bis ' + bis + ', Pflicht endet um 20 Uhr');
@@ -283,7 +222,7 @@
     var start = b.m >= 11 ? Date.UTC(b.j, 10, 1) : Date.UTC(b.j - 1, 10, 1), ende = b.m >= 11 ? Date.UTC(b.j + 1, 2, 31) : Date.UTC(b.j, 2, 31);
     var laeuft = heute >= start && heute <= ende, tag = Math.round((heute - start) / 864e5) + 1, von = Math.round((ende - start) / 864e5) + 1;
     setze('saison', laeuft ? 'Saison läuft, Tag ' + tag + ' von ' + von + ' (1. November bis 31. März)' : 'Nächste Saison ab 1. November, in ' + Math.round((Date.UTC(b.j, 10, 1) - heute) / 864e5) + ' Tagen');
-    setze('saison-kurz', laeuft ? 'Saison läuft · Tag ' + tag : 'Saison ab 1. November');
+    setze('saison-kurz', laeuft ? 'Saison läuft, Tag ' + tag : 'Saison ab 1. November');
     var schonzeit = b.m >= 3 && b.m <= 9, frost = w && typeof w.temperatur === 'number' && w.temperatur <= 0;
     setze('hecke', schonzeit ? 'Bis 30. September nur schonender Form- und Pflegeschnitt' : 'Starker Rückschnitt erlaubt bis Ende Februar, an frostfreien Tagen' + (frost ? ' (heute Frost, besser warten)' : ''));
     setze('hecke-kurz', schonzeit ? 'Heckenschnitt heute: nur schonend bis 30. September' : 'Heckenschnitt heute: starker Rückschnitt erlaubt' + (frost ? ', bei Frost warten' : ''));
@@ -301,19 +240,19 @@
     var text = BESCHREIBUNG[w.icon] || BESCHREIBUNG[w.zustand] || 'keine Angabe';
     var wind = typeof w.wind === 'number' ? ', Wind ' + Math.round(w.wind) + ' km/h' : '';
     setze('grad', grad); setze('grad2', grad);
-    setze('wetter', text + wind + (w.station ? ' · DWD-Station ' + w.station : ''));
+    setze('wetter', text + wind + (w.station ? ', DWD-Station ' + w.station : ''));
     setze('wetter2', text + (typeof w.niederschlag === 'number' && w.niederschlag > 0 ? ', ' + w.niederschlag.toFixed(1).replace('.', ',') + ' mm in der letzten Stunde' : ''));
     var warn = (w.warnungen || []).map(function (a) { return a.titel || a.ereignis; }).filter(Boolean);
-    var wt = warn.length ? warn.join(' · ') : 'keine amtliche Warnung für Bruchsal';
+    var wt = warn.length ? warn.join('; ') : 'keine amtliche Warnung für Bruchsal';
     setze('warnung', wt); setze('warnung2', wt);
     $$('[data-heute="warnung"],[data-heute="warnung2"]').forEach(function (el) { el.classList.toggle('warn', warn.length > 0); });
-    setze('status', 'Live'); setze('quelle', 'DWD'); setze('quelle2', 'DWD');
+    setze('status', 'Wetter vom DWD'); setze('quelle', 'DWD'); setze('quelle2', 'DWD');
     var chip = document.getElementById('live-chip');
     if (chip) {
       chip.classList.remove('beispiel');
       var zeile = document.createElement('span');   // eine Zeile, damit der Text im Chip fließt
-      zeile.textContent = 'Bruchsal jetzt ' + grad + ', ' + text + ' · ';
-      if (warn.length) { var bb = document.createElement('b'); bb.textContent = warn[0]; zeile.appendChild(bb); zeile.appendChild(document.createTextNode(' · ')); }
+      zeile.textContent = 'Bruchsal jetzt ' + grad + ', ' + text + ', ';
+      if (warn.length) { var bb = document.createElement('b'); bb.textContent = warn[0]; zeile.appendChild(bb); zeile.appendChild(document.createTextNode(', ')); }
       zeile.appendChild(document.createTextNode('DWD'));
       chip.textContent = ''; chip.appendChild(zeile);
     }
