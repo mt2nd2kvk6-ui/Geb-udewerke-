@@ -8,7 +8,8 @@ WEB = os.path.join(REPO, 'website')
 AUS = os.path.join(REPO, 'ausgabe', 'startseiten')
 seiten = sorted(os.path.basename(p) for p in glob.glob(os.path.join(HIER, '[1-9]-*.html')))
 namen = {'1-feierabend.html': 'Feierabend', '2-die-jungs.html': 'Die Jungs', '3-um-die-ecke.html': 'Um die Ecke',
-         '4-was-ist-los.html': 'Was ist los?', '5-die-nummer.html': 'Die Nummer'}
+         '4-was-ist-los.html': 'Was ist los?', '5-die-nummer.html': 'Die Nummer',
+         '6-was-ist-los-ausgebaut.html': 'Was ist los?, ausgebaut'}
 unter_html = open(os.path.join(HIER, 'unterbau.html'), encoding='utf-8').read()
 unter_css = open(os.path.join(HIER, 'unterbau.css'), encoding='utf-8').read()
 VS_CSS = ('.vs{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:7px max(5vw,20px);'
@@ -34,6 +35,8 @@ alles = ''
 for i, s in enumerate(seiten):
     t = open(os.path.join(HIER, s), encoding='utf-8').read()
     t = t.replace('/*@unterbau*/', unter_css + VS_CSS).replace('<!--@unterbau-->', unter_html + VS_JS)
+    if VS_CSS not in t:
+        t = t.replace('</style>', VS_CSS + '</style>', 1).replace('</body>', VS_JS + '</body>', 1)
     t = t.replace('<!--@vorschau-->', vorschau(i, s))
     t = t.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
     open(os.path.join(AUS, s), 'w', encoding='utf-8').write(t)
@@ -42,7 +45,7 @@ shutil.copytree(os.path.join(HIER, 'schriften'), os.path.join(AUS, 'schriften'))
 os.makedirs(os.path.join(AUS, 'fotos')); os.makedirs(os.path.join(AUS, 'logo'))
 for p in glob.glob(os.path.join(WEB, 'assets', 'img', 'fotos', '*.webp')):
     stamm = os.path.basename(p)[:-5]
-    if not stamm.endswith('-klein') and re.search(r'[\'"/]' + re.escape(stamm) + r'(\.webp)?[\'"]', alles):
+    if re.search(r'[\'"/]' + re.escape(stamm) + r'(\.webp)?[\'"]', alles):
         shutil.copy(p, os.path.join(AUS, 'fotos'))
 for l in ('logo-quer.svg', 'logo-quer-weiss.svg'):
     shutil.copy(os.path.join(WEB, 'assets', 'img', l), os.path.join(AUS, 'logo'))

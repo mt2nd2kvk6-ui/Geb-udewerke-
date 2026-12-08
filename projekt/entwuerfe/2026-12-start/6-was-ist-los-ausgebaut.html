@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hausmeisterservice Bruchsal | Gebäudewerke</title>
+<meta name="description" content="Hausmeisterservice, Reinigung, Gartenpflege und Winterdienst in Bruchsal und im Landkreis Karlsruhe. Vier Leute aus Hambrücken, eigenes Personal, Festpreis nach dem Ortstermin.">
+<link rel="preload" href="schriften/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Entwurf 4, ausgebaut: „Was ist los am Haus?“
+   Idee: Der Besucher tippt an, was am Haus los ist, und bekommt sofort Antwort, Preisrahmen und Anrufknopf.
+   Danach eine ganze Startseite: Leistungen als Bildwand, Ablauf, die Jungs, die Aktion, das Gebiet, Fragen, Nummer.
+   Formen: die schräg abgeschnittenen Flächen und das Sechseck aus dem Logo.
+   Schrift: Schibsted Grotesk. Farben: Werkblau aus dem Logo, Weiß, Hellblau, Gelb nur für Anruf und Aktion.
+   Bewegung: einmal beim Laden bauen sich die Kacheln auf; der Aktions-Stempel dreht sich langsam; alles andere nur auf Klick. */
+@font-face{font-family:"Schibsted";src:url(schriften/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--werkblau:#0D2B4F;--nacht:#081A30;--mittel:#324E70;--hellblau:#E8EEF5;--papier:#F4F6F9;--hell:#C9D4E2;--leise:#4A5A6C;--linie:#D8DFE8;--gelb:#FFD21E;--gruen:#1C7C47;--rand:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:18px/1.55 "Schibsted",system-ui,sans-serif;color:#17212C;background:#fff;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--werkblau)}
+a:focus-visible,button:focus-visible,summary:focus-visible,.ort:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--rand)}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.i--voll{fill:currentColor;stroke:none}
+h2{margin:0;font-size:clamp(30px,3.4vw,48px);line-height:1.04;letter-spacing:-.03em;font-weight:800;color:var(--werkblau);text-wrap:balance}
+
+/* Kopf */
+.kopf__in{display:flex;align-items:center;gap:28px;height:84px}
+.kopf__logo img{width:156px}
+.kopf nav{margin-left:auto;display:flex;gap:26px}
+.kopf nav a{color:#232B33;text-decoration:none;font-size:16px;font-weight:500}
+.kopf nav a:hover{color:var(--werkblau);text-decoration:underline;text-underline-offset:5px}
+.kopf__google{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--leise);white-space:nowrap}
+.kopf__google .i{width:17px;height:17px;color:#E0A400}
+.kopf__google b{color:#17212C}
+.kopf__tel{display:inline-flex;align-items:center;gap:8px;background:var(--werkblau);color:#fff;font-weight:700;text-decoration:none;font-size:17px;padding:11px 18px;border-radius:12px;transition:background-color .15s}
+.kopf__tel:hover{background:#163C69}
+.kopf__tel svg{width:19px;height:19px}
+
+/* Bühne */
+.buehne{position:relative;isolation:isolate;overflow:hidden;margin:0 clamp(8px,1.2vw,18px);border-radius:clamp(22px,2.4vw,36px);background:var(--werkblau);color:#fff}
+.buehne__muster{position:absolute;z-index:-1;left:-6%;top:-18%;width:62%;height:auto;opacity:.07;pointer-events:none}
+.buehne__in{max-width:1280px;margin:0 auto;padding:clamp(28px,4.5vw,64px) var(--rand);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,4.5vw,72px);min-height:min(760px,calc(100svh - 108px))}
+.buehne h1{margin:0}
+.spruch{display:block;font-weight:800;font-size:clamp(46px,5.5vw,86px);line-height:.94;letter-spacing:-.04em}
+.unter{display:block;margin-top:20px;max-width:30em;font-size:clamp(18px,1.4vw,20px);font-weight:400;line-height:1.45;letter-spacing:0;color:var(--hell)}
+.unter b{color:#fff;font-weight:600}
+.frage{margin:30px 0 12px;font-size:15.5px;font-weight:600;color:var(--hell)}
+.wahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wahl button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px;min-height:92px;padding:14px 14px 13px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.06);color:#fff;font:700 16px/1.15 "Schibsted",system-ui,sans-serif;text-align:left;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.wahl button .i{width:26px;height:26px;color:var(--gelb)}
+.wahl button:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32)}
+.wahl button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--werkblau)}
+.wahl button[aria-pressed=true] .i{color:var(--werkblau)}
+
+.tafel{position:relative;min-height:540px}
+.tafel__bild{position:absolute;inset:0;overflow:hidden;border-radius:26px;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%,0 13%);background:var(--mittel)}
+.tafel__bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:opacity .35s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.tafel__bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,26,48,0) 45%,rgba(8,26,48,.55) 100%)}
+.stoerer{position:absolute;z-index:3;right:18px;top:18px;width:136px;height:136px;color:var(--werkblau);text-decoration:none}
+.stoerer svg{width:100%;height:100%;overflow:visible}
+.stoerer__kreis{fill:var(--gelb)}
+.stoerer__text{font:700 12.4px "Schibsted",system-ui,sans-serif;fill:var(--werkblau);letter-spacing:.3px}
+.stoerer__mitte{font:900 30px "Schibsted",system-ui,sans-serif;fill:var(--werkblau);letter-spacing:-1px}
+.stoerer__klein{font:700 11px "Schibsted",system-ui,sans-serif;fill:var(--werkblau)}
+.karte{position:absolute;z-index:2;left:-52px;right:14%;bottom:26px;padding:22px 24px 22px;border-radius:22px;background:#fff;color:#17212C;box-shadow:0 34px 60px -30px rgba(0,0,0,.65)}
+.karte__kopf{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--mittel)}
+.karte__kopf .i{width:32px;height:32px;padding:6px;border-radius:10px;background:var(--hellblau);color:var(--werkblau)}
+.karte__satz{margin:12px 0 0;font-size:clamp(24px,2.1vw,31px);font-weight:800;line-height:1.08;letter-spacing:-.025em;color:var(--werkblau);text-wrap:balance}
+.karte__info{margin:8px 0 0;font-size:16px;line-height:1.5;color:var(--leise)}
+.karte__preis{display:inline-block;margin:14px 0 0;padding:6px 12px;border-radius:999px;background:var(--hellblau);font-size:15px;color:var(--werkblau)}
+.karte__fuss{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:17.5px;text-decoration:none;transition:background-color .15s,transform .15s}
+.btn svg{width:19px;height:19px;flex:none}
+.btn:active{transform:translateY(1px)}
+.btn--ruf{background:var(--gelb);color:var(--werkblau)}
+.btn--ruf:hover{background:#FFE15C}
+.btn--blau{background:var(--werkblau);color:#fff}
+.btn--blau:hover{background:#163C69}
+.btn--wa{background:var(--gruen);color:#fff}
+.btn--wa:hover{background:#21915A}
+.mehr{font-weight:700;font-size:16px;text-underline-offset:4px}
+
+/* Belege */
+.belege{list-style:none;margin:0 auto;padding:22px var(--rand);max-width:1280px;display:flex;justify-content:space-between;gap:14px 28px;flex-wrap:wrap}
+.belege li{display:flex;align-items:center;gap:10px;font-size:15.5px;color:var(--leise)}
+.belege b{color:#17212C}
+.belege .i{width:38px;height:38px;padding:8px;border-radius:50%;background:var(--hellblau);color:var(--werkblau)}
+.belege .i--voll{padding:9px;color:#E0A400}
+
+/* Abschnitte */
+.abschnitt{padding:clamp(56px,7vw,104px) 0}
+.kopfzeile{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 48px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.kopfzeile p{margin:0;max-width:30em;color:var(--leise)}
+
+/* Leistungen */
+.mosaik{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:12px}
+.mosaik li{position:relative}
+.kachel--gross{grid-column:span 2;grid-row:span 2}
+.kachel--breit{grid-column:span 2}
+.mosaik a{position:absolute;inset:0;overflow:hidden;border-radius:20px;color:#fff;text-decoration:none;background:var(--werkblau)}
+.mosaik img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.mosaik a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,26,48,0) 30%,rgba(8,26,48,.9) 100%)}
+.mosaik a:hover img{transform:scale(1.05)}
+.kachel__text{position:absolute;z-index:1;left:20px;right:20px;bottom:18px}
+.mosaik h3{margin:0;font-size:21px;line-height:1.15;letter-spacing:-.01em}
+.kachel--gross h3{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.03em}
+.mosaik p{margin:6px 0 0;font-size:15px;line-height:1.4;color:#DCE4EE}
+.kachel--klein p{display:none}
+.kachel__preis{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;background:var(--gelb);color:var(--werkblau);font-size:14px;font-weight:700}
+
+/* Ablauf */
+.ablauf{background:var(--papier)}
+.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);counter-reset:s}
+.schritte li{position:relative;padding-top:66px}
+.schritte li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:48px;height:48px;display:grid;place-items:center;border-radius:14px 14px 14px 3px;background:var(--werkblau);color:#fff;font-weight:800;font-size:20px}
+.schritte li:not(:last-child)::after{content:"";position:absolute;left:64px;right:0;top:24px;border-top:2px dashed #B9C4D2}
+.schritte b{display:block;font-size:21px;color:var(--werkblau);letter-spacing:-.01em}
+.schritte span{display:block;margin-top:6px;color:var(--leise);font-size:16.5px;max-width:22em}
+
+/* Team */
+.team{background:var(--werkblau);color:#fff;overflow:hidden;position:relative;isolation:isolate}
+.team h2{color:#fff}
+.team__in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
+.team p{color:var(--hell);max-width:32em}
+.zitat{margin:28px 0 0;padding:22px 24px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.zitat p{margin:0;color:#fff;font-size:clamp(19px,1.6vw,22px);font-weight:600;line-height:1.4}
+.zitat footer{margin-top:12px;font-size:14.5px;color:var(--hell)}
+.sterne{color:var(--gelb);letter-spacing:2px;margin-right:6px}
+.koepfe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kopfbild{position:relative;aspect-ratio:4/4.4;border-radius:20px 20px 20px 4px;overflow:hidden;background:linear-gradient(155deg,#3F6290 0%,#1A3D66 55%,#10304F 100%)}
+.koepfe li:nth-child(2) .kopfbild{background:linear-gradient(155deg,#2F4E73 0%,#203953 60%,#18293C 100%)}
+.koepfe li:nth-child(3) .kopfbild{background:linear-gradient(155deg,#4A6E9C 0%,#24496F 60%,#163452 100%)}
+.koepfe li:nth-child(4) .kopfbild{background:linear-gradient(155deg,#36577F 0%,#1D3A5C 60%,#122943 100%)}
+.kopfbild svg{position:absolute;right:-12%;bottom:-6%;width:70%;opacity:.16}
+.kopfbild span{position:absolute;left:18px;top:12px;font-size:clamp(44px,4.4vw,64px);font-weight:900;letter-spacing:-.04em;color:rgba(255,255,255,.92)}
+.kopfbild div{position:absolute;left:18px;right:14px;bottom:14px}
+.kopfbild b{display:block;font-size:18px}
+.kopfbild small{display:block;font-size:14px;line-height:1.35;color:var(--hell)}
+
+/* Aktion */
+.aktion{background:var(--gelb);color:var(--werkblau)}
+.aktion__in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(36px,5vw,64px)}
+.aktion .aktion__zahl{margin:0;max-width:none;font-size:clamp(80px,10vw,150px);font-weight:900;line-height:.85;letter-spacing:-.06em}
+.aktion h2{font-size:clamp(26px,2.6vw,38px)}
+.aktion p{margin:10px 0 0;max-width:40em;font-size:16.5px}
+
+/* Gebiet */
+.gebiet__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.gebiet p{color:var(--leise);max-width:32em}
+.orte{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.orte li{padding:6px 12px;border-radius:999px;background:var(--hellblau);font-size:15px;font-weight:600;color:var(--werkblau)}
+.landkarte{position:relative;border-radius:28px;overflow:hidden;background:var(--werkblau);aspect-ratio:480/520}
+.landkarte svg{display:block;width:100%;height:100%}
+.ring{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.2}
+.ort{cursor:pointer}
+.ort circle{fill:#9FB4CE;transition:fill .2s}
+.ort text{fill:#C9D4E2;font:500 12.5px "Schibsted",system-ui,sans-serif;transition:fill .2s}
+.ort.klein text{font-size:11px}
+.ort:hover circle,.ort.an circle{fill:var(--gelb)}
+.ort:hover text,.ort.an text{fill:#fff;font-weight:700}
+.ort.gross text{font-size:14px;font-weight:700;fill:#fff}
+.basis circle{fill:var(--gelb)}
+.basis text{fill:#fff;font:800 16px "Schibsted",system-ui,sans-serif}
+.basis .zusatz{font:500 11.5px "Schibsted",system-ui,sans-serif;fill:#FFE27A}
+.weg{stroke:var(--gelb);stroke-width:2.5;stroke-dasharray:6 6;fill:none;opacity:0;transition:opacity .2s}
+.weg.an{opacity:1}
+.landkarte__zeile{margin:12px 0 0!important;padding:12px 16px;border-radius:12px;background:var(--hellblau);color:var(--werkblau)!important;font-size:15.5px;font-weight:600}
+
+/* Fragen */
+.fragen__in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+.fragen__seite{position:sticky;top:24px}
+.fragen__seite p{color:var(--leise)}
+.frage-karte{margin-top:24px;padding:22px;border-radius:20px;background:var(--werkblau);color:#fff}
+.frage-karte p{margin:0 0 14px;color:var(--hell)}
+.frage-karte b{display:block;color:#fff;font-size:20px;margin-bottom:4px}
+.faq details{border-bottom:1px solid var(--linie)}
+.faq details:first-child{border-top:1px solid var(--linie)}
+.faq summary{list-style:none;cursor:pointer;position:relative;padding:18px 44px 18px 0;font-weight:700;font-size:18px;color:#17212C}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:4px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--hellblau) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12M6 12h12' stroke='%230D2B4F' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details>div{padding:0 0 18px;color:var(--leise);font-size:16.5px}
+.faq details p{margin:0 0 10px}
+
+/* Schluss */
+.schluss{background:var(--nacht);color:#fff;padding:clamp(56px,7vw,96px) 0 clamp(40px,5vw,64px);overflow:hidden}
+.schluss__satz{margin:0;font-size:clamp(24px,2.4vw,34px);font-weight:700;color:var(--hell);letter-spacing:-.02em}
+.schluss__nummer{display:inline-block;margin-top:6px;color:#fff;text-decoration:none;font-size:clamp(56px,9.5vw,148px);font-weight:900;line-height:1;letter-spacing:-.05em;white-space:nowrap}
+.schluss__nummer:hover{color:var(--gelb)}
+.schluss__knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.schluss__knoepfe .btn--leer{color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.schluss__knoepfe .btn--leer:hover{border-color:#fff}
+.fuss{margin-top:clamp(48px,6vw,80px);padding-top:28px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:20px 56px;align-items:flex-start;font-size:15px;color:var(--hell)}
+.fuss p{margin:0}
+.fuss a{color:#fff}
+.rufleiste{display:none}
+
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .wahl button{animation:kachel .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n) * 45ms + .1s)}
+  .tafel__bild{animation:schnitt .9s cubic-bezier(.2,.8,.2,1) both}
+  .karte{animation:karte .6s .45s cubic-bezier(.2,.8,.2,1) both}
+  .stoerer__ring{transform-origin:68px 68px;animation:drehen 22s linear infinite}
+  .tafel.wechsel .karte>*{animation:hoch .35s ease-out both}
+  .tafel.wechsel .karte__satz{animation-delay:.04s}.tafel.wechsel .karte__info{animation-delay:.07s}
+  .tafel.wechsel .tafel__bild img{transform:scale(1.04)}
+  @keyframes kachel{from{opacity:0;transform:translateY(10px)}}
+  @keyframes schnitt{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%,100% 13%)}}
+  @keyframes karte{from{opacity:0;transform:translateY(18px)}}
+  @keyframes drehen{to{transform:rotate(360deg)}}
+  @keyframes hoch{from{opacity:0;transform:translateY(8px)}}
+}
+@media (max-width:1180px){.kopf__google{display:none}.karte{left:-28px;right:8%}}
+@media (max-width:980px){.kopf nav{display:none}.kopf__tel{margin-left:auto}.belege{justify-content:flex-start}}
+@media (max-width:900px){
+  .kopf__in{height:68px}.kopf__logo img{width:132px}
+  .kopf__tel span{display:none}.kopf__tel{padding:11px 13px}
+  .buehne__in{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:26px 20px}
+  .spruch{font-size:clamp(42px,12.5vw,64px)}
+  .frage{margin-top:22px}
+  .wahl{gap:8px}
+  .wahl button{min-height:80px;padding:11px;font-size:14.5px;gap:8px}
+  .wahl button .i{width:22px;height:22px}
+  .tafel{min-height:0;display:flex;flex-direction:column;margin:0 calc(-1 * var(--rand) + 6px)}
+  .tafel__bild{position:relative;height:210px;inset:auto;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%,0 18%)}
+  .karte{position:relative;left:auto;right:auto;bottom:auto;margin:-30px 10px 0;padding:18px}
+  .stoerer{width:108px;height:108px;right:10px;top:10px}
+  .btn{flex:1 1 100%}
+  .belege{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .belege li{font-size:14.5px;align-items:flex-start}
+  .belege .i{width:32px;height:32px;padding:6px}
+  .mosaik{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;grid-auto-rows:300px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * var(--rand));padding:0 var(--rand)}
+  .mosaik li{scroll-snap-align:start;grid-column:auto!important;grid-row:auto!important}
+  .kachel--klein p{display:block}
+  .kachel--gross h3{font-size:26px}
+  .schritte{grid-template-columns:minmax(0,1fr);gap:22px}
+  .schritte li{padding:0 0 0 66px;min-height:48px}
+  .schritte li::after{display:none}
+  .team__in,.gebiet__in,.fragen__in{grid-template-columns:minmax(0,1fr)}
+  .fragen__seite{position:static}
+  .aktion__in{grid-template-columns:minmax(0,1fr)}
+  .rufleiste{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(8,26,48,.96)}
+  .rufleiste a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:10px;font-weight:700;font-size:17px;text-decoration:none}
+  .rufleiste__tel{background:var(--gelb);color:var(--werkblau)}
+  .rufleiste__wa{background:var(--gruen);color:#fff}
+  .rufleiste svg{width:20px;height:20px}
+  .schluss{padding-bottom:110px}
+}
+</style>
+</head>
+<body>
+<!--@vorschau-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="i-haus" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-treppe" viewBox="0 0 24 24"><path d="M3 20h5v-4.5h4.5V11H17V6.5h4"/><path d="M3 20V9"/></symbol>
+  <symbol id="i-hecke" viewBox="0 0 24 24"><path d="M12 21v-5"/><path d="M7.5 16a4 4 0 0 1-.6-7.95 5.2 5.2 0 0 1 10.2 0A4 4 0 0 1 16.5 16z"/><path d="M4 21h16"/></symbol>
+  <symbol id="i-schnee" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 1.6 2.5-1.6M9.5 19.5l2.5-1.6 2.5 1.6"/></symbol>
+  <symbol id="i-tuer" viewBox="0 0 24 24"><path d="M6 21V4.2c0-.7.5-1.2 1.2-1.2h9.6c.7 0 1.2.5 1.2 1.2V21"/><path d="M3.5 21h17"/><circle cx="14.6" cy="12.2" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-kiste" viewBox="0 0 24 24"><path d="M3 7.8 12 3l9 4.8v8.4L12 21l-9-4.8z"/><path d="m3 7.8 9 4.8 9-4.8M12 12.6V21"/></symbol>
+  <symbol id="i-schluessel" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8.5-8.5M16 7.5l2.5 2.5M13.8 9.7l2 2"/></symbol>
+  <symbol id="i-buero" viewBox="0 0 24 24"><path d="M4.5 21V4.5c0-.8.7-1.5 1.5-1.5h8c.8 0 1.5.7 1.5 1.5V21"/><path d="M15.5 9h3c.6 0 1 .4 1 1v11M2.5 21h19M8 7.5h4M8 11.5h4M8 15.5h4"/></symbol>
+  <symbol id="i-fenster" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/><path d="m15 6.5 2 2"/></symbol>
+  <symbol id="i-stern" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17l-5.7 3.1 1.2-6.3-4.6-4.4 6.3-.8z"/></symbol>
+  <symbol id="i-siegel" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.6 13.8-1.6 7.7 5-2.9 5 2.9-1.6-7.7"/><path d="m9.6 9 1.7 1.7L14.6 7.5"/></symbol>
+  <symbol id="i-leute" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-schild" viewBox="0 0 24 24"><path d="M3 11.6V4.2C3 3.5 3.5 3 4.2 3h7.4L21 12.4 12.4 21z"/><circle cx="7.6" cy="7.6" r="1.3"/></symbol>
+</svg>
+
+<header class="kopf">
+  <div class="wrap kopf__in">
+    <a class="kopf__logo" href="./" aria-label="Gebäudewerke, zur Startseite"><img src="logo/logo-quer.svg" width="156" height="40" alt="Gebäudewerke"></a>
+    <nav aria-label="Hauptmenü"><a href="#leistungen">Leistungen</a><a href="preise.html">Preise</a><a href="#team">Über uns</a><a href="#gebiet">Einsatzgebiet</a><a href="kontakt.html">Kontakt</a></nav>
+    <span class="kopf__google"><svg class="i i--voll"><use href="#i-stern"/></svg><b>5,0</b> bei Google</span>
+    <a class="kopf__tel" href="tel:+491637221790"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>0163 7221790</span></a>
+  </div>
+</header>
+
+<main id="inhalt">
+<section class="buehne" aria-labelledby="titel">
+  <svg class="buehne__muster" viewBox="0 0 400 440" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="10"><polygon points="200,20 380,124 380,316 200,420 20,316 20,124"/><polygon points="200,90 320,159 320,281 200,350 80,281 80,159"/></g></svg>
+  <div class="buehne__in">
+    <div>
+      <h1 id="titel"><span class="spruch">Was ist los am Haus?</span>
+        <span class="unter"><b>Hausmeisterservice, Reinigung und Gartenpflege in Bruchsal.</b> Wir sind vier Jungs aus Hambrücken und kümmern uns drum, mit eigenem Personal und Festpreis.</span></h1>
+      <p class="frage" id="frage">Tippen Sie an, was ansteht:</p>
+      <div class="wahl" role="group" aria-labelledby="frage">
+        <button type="button" data-l="0" style="--n:0" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-haus"/></svg>Hausmeister gesucht</button>
+        <button type="button" data-l="1" style="--n:1" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-treppe"/></svg>Treppenhaus dreckig</button>
+        <button type="button" data-l="2" style="--n:2" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-hecke"/></svg>Hecke wuchert</button>
+        <button type="button" data-l="3" style="--n:3" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-schnee"/></svg>Schnee kommt</button>
+        <button type="button" data-l="4" style="--n:4" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-tuer"/></svg>Tür klemmt</button>
+        <button type="button" data-l="5" style="--n:5" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-kiste"/></svg>Keller voll</button>
+        <button type="button" data-l="6" style="--n:6" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-schluessel"/></svg>Mieter zieht aus</button>
+        <button type="button" data-l="7" style="--n:7" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-buero"/></svg>Büro braucht Putz</button>
+        <button type="button" data-l="8" style="--n:8" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-fenster"/></svg>Fenster blind</button>
+      </div>
+    </div>
+
+    <div class="tafel" id="tafel">
+      <div class="tafel__bild"><img id="t-bild" src="fotos/hausmeisterservice-hausverwaltung-bruchsal.webp" width="1200" height="900" alt="Mitarbeiter bei einer Reparatur im Objekt" fetchpriority="high"></div>
+      <a class="stoerer" href="#aktion" aria-label="Aktion bis 31. März 2027: 20 Prozent unter Ihrem Vergleichsangebot">
+        <svg viewBox="0 0 136 136" aria-hidden="true">
+          <circle class="stoerer__kreis" cx="68" cy="68" r="66"/>
+          <g class="stoerer__ring"><path id="stoerer-bahn" fill="none" d="M68,68 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/>
+          <text class="stoerer__text"><textPath href="#stoerer-bahn" textLength="306" lengthAdjust="spacing">Angebot mitbringen und 20 % drunter zahlen +</textPath></text></g>
+          <text class="stoerer__mitte" x="68" y="74" text-anchor="middle">−20 %</text>
+          <text class="stoerer__klein" x="68" y="90" text-anchor="middle">bis 31.03.</text>
+        </svg>
+      </a>
+      <div class="karte" aria-live="polite">
+        <p class="karte__kopf"><svg class="i" aria-hidden="true"><use id="t-icon" href="#i-haus"/></svg><span id="t-leistung">Hausmeisterservice</span></p>
+        <p class="karte__satz" id="t-satz">Ein Hausmeister, der Ihr Haus kennt. Nicht jede Woche ein anderer.</p>
+        <p class="karte__info" id="t-info">Kontrollgang, Technik, Außenanlage und Mülltonnen im festen Turnus. Alles mit Datum und Foto dokumentiert.</p>
+        <p class="karte__preis" id="t-preis">Preisrahmen <b>ab 67 € netto im Monat</b></p>
+        <div class="karte__fuss">
+          <a class="btn btn--ruf" href="tel:+491637221790"><svg aria-hidden="true"><use href="#i-tel"/></svg>0163 7221790 anrufen</a>
+          <a class="mehr" id="t-link" href="hausmeisterservice.html">Mehr zum Hausmeisterservice</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ul class="belege" aria-label="Was Sie bei uns sicher haben">
+  <li><svg class="i i--voll" aria-hidden="true"><use href="#i-stern"/></svg><span><b>5,0 bei Google</b><br>17 Bewertungen</span></li>
+  <li><svg class="i" aria-hidden="true"><use href="#i-siegel"/></svg><span><b>Meisterbrief</b><br>im Team</span></li>
+  <li><svg class="i" aria-hidden="true"><use href="#i-leute"/></svg><span><b>Eigenes Personal</b><br>keine Subunternehmer</span></li>
+  <li><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg><span><b>Anfahrt</b><br>im Preis</span></li>
+  <li><svg class="i" aria-hidden="true"><use href="#i-schild"/></svg><span><b>Festpreis</b><br>nach dem Ortstermin</span></li>
+</ul>
+
+<section class="abschnitt" id="leistungen" aria-labelledby="t-leistungen">
+  <div class="wrap">
+    <div class="kopfzeile">
+      <h2 id="t-leistungen">Alles rund ums Haus.<br>Ein Ansprechpartner.</h2>
+      <p>Zehn Leistungen, ein Team aus Hambrücken. Einmalig oder im festen Turnus, für Hausverwaltungen, Eigentümer und Gewerbe. <a href="preise.html">Zum Preisrahmen</a></p>
+    </div>
+    <ul class="mosaik">
+      <li class="kachel--gross"><a href="hausmeisterservice.html"><img src="fotos/hausmeisterservice-bruchsal.webp" width="1200" height="900" alt="" loading="lazy"><span class="kachel__text"><h3>Hausmeisterservice</h3><p>Ein fester Hausmeister für Ihr Objekt: Kontrollgang, Technik, Außenanlage und Mülltonnen im Turnus.</p><span class=kachel__preis>ab 67 € netto im Monat</span></span></a></li>
+      <li class="kachel--breit"><a href="treppenhausreinigung.html"><img src="fotos/treppenhausreinigung-bruchsal.webp" width="1200" height="900" alt="" loading="lazy"><span class="kachel__text"><h3>Treppenhausreinigung</h3><p>Wöchentlich oder alle zwei Wochen, mit Geländer, Fensterbänken und Kellerabgang.</p></span></a></li>
+      <li class="kachel--klein"><a href="gebaeudereinigung.html"><img src="fotos/gebaeudereinigung-bruchsal-klein.webp" width="800" height="600" alt="" loading="lazy"><span class="kachel__text"><h3>Gebäudereinigung</h3><p>Unterhalt, Grundreinigung, Glas und Tiefgarage.</p></span></a></li>
+      <li class="kachel--klein"><a href="bueroreinigung.html"><img src="fotos/bueroreinigung-praxisreinigung-bruchsal-klein.webp" width="800" height="600" alt="" loading="lazy"><span class="kachel__text"><h3>Büro und Praxis</h3><p>Vor Betriebsbeginn oder nach Feierabend.</p></span></a></li>
+      <li class="kachel--breit"><a href="gartenpflege.html"><img src="fotos/gartenpflege-bruchsal.webp" width="1200" height="900" alt="" loading="lazy"><span class="kachel__text"><h3>Gartenpflege</h3><p>Rasen, Hecke, Beete, Laub und Unkraut auf Pflaster, im Jahresvertrag oder einmalig.</p></span></a></li>
+      <li class="kachel--breit"><a href="winterdienst.html"><img src="fotos/winterdienst-bruchsal.webp" width="1200" height="900" alt="" loading="lazy"><span class="kachel__text"><h3>Winterdienst</h3><p>Räumen und Streuen nach fester Tour, mit Protokoll für jeden Einsatz.</p><span class=kachel__preis>Saison ab 732 € netto</span></span></a></li>
+      <li class="kachel--klein"><a href="kleinreparaturen.html"><img src="fotos/kleinreparaturen-bruchsal-klein.webp" width="800" height="600" alt="" loading="lazy"><span class="kachel__text"><h3>Kleinreparaturen</h3><p>Tropfender Hahn, lockere Leiste, Leuchtmittel.</p></span></a></li>
+      <li class="kachel--klein"><a href="metallarbeiten-schloesser.html"><img src="fotos/tueren-schloesser-bruchsal-klein.webp" width="800" height="600" alt="" loading="lazy"><span class="kachel__text"><h3>Schlösser und Metall</h3><p>Schließzylinder, Türen, Geländer.</p></span></a></li>
+      <li class="kachel--klein"><a href="entruempelung.html"><img src="fotos/entruempelung-ablauf-bruchsal-klein.webp" width="800" height="600" alt="" loading="lazy"><span class="kachel__text"><h3>Entrümpelung</h3><p>Keller, Dachboden, ganze Wohnung. Besenrein.</p></span></a></li>
+      <li class="kachel--klein"><a href="wohnungsuebergabe.html"><img src="fotos/wohnungsuebergabe-bruchsal-klein.webp" width="800" height="600" alt="" loading="lazy"><span class="kachel__text"><h3>Wohnungsübergabe</h3><p>Übergabefertig machen und Protokoll schreiben.</p></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="abschnitt ablauf" aria-labelledby="t-ablauf">
+  <div class="wrap">
+    <div class="kopfzeile"><h2 id="t-ablauf">So einfach geht's los</h2><p>Vor dem Ortstermin entsteht keine Bindung und keine Rechnung.</p></div>
+    <ol class="schritte">
+      <li><b>Anrufen oder schreiben</b><span>Kurz erzählen, was ansteht. Telefon oder WhatsApp, wie es Ihnen lieber ist.</span></li>
+      <li><b>Wir kommen vorbei</b><span>Kostenloser Ortstermin. Wir schauen uns Objekt, Flächen und Wünsche vor Ort an.</span></li>
+      <li><b>Festpreis, dann los</b><span>Sie bekommen einen schriftlichen Festpreis. Meist innerhalb weniger Werktage nach dem Termin.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="abschnitt team" id="team" aria-labelledby="t-team">
+  <div class="wrap team__in">
+    <div>
+      <h2 id="t-team">Wir sind die Jungs aus Hambrücken.</h2>
+      <p style="margin-top:18px">Gebäudewerke sind vier Leute aus der Gegend. Jeder von uns hat seinen Bereich, und jedes Objekt hat einen festen Ansprechpartner, der es kennt. Wir arbeiten mit eigenem Personal, nicht mit wechselnden Subunternehmern. Einen Meisterbrief haben wir auch im Team.</p>
+      <blockquote class="zitat">
+        <p>„Sowohl bei den kleinen Reparaturen die angefallen sind als auch bei der Reinigung, war ich mit den Jungs echt sehr zufrieden.“</p>
+        <footer><span class="sterne" aria-label="5 von 5 Sternen">★★★★★</span>Google-Bewertung, November 2026</footer>
+      </blockquote>
+    </div>
+    <ul class="koepfe">
+      <li><div class="kopfbild"><svg viewBox="0 0 400 440" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="28"><polygon points="200,20 380,124 380,316 200,420 20,316 20,124"/></g></svg><span aria-hidden="true">FA</span><div><b>Fatih Altun</b><small>Metallarbeiten, Schlösser und Reparaturen</small></div></div></li>
+      <li><div class="kopfbild"><svg viewBox="0 0 400 440" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="28"><polygon points="200,20 380,124 380,316 200,420 20,316 20,124"/></g></svg><span aria-hidden="true">EY</span><div><b>Enes Yesildag</b><small>Hausverwaltungen und Wohnungsübergaben</small></div></div></li>
+      <li><div class="kopfbild"><svg viewBox="0 0 400 440" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="28"><polygon points="200,20 380,124 380,316 200,420 20,316 20,124"/></g></svg><span aria-hidden="true">BK</span><div><b>Burak Kartal</b><small>Qualität, Reinigung und Gartenpflege</small></div></div></li>
+      <li><div class="kopfbild"><svg viewBox="0 0 400 440" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="28"><polygon points="200,20 380,124 380,316 200,420 20,316 20,124"/></g></svg><span aria-hidden="true">JB</span><div><b>Julian Bender</b><small>Hausmeisterservice und Winterdienst</small></div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="aktion" id="aktion" aria-labelledby="t-aktion">
+  <div class="wrap aktion__in">
+    <p class="aktion__zahl" aria-hidden="true">−20 %</p>
+    <div>
+      <h2 id="t-aktion">Sie haben schon ein Angebot? Wir liegen 20 % drunter.</h2>
+      <p>Legen Sie uns bis zum 31.03.2027 ein schriftliches, vergleichbares Angebot eines anderen Anbieters vor. Im ersten Vertragsjahr zahlen Sie dann 20 % weniger als dort.</p>
+    </div>
+    <a class="btn btn--blau" href="tel:+491637221790"><svg aria-hidden="true"><use href="#i-tel"/></svg>Angebot durchgeben</a>
+  </div>
+</section>
+
+<section class="abschnitt gebiet" id="gebiet" aria-labelledby="t-gebiet">
+  <div class="wrap gebiet__in">
+    <div>
+      <h2 id="t-gebiet">Bruchsal ist für uns um die Ecke.</h2>
+      <p style="margin-top:18px">Der Betrieb sitzt in Hambrücken, wenige Kilometer nordwestlich der Bruchsaler Kernstadt. Wir betreuen Objekte in Bruchsal und allen Stadtteilen und in den Gemeinden im Landkreis Karlsruhe rundherum. Die Anfahrt ist im Preis. Liegt Ihr Objekt weiter weg, fragen Sie kurz nach.</p>
+      <ul class="orte">
+        <li>Bruchsal</li><li>Büchenau</li><li>Heidelsheim</li><li>Helmsheim</li><li>Obergrombach</li><li>Untergrombach</li><li>Forst</li><li>Karlsdorf-Neuthard</li><li>Ubstadt-Weiher</li><li>Bad Schönborn</li><li>Östringen</li><li>Kronau</li><li>Hambrücken</li><li>Waghäusel</li><li>Philippsburg</li><li>Graben-Neudorf</li><li>Stutensee</li><li>Bretten</li><li>Kraichtal</li><li>Weingarten (Baden)</li><li>Karlsruhe</li>
+      </ul>
+    </div>
+    <div>
+    <div class="landkarte">
+<svg viewBox="0 0 480 520" role="group" aria-label="Karte des Einsatzgebiets rund um Hambrücken">
+      <circle class="ring" cx="213" cy="145" r="80"/><circle class="ring" cx="213" cy="145" r="160"/><circle class="ring" cx="213" cy="145" r="240"/><circle class="ring" cx="213" cy="145" r="320"/>
+      <line class="weg" id="weg" x1="213" y1="145" x2="213" y2="145"/>
+      <g class="ort gross" data-ort="Bruchsal" data-km="8" tabindex="0" role="button" aria-label="Bruchsal, ca. 8 km"><circle cx="278" cy="259" r="4.5"/><text x="288" y="263" text-anchor="start">Bruchsal</text></g>
+      <g class="ort klein" data-ort="Büchenau" data-km="9" tabindex="0" role="button" aria-label="Büchenau, ca. 9 km"><circle cx="238" cy="286" r="3"/><text x="229" y="290" text-anchor="end">Büchenau</text></g>
+      <g class="ort klein" data-ort="Heidelsheim" data-km="13" tabindex="0" role="button" aria-label="Heidelsheim, ca. 13 km"><circle cx="327" cy="312" r="3"/><text x="336" y="317" text-anchor="start">Heidelsheim</text></g>
+      <g class="ort klein" data-ort="Helmsheim" data-km="12" tabindex="0" role="button" aria-label="Helmsheim, ca. 12 km"><circle cx="342" cy="287" r="3"/><text x="351" y="291" text-anchor="start">Helmsheim</text></g>
+      <g class="ort klein" data-ort="Obergrombach" data-km="13" tabindex="0" role="button" aria-label="Obergrombach, ca. 13 km"><circle cx="266" cy="353" r="3"/><text x="275" y="358" text-anchor="start">Obergrombach</text></g>
+      <g class="ort klein" data-ort="Untergrombach" data-km="12" tabindex="0" role="button" aria-label="Untergrombach, ca. 12 km"><circle cx="236" cy="331" r="3"/><text x="245" y="335" text-anchor="start">Untergrombach</text></g>
+      <g class="ort " data-ort="Forst" data-km="5" tabindex="0" role="button" aria-label="Forst, ca. 5 km"><circle cx="258" cy="209" r="4.5"/><text x="267" y="213" text-anchor="start">Forst</text></g>
+      <g class="ort " data-ort="Karlsdorf-Neuthard" data-km="6" tabindex="0" role="button" aria-label="Karlsdorf-Neuthard, ca. 6 km"><circle cx="210" cy="239" r="4.5"/><text x="203" y="229" text-anchor="end">Karlsdorf-Neuthard</text></g>
+      <g class="ort " data-ort="Ubstadt-Weiher" data-km="7" tabindex="0" role="button" aria-label="Ubstadt-Weiher, ca. 7 km"><circle cx="315" cy="190" r="4.5"/><text x="324" y="194" text-anchor="start">Ubstadt-Weiher</text></g>
+      <g class="ort " data-ort="Bad Schönborn" data-km="8" tabindex="0" role="button" aria-label="Bad Schönborn, ca. 8 km"><circle cx="334" cy="115" r="4.5"/><text x="343" y="119" text-anchor="start">Bad Schönborn</text></g>
+      <g class="ort " data-ort="Östringen" data-km="13" tabindex="0" role="button" aria-label="Östringen, ca. 13 km"><circle cx="407" cy="90" r="4.5"/><text x="407" y="79" text-anchor="middle">Östringen</text></g>
+      <g class="ort " data-ort="Kronau" data-km="8" tabindex="0" role="button" aria-label="Kronau, ca. 8 km"><circle cx="317" cy="84" r="4.5"/><text x="326" y="88" text-anchor="start">Kronau</text></g>
+      <g class="ort " data-ort="Waghäusel" data-km="7" tabindex="0" role="button" aria-label="Waghäusel, ca. 7 km"><circle cx="179" cy="39" r="4.5"/><text x="188" y="43" text-anchor="start">Waghäusel</text></g>
+      <g class="ort " data-ort="Philippsburg" data-km="8" tabindex="0" role="button" aria-label="Philippsburg, ca. 8 km"><circle cx="112" cy="62" r="4.5"/><text x="121" y="66" text-anchor="start">Philippsburg</text></g>
+      <g class="ort " data-ort="Graben-Neudorf" data-km="5" tabindex="0" role="button" aria-label="Graben-Neudorf, ca. 5 km"><circle cx="149" cy="186" r="4.5"/><text x="140" y="190" text-anchor="end">Graben-Neudorf</text></g>
+      <g class="ort " data-ort="Stutensee" data-km="14" tabindex="0" role="button" aria-label="Stutensee, ca. 14 km"><circle cx="147" cy="362" r="4.5"/><text x="138" y="366" text-anchor="end">Stutensee</text></g>
+      <g class="ort " data-ort="Bretten" data-km="21" tabindex="0" role="button" aria-label="Bretten, ca. 21 km"><circle cx="405" cy="416" r="4.5"/><text x="414" y="420" text-anchor="start">Bretten</text></g>
+      <g class="ort " data-ort="Kraichtal" data-km="15" tabindex="0" role="button" aria-label="Kraichtal, ca. 15 km"><circle cx="435" cy="233" r="4.5"/><text x="429" y="223" text-anchor="end">Kraichtal</text></g>
+      <g class="ort " data-ort="Weingarten (Baden)" data-km="15" tabindex="0" role="button" aria-label="Weingarten (Baden), ca. 15 km"><circle cx="199" cy="390" r="4.5"/><text x="190" y="394" text-anchor="end">Weingarten (Baden)</text></g>
+      <g class="ort " data-ort="Linkenheim-Hochstetten" data-km="12" tabindex="0" role="button" aria-label="Linkenheim-Hochstetten, ca. 12 km"><circle cx="59" cy="253" r="4.5"/><text x="68" y="257" text-anchor="start">Linkenheim-Hochstetten</text></g>
+      <g class="ort " data-ort="Eggenstein-Leopoldshafen" data-km="15" tabindex="0" role="button" aria-label="Eggenstein-Leopoldshafen, ca. 15 km"><circle cx="39" cy="321" r="4.5"/><text x="48" y="325" text-anchor="start">Eggenstein-Leopoldshafen</text></g>
+      <g class="ort " data-ort="Karlsruhe" data-km="23" tabindex="0" role="button" aria-label="Karlsruhe, ca. 23 km"><circle cx="51" cy="469" r="4.5"/><text x="60" y="473" text-anchor="start">Karlsruhe</text></g>
+      <g class="basis" aria-hidden="true"><circle cx="213" cy="145" r="8"/><text x="213" y="124" text-anchor="middle">Hambrücken</text><text class="zusatz" x="213" y="170" text-anchor="middle">Hier sitzen wir</text></g>
+    </svg>
+    </div>
+      <p class="landkarte__zeile" id="karte-zeile" aria-live="polite">Tippen Sie auf Ihren Ort.</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt fragen" id="fragen" aria-labelledby="t-fragen" style="padding-top:0">
+  <div class="wrap fragen__in">
+    <div class="fragen__seite">
+      <h2 id="t-fragen">Fragen, die fast immer kommen</h2>
+      <p style="margin-top:14px">Und wenn Ihre nicht dabei ist: Wir sind ein Anruf entfernt.</p>
+      <div class="frage-karte">
+        <p><b>Lieber direkt fragen?</b>Rufen Sie an oder schreiben Sie per WhatsApp.</p>
+        <a class="btn btn--ruf" href="tel:+491637221790"><svg aria-hidden="true"><use href="#i-tel"/></svg>0163 7221790</a>
+      </div>
+    </div>
+    <div class="faq"><details><summary>Was kostet ein Hausmeisterservice in Bruchsal?</summary><div><p>Laufende Betreuung rechnen wir als Monatspauschale nach Objektgröße, Flächen und Turnus ab. Bei zwei Terminen pro Woche liegt der Preisrahmen bei 67 bis 94&nbsp;€ netto für kleine Häuser bis 6 Einheiten, bei 97 bis 138&nbsp;€ netto für 7 bis 20 Wohneinheiten und bei 143 bis 202&nbsp;€ netto für größere Anlagen, jeweils pro Monat. Winterdienst rechnen wir als Saisonpauschale ab, Einzelaufträge als Festpreis. Der genaue Preis steht nach dem kostenlosen Ortstermin fest.</p></div></details><details><summary>In welchen Orten rund um Bruchsal sind Sie im Einsatz?</summary><div><p>In Bruchsal mit der Kernstadt und den Stadtteilen Büchenau, Heidelsheim, Helmsheim, Obergrombach und Untergrombach sowie in den Gemeinden rund um Bruchsal: Forst, Karlsdorf-Neuthard, Ubstadt-Weiher, Bad Schönborn, Östringen, Kronau, Hambrücken, Waghäusel, Philippsburg, Graben-Neudorf, Stutensee, Bretten, Kraichtal, Weingarten (Baden), Linkenheim-Hochstetten und Eggenstein-Leopoldshafen, dazu in der Stadt Karlsruhe. Liegt Ihr Objekt etwas weiter weg, fragen Sie uns einfach an. Wir melden uns kurzfristig und sagen Ihnen, was möglich ist.</p></div></details><details><summary>Wer übernimmt Hausmeister, Reinigung, Garten und Winterdienst in einem Vertrag?</summary><div><p>Gebäudewerke übernimmt alle vier Bereiche in einem Vertrag, dazu Wohnungsübergaben, Entrümpelung, Kleinreparaturen und Metallarbeiten. Sie haben einen Ansprechpartner, ein Leistungsverzeichnis und eine Rechnung, auf der umlagefähige Positionen getrennt stehen.</p></div></details><details><summary>Hausmeisterservice oder eigener Hausmeister, was passt besser?</summary><div><p>Bei einem Objekt kann ein einzelner Hausmeister gut passen. Bei mehreren Objekten oder mit Winterdienst zählt die Vertretung bei Urlaub und Krankheit, und die hat ein Team. Die Unterschiede im Einzelnen zeigt unser <a href="hausmeisterservice.html#vergleich">Vergleich Einzelhausmeister und Hausmeisterservice</a>.</p></div></details><details><summary>Betreuen Sie Objekte, wenn der Eigentümer nicht in der Nähe wohnt?</summary><div><p>Ja. Viele Aufgaben laufen ohne Ihre Anwesenheit: Kontrollgänge, Wohnungsübergaben, Handwerkertermine und Entrümpelungen. Sie bekommen Protokolle und Fotos per E-Mail und entscheiden nur, wo eine Freigabe nötig ist.</p></div></details><details><summary>Übernehmen Sie auch Haushaltsauflösungen und Wohnungsübergaben?</summary><div><p>Ja. Haushaltsauflösungen machen wir zum Festpreis nach Besichtigung mit besenreiner Übergabe, Wohnungsübergaben mit Fotoprotokoll, Zählerständen und Schlüsselrücknahme. Mehr dazu unter <a href="entruempelung.html">Haushaltsauflösung zum Festpreis</a> und <a href="wohnungsuebergabe.html">Wohnungsübergabe</a>.</p></div></details><details><summary>Gibt es einen Notdienst?</summary><div><p>Ja, täglich von 17 bis 24 Uhr. Tagsüber erreichen Sie uns Montag bis Freitag von 7 bis 17 Uhr im Büro.</p></div></details><details><summary>Arbeiten Sie mit Subunternehmern?</summary><div><p>Nein. Die Arbeiten erledigen wir mit eigenem Personal. Nur für Gewerke mit eigener Zulassung, etwa Elektro, Gas und Trinkwasser, holen wir Fachbetriebe dazu und begleiten den Termin vor Ort.</p></div></details><details><summary>Sind Ihre Leistungen auf die Mieter umlagefähig?</summary><div><p><a href="hausmeisterservice.html">Hausmeisterservice</a>, Gebäudereinigung, Gartenpflege und Winterdienst gehören nach der Betriebskostenverordnung grundsätzlich zu den umlagefähigen Betriebskosten, Reparaturen und einmalige Sonderleistungen nicht. Wir weisen beides auf der Rechnung getrennt aus. Die Abgrenzung im Einzelfall klären Sie mit Ihrer Verwaltung oder Ihrem Steuerberater.</p></div></details><details><summary>Gibt es eine Mindestlaufzeit?</summary><div><p>Beim Hausmeisterservice sind zwölf Monate üblich, beim Winterdienst eine Saison. Bei Reinigungsverträgen vereinbaren wir die Laufzeit nach Absprache, auf Wunsch auch mit fester Laufzeit. Einzelaufträge wie eine Entrümpelung, eine Leerstandsreinigung oder eine Wohnungsübergabe übernehmen wir ohne Vertrag.</p></div></details><details><summary>Wie schnell bekomme ich ein Angebot?</summary><div><p>Zwei bis drei Werktage nach dem Ortstermin. Bei einfachen Anfragen ohne Besichtigung oft noch am selben Tag.</p></div></details></div>
+  </div>
+</section>
+</main>
+
+<footer class="schluss">
+  <div class="wrap">
+    <p class="schluss__satz">Kurz anrufen statt lang suchen.</p>
+    <a class="schluss__nummer" href="tel:+491637221790">0163 7221790</a>
+    <div class="schluss__knoepfe">
+      <a class="btn btn--wa" href="https://api.whatsapp.com/send?phone=491637221790&amp;text=Hallo%20Geb%C3%A4udewerke%2C%20ich%20habe%20eine%20Anfrage%20zu%20einem%20Objekt.">Per WhatsApp schreiben</a>
+      <a class="btn btn--leer" href="mailto:info@gebaeudewerke.de">info@gebaeudewerke.de</a>
+    </div>
+    <div class="fuss">
+      <img src="logo/logo-quer-weiss.svg" width="156" height="40" alt="Gebäudewerke">
+      <p>Gebäudewerke<br>Allmend 2, 76707 Hambrücken</p>
+      <p><a href="impressum.html">Impressum</a><br><a href="datenschutz.html">Datenschutz</a></p>
+      <p><a href="karriere.html">Karriere</a><br><a href="preise.html">Preisrahmen</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="rufleiste">
+  <a class="rufleiste__tel" href="tel:+491637221790"><svg aria-hidden="true"><use href="#i-tel"/></svg>Anrufen</a>
+  <a class="rufleiste__wa" href="https://api.whatsapp.com/send?phone=491637221790&amp;text=Hallo%20Geb%C3%A4udewerke%2C%20ich%20habe%20eine%20Anfrage%20zu%20einem%20Objekt.">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var L=[{"icon": "haus", "name": "Hausmeisterservice", "satz": "Ein Hausmeister, der Ihr Haus kennt. Nicht jede Woche ein anderer.", "info": "Kontrollgang, Technik, Außenanlage und Mülltonnen im festen Turnus. Alles mit Datum und Foto dokumentiert.", "preis": "Preisrahmen <b>ab 67 € netto im Monat</b>", "foto": "hausmeisterservice-hausverwaltung-bruchsal", "alt": "Mitarbeiter bei einer Reparatur im Objekt", "seite": "hausmeisterservice", "mehr": "Mehr zum Hausmeisterservice"}, {"icon": "treppe", "name": "Treppenhausreinigung", "satz": "Bald glänzt es wieder. Und zwar jede Woche.", "info": "Stufen, Geländer, Fensterbänke und Kellerabgang, wöchentlich oder alle zwei Wochen. Ihre Mieter merken den Unterschied.", "preis": "Festpreis nach dem <b>kostenlosen Ortstermin</b>", "foto": "treppenhausreinigung-bruchsal", "alt": "Frisch gereinigtes Treppenhaus mit Steinstufen", "seite": "treppenhausreinigung", "mehr": "Mehr zur Treppenhausreinigung"}, {"icon": "hecke", "name": "Gartenpflege", "satz": "Wir schneiden, mähen und rechen. Das Grünzeug nehmen wir mit.", "info": "Hecke, Rasen, Beete und Unkraut auf dem Pflaster. Im Jahresvertrag oder einmal richtig.", "preis": "Einmalige Aufträge <b>ab 125 € netto</b>", "foto": "hecke-schneiden-erlaubt", "alt": "Mitarbeiter schneidet eine Hecke mit der Heckenschere", "seite": "gartenpflege", "mehr": "Mehr zur Gartenpflege"}, {"icon": "schnee", "name": "Winterdienst", "satz": "Wenn es schneit, sind wir schon unterwegs.", "info": "Räumen und Streuen nach fester Tour, mit Protokoll für jeden Einsatz. Falls später jemand fragt.", "preis": "Saisonpauschale <b>ab 732 € netto</b>", "foto": "winterdienst-bruchsal", "alt": "Mitarbeiter schiebt Schnee von einem Gehweg", "seite": "winterdienst", "mehr": "Mehr zum Winterdienst"}, {"icon": "tuer", "name": "Reparaturen und Schlösser", "satz": "Klemmt, tropft, wackelt? Kriegen wir hin.", "info": "Türen, Schließzylinder, Leisten, Leuchtmittel. Mit Meisterbrief im Team.", "preis": "Einmalige Aufträge <b>ab 125 € netto</b>", "foto": "tueren-schloesser-bruchsal", "alt": "Mitarbeiter stellt eine Wohnungstür ein", "seite": "kleinreparaturen", "mehr": "Mehr zu Reparaturen"}, {"icon": "kiste", "name": "Entrümpelung", "satz": "Voll war gestern.", "info": "Keller, Dachboden oder die ganze Wohnung. Wir trennen, entsorgen und übergeben besenrein.", "preis": "Festpreis nach Besichtigung, <b>ab 125 € netto</b>", "foto": "entruempelung-bruchsal", "alt": "Vollgestellter Raum vor der Entrümpelung", "seite": "entruempelung", "mehr": "Mehr zur Entrümpelung"}, {"icon": "schluessel", "name": "Wohnungsübergabe", "satz": "Der Alte zieht aus, die Wohnung ist bereit für die Nächsten.", "info": "Reinigen, kleine Mängel beheben, Zähler ablesen und das Übergabeprotokoll schreiben.", "preis": "Einmalige Aufträge <b>ab 125 € netto</b>", "foto": "wohnungsuebergabe-protokoll-bruchsal", "alt": "Mehrfamilienhaus in einer Wohnstraße", "seite": "wohnungsuebergabe", "mehr": "Mehr zur Wohnungsübergabe"}, {"icon": "buero", "name": "Büro- und Praxisreinigung", "satz": "Ihre Leute merken nur, dass es sauber ist.", "info": "Vor Betriebsbeginn oder nach Feierabend. Mit festen Leuten, die Ihre Räume kennen.", "preis": "Preisrahmen <b>ab 229 € netto im Monat</b> bei 50 m²", "foto": "bueroreinigung-praxisreinigung-bruchsal", "alt": "Gereinigter Behandlungsraum in einer Praxis", "seite": "bueroreinigung", "mehr": "Mehr zur Büroreinigung"}, {"icon": "fenster", "name": "Glas- und Fensterreinigung", "satz": "Durchblick. Mit Rahmen und Falz.", "info": "Fenster, Glastüren und Schaufenster, einmalig oder im festen Turnus.", "preis": "Preisrahmen <b>ab 125 € netto</b> bis 30 m² Glas", "foto": "glasreinigung-bruchsal", "alt": "Fensterwischer auf einer nassen Glasscheibe", "seite": "gebaeudereinigung", "mehr": "Mehr zur Gebäudereinigung"}];
+  var knoepfe=[].slice.call(document.querySelectorAll('.wahl button')),tafel=document.getElementById('tafel'),bild=document.getElementById('t-bild');
+  var $=function(i){return document.getElementById(i)};
+  L.forEach(function(l){var i=new Image();i.src='fotos/'+l.foto+'.webp'});
+  knoepfe.forEach(function(k){k.addEventListener('click',function(){
+    var l=L[+k.dataset.l];
+    knoepfe.forEach(function(x){x.setAttribute('aria-pressed',x===k)});
+    bild.style.opacity=0;
+    setTimeout(function(){bild.src='fotos/'+l.foto+'.webp';bild.alt=l.alt;bild.style.opacity=1},180);
+    $('t-icon').setAttribute('href','#i-'+l.icon);
+    $('t-leistung').textContent=l.name;$('t-satz').textContent=l.satz;$('t-info').textContent=l.info;$('t-preis').innerHTML=l.preis;
+    $('t-link').href=l.seite+'.html';$('t-link').textContent=l.mehr;
+    tafel.classList.remove('wechsel');void tafel.offsetWidth;tafel.classList.add('wechsel');
+    if(window.innerWidth<900){var r=tafel.getBoundingClientRect();if(r.top>window.innerHeight-200)tafel.scrollIntoView({behavior:'smooth',block:'start'})}
+  })});
+  var weg=$('weg'),zeile=$('karte-zeile'),orte=[].slice.call(document.querySelectorAll('.ort'));
+  orte.forEach(function(o){
+    function los(){
+      orte.forEach(function(x){x.classList.toggle('an',x===o)});
+      var c=o.querySelector('circle');weg.setAttribute('x2',c.getAttribute('cx'));weg.setAttribute('y2',c.getAttribute('cy'));weg.classList.add('an');
+      zeile.textContent=o.dataset.ort+': ca. '+o.dataset.km+' km Luftlinie von Hambrücken. Die Anfahrt ist im Preis.';
+    }
+    o.addEventListener('click',los);
+    o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();los()}});
+  });
+})();
+</script>
+</body>
+</html>
