@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hausmeisterservice Bruchsal | Gebäudewerke</title>
+<meta name="description" content="Hausmeisterservice, Reinigung, Gartenpflege und Winterdienst in Bruchsal und im Landkreis Karlsruhe. Vier Leute aus Hambrücken, eigenes Personal, Festpreis nach dem Ortstermin.">
+<link rel="preload" href="schriften/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/onest.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Runde 3, Entwurf 6 „Mischung“: Laufband aus 1, Neukunden-Stern aus 3, Haus zum Anklicken aus 4, dazu alle Google-Bewertungen als Laufband.
+   Schrift: Big Shoulders Display für Laufband und Überschriften, Onest für Text und Zahlen.
+   Bewegung: Wörter und Bewertungen laufen langsam, die Bewertungen lassen sich anhalten. Bei „Bewegung reduzieren“ steht alles; die Bewertungen kann man dann seitlich wischen. */
+@font-face{font-family:"Shoulders";src:url(schriften/big-shoulders-display.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Onest";src:url(schriften/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--blau:#0D2B4F;--nacht:#081A30;--mittel:#324E70;--hell:#C9D4E2;--gelb:#FFD21E;--rand:max(5vw,20px);
+  --b-blau:#0D2B4F;--b-nacht:#081A30;--b-hell:#E8EEF5;--b-papier:#F4F6F9;--b-leise:#4A5A6C;--b-linie:#C9D4E2;--b-akzent:#FFD21E;--b-akzent-fg:#0D2B4F;--b-r:6px;
+  --b-kopf:"Shoulders",Impact,sans-serif;--b-kopf-w:800;--b-kopf-ls:0;--b-kopf-tt:uppercase}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:18px/1.55 "Onest",system-ui,sans-serif;color:#17212C;background:#fff;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--rand)}
+.buehne{position:relative;background:var(--blau);color:#fff;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.kopf__in{display:flex;align-items:center;gap:28px;height:84px;position:relative;z-index:3}
+.kopf__logo img{width:156px}
+.kopf nav{margin-left:auto;display:flex;gap:26px}
+.kopf nav a{color:var(--hell);text-decoration:none;font-size:16px}
+.kopf nav a:hover{color:#fff}
+.kopf__tel{display:inline-flex;align-items:center;gap:8px;background:var(--gelb);color:var(--blau);font-weight:700;text-decoration:none;font-size:17px;padding:11px 18px;border-radius:6px}
+.kopf__tel svg,.btn svg{width:19px;height:19px;flex:none}
+.baender{position:relative;z-index:1;margin-top:clamp(4px,1.5vh,20px);font-family:"Shoulders",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(64px,min(9vw,14.5vh),140px);line-height:.86;letter-spacing:-.005em;user-select:none}
+.band{display:flex;white-space:nowrap;width:max-content}
+.band span{display:inline-flex;align-items:center}
+.band i{display:inline-block;width:.3em;height:.34em;margin:0 .28em;background:var(--gelb);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.band--hohl span{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.38)}
+.band--hohl i{background:transparent;box-shadow:inset 0 0 0 3px rgba(255,212,30,.5)}
+.band--voll{color:#fff}
+.held{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:end;padding-block:clamp(20px,3vh,36px) clamp(28px,5vh,56px)}
+h1{margin:0}
+.spruch{display:block;font-family:"Shoulders",Impact,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(44px,4.6vw,72px);line-height:.92;letter-spacing:.005em}
+.unter{display:block;margin-top:16px;font-size:clamp(18px,1.4vw,20px);font-weight:400;line-height:1.45;color:var(--hell);max-width:30em}
+.unter b{color:#fff;font-weight:600}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:12px 24px;border-radius:6px;font-weight:700;font-size:18px;text-decoration:none;transition:background-color .15s,border-color .15s}
+.btn--ruf{background:var(--gelb);color:var(--blau)}
+.btn--ruf:hover{background:#FFE15C}
+.btn--wa{color:#fff;border:2px solid rgba(255,255,255,.4)}
+.btn--wa:hover{border-color:#fff}
+.belege{display:flex;flex-wrap:wrap;gap:6px 26px;margin:22px 0 0;padding:0;list-style:none;font-size:15.5px;color:var(--hell)}
+.belege b{color:#fff}
+.sterne{color:var(--gelb);letter-spacing:1px}
+.foto{position:relative;justify-self:end;width:min(100%,430px);margin-top:calc(-1 * clamp(80px,12vh,150px))}
+.foto figure{margin:0;padding:10px 10px 46px;background:#fff;transform:rotate(3deg);box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.foto figcaption{position:absolute;left:22px;bottom:12px;color:var(--blau);font:600 16px "Onest",sans-serif;transform:rotate(3deg);transform-origin:left bottom}
+.leiste{position:relative;z-index:2;background:var(--nacht)}
+.leiste ul{list-style:none;margin:0 auto;padding:0 var(--rand);max-width:1280px;display:flex;justify-content:space-between;gap:0 22px}
+.leiste li{flex:none}
+.leiste a{display:block;padding:17px 0;color:var(--hell);text-decoration:none;font-size:15.5px;font-weight:600;white-space:nowrap}
+.leiste a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+  .band{animation:laufen 46s linear infinite}
+  .band--rueck{animation-direction:reverse;animation-duration:54s}
+  .foto figure{animation:rein .8s .1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes laufen{to{transform:translateX(-50%)}}
+  @keyframes rein{from{opacity:0;transform:rotate(9deg) translateY(30px)}}
+}
+@media (max-width:1100px){.leiste ul{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}}
+@media (max-width:980px){.kopf nav{display:none}.kopf__tel{margin-left:auto}}
+@media (max-width:860px){
+  .buehne{min-height:0}
+  .kopf__in{height:68px}.kopf__logo img{width:132px}
+  .kopf__tel span{display:none}.kopf__tel{padding:11px 13px}
+  .baender{font-size:clamp(54px,17vw,84px)}
+  .band:nth-child(3){display:none}
+  .held{grid-template-columns:minmax(0,1fr)}
+  .spruch{font-size:clamp(40px,11.5vw,56px)}
+  .btn{flex:1 1 100%}
+  .foto{justify-self:center;margin:18px 0 0;width:min(86%,380px)}
+}
+/* Neukunden-Stern */
+.sticker{position:absolute;left:-78px;top:-70px;z-index:2;width:204px;height:204px;color:var(--blau);text-decoration:none;transform:rotate(-11deg);filter:drop-shadow(0 16px 18px rgba(0,0,0,.45))}
+.sticker__form,.sticker__in{display:grid;width:100%;height:100%;clip-path:polygon(50.0% 0.0%,59.1% 10.0%,71.7% 5.0%,75.6% 17.9%,89.1% 18.8%,86.9% 32.2%,98.7% 38.9%,91.0% 50.0%,98.7% 61.1%,86.9% 67.8%,89.1% 81.2%,75.6% 82.1%,71.7% 95.0%,59.1% 90.0%,50.0% 100.0%,40.9% 90.0%,28.3% 95.0%,24.4% 82.1%,10.9% 81.2%,13.1% 67.8%,1.3% 61.1%,9.0% 50.0%,1.3% 38.9%,13.1% 32.2%,10.9% 18.8%,24.4% 17.9%,28.3% 5.0%,40.9% 10.0%)}
+.sticker__form{background:#fff;padding:7px}
+.sticker__in{place-content:center;text-align:center;background:var(--gelb);line-height:1}
+.sticker small{font:700 14px "Onest",sans-serif}
+.sticker b{display:block;margin:3px 0 6px;font:900 56px "Onest",sans-serif;letter-spacing:-.06em}
+.sticker:hover{transform:rotate(-5deg) scale(1.04)}
+/* Bewertungen */
+.stimmen{background:var(--nacht);color:#fff;padding:clamp(44px,5vw,72px) 0 clamp(40px,5vw,64px);overflow:hidden}
+.stimmen__kopf{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px;margin-bottom:clamp(24px,3vw,36px)}
+.stimmen h2{margin:0;font:800 clamp(34px,3.6vw,56px)/.95 "Shoulders",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;max-width:16em}
+.stimmen h2 .sterne{display:block;font:22px/1 "Onest",sans-serif;letter-spacing:3px;margin-bottom:12px}
+.stimmen__tun{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;font-size:16px}
+.stimmen__tun a{color:#fff;text-underline-offset:4px}
+.stimmen__tun button{font:600 15px "Onest",sans-serif;color:#fff;background:none;border:1.5px solid rgba(255,255,255,.4);border-radius:6px;padding:8px 14px;cursor:pointer}
+.stimmen__tun button:hover{border-color:#fff}
+.sband{overflow:hidden}
+.sband+.sband{margin-top:14px}
+.sband__zug{display:flex;width:max-content}
+.sband ul{display:flex;gap:14px;margin:0;padding:0 14px 0 0;list-style:none}
+.stimme{flex:none;width:var(--w,340px);padding:18px 20px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);display:flex;flex-direction:column}
+.stimme .sterne{margin:0;font-size:15px;letter-spacing:2px}
+.stimme blockquote{margin:8px 0 0;font-size:16px;line-height:1.45;color:#E3E9F1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.stimme__ohne{margin:8px 0 0;font-size:15px;color:#9FB0C4}
+.stimme__wer{margin:auto 0 0;padding-top:12px;font-size:14px;line-height:1.35;color:#9FB0C4}
+.stimme__wer b{display:block;color:#fff;font-size:15.5px}
+@media (prefers-reduced-motion:no-preference){
+  .sband__zug{animation:laufen var(--dauer,90s) linear infinite}
+  .sband--rueck .sband__zug{animation-direction:reverse}
+  .stimmen.steht .sband__zug{animation-play-state:paused}
+  @media (hover:hover){.sband:hover .sband__zug{animation-play-state:paused}}
+  .sticker{transition:transform .2s;animation:klatsch .45s .7s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes klatsch{from{opacity:0;transform:rotate(-26deg) scale(1.7)}}
+}
+@media (prefers-reduced-motion:reduce){
+  .sband{overflow-x:auto;scrollbar-width:thin;padding:0 var(--rand) 8px}
+  .sband ul[aria-hidden]{display:none}
+  .stimmen__tun button{display:none}
+}
+/* Haus */
+.hausab{background:#fff}
+.hausab__in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,4.5vw,72px);align-items:center}
+.hausab__text>p{margin:16px 0 0;color:var(--b-leise);max-width:30em}
+.karte{margin-top:26px;padding:22px 24px 20px;border-radius:6px;background:var(--blau);color:#fff;min-height:214px;display:flex;flex-direction:column}
+.karte[hidden]{display:none}
+.karte__wo{margin:0;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--hell)}
+.karte__wo i{width:13px;height:13px;border-radius:50%;background:var(--gelb);box-shadow:0 0 0 4px rgba(255,210,30,.25)}
+.karte h3{margin:6px 0 0;font:800 34px/1 "Shoulders",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.karte p.karte__text{margin:10px 0 0;color:#DCE4EE;font-size:17px;max-width:30em}
+.karte__fuss{margin:auto 0 0;padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.karte__preis{padding:5px 12px;border-radius:999px;background:var(--gelb);color:var(--blau);font-weight:700;font-size:15px}
+.hausab .karte__fuss a{color:#fff;font-weight:600;font-size:16px;text-underline-offset:4px}
+.alle{margin:22px 0 0}
+.alle p{margin:0 0 10px;font-size:15.5px;color:var(--b-leise)}
+.alle ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.hausab .alle a{display:block;padding:7px 12px;border-radius:6px;background:var(--b-hell);color:var(--blau);font-size:15px;font-weight:600;text-decoration:none}
+.hausab .alle a:hover{background:var(--blau);color:#fff}
+.haus{position:relative;margin:0;border-radius:10px;background:var(--b-hell);padding:18px 18px 0;--fuss:52px;overflow:hidden}
+.haus svg{display:block;width:100%;height:auto}
+.punkt{position:absolute;left:calc(18px + (100% - 36px) * var(--x) / 640);top:calc(18px + (100% - 18px - var(--fuss)) * var(--y) / 540);width:26px;height:26px;margin:-13px 0 0 -13px;border:0;padding:0;border-radius:50%;background:var(--gelb);box-shadow:0 0 0 3px var(--blau);cursor:pointer;z-index:2}
+.punkt::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--blau);transition:transform .2s}
+.punkt span{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);white-space:nowrap;background:var(--blau);color:#fff;font-size:14px;font-weight:700;padding:4px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+.punkt:hover span,.punkt:focus-visible span,.punkt[aria-pressed="true"] span{opacity:1}
+.punkt[aria-pressed="true"]{background:#fff;box-shadow:0 0 0 3px var(--blau),0 0 0 9px rgba(13,43,79,.18)}
+.punkt[aria-pressed="true"]::after{transform:scale(1.35)}
+.punkt:focus-visible{outline:3px solid var(--blau);outline-offset:4px}
+.haus figcaption{display:flex;align-items:center;gap:10px;height:52px;font-size:15.5px;color:var(--b-leise)}
+.haus figcaption i{width:13px;height:13px;border-radius:50%;background:var(--gelb);box-shadow:0 0 0 2.5px var(--blau)}
+@media (prefers-reduced-motion:no-preference){
+  .punkt[aria-pressed="false"]{animation:puls 2.4s ease-out infinite;animation-delay:calc(var(--n) * .27s)}
+  @keyframes puls{0%{box-shadow:0 0 0 3px var(--blau),0 0 0 3px rgba(255,255,255,.95)}70%,100%{box-shadow:0 0 0 3px var(--blau),0 0 0 15px rgba(255,255,255,0)}}
+  .schnee circle{animation:fallen 7s linear infinite}
+  .schnee circle:nth-child(3n){animation-duration:9s;animation-delay:-3s}
+  .schnee circle:nth-child(3n+1){animation-duration:11s;animation-delay:-6s}
+  @keyframes fallen{from{transform:translateY(-40px)}to{transform:translateY(60px);opacity:0}}
+}
+/* Aktion mit Stern */
+.u-aktion p.u-aktion__zahl{display:grid;white-space:nowrap;font-weight:900;place-content:center;width:clamp(170px,17vw,240px);height:clamp(170px,17vw,240px);background:var(--blau);color:var(--gelb);clip-path:polygon(50.0% 0.0%,59.1% 10.0%,71.7% 5.0%,75.6% 17.9%,89.1% 18.8%,86.9% 32.2%,98.7% 38.9%,91.0% 50.0%,98.7% 61.1%,86.9% 67.8%,89.1% 81.2%,75.6% 82.1%,71.7% 95.0%,59.1% 90.0%,50.0% 100.0%,40.9% 90.0%,28.3% 95.0%,24.4% 82.1%,10.9% 81.2%,13.1% 67.8%,1.3% 61.1%,9.0% 50.0%,1.3% 38.9%,13.1% 32.2%,10.9% 18.8%,24.4% 17.9%,28.3% 5.0%,40.9% 10.0%);transform:rotate(-8deg);font-family:"Onest",sans-serif;font-size:clamp(46px,4.6vw,66px);letter-spacing:-.06em;text-align:center;line-height:1}
+.u-aktion p.u-aktion__zahl small{font-size:15px;letter-spacing:0;margin:0 0 4px;color:#fff;font-weight:700}
+@media (max-width:860px){
+  .sticker{width:130px;height:130px;left:-34px;top:-40px}.sticker__form{padding:5px}.sticker b{font-size:36px;margin:2px 0 3px}.sticker small{font-size:11px}
+  .stimme{width:min(var(--w,340px),80vw);padding:16px}
+  .stimme blockquote{font-size:15px}
+  .hausab__in{grid-template-columns:minmax(0,1fr)}
+  .haus{margin:0 calc(-1 * var(--rand) + 8px);padding:10px 10px 0;--fuss:46px}
+  .punkt{left:calc(10px + (100% - 20px) * var(--x) / 640);top:calc(10px + (100% - 10px - var(--fuss)) * var(--y) / 540);width:22px;height:22px;margin:-11px 0 0 -11px}
+  .punkt::after{inset:7px}
+  .punkt span{font-size:12.5px;padding:3px 8px}
+  .haus figcaption{height:46px;font-size:14px;padding-left:6px}
+  .karte{min-height:0}
+  .hausab__text{display:contents}
+  .hausab__text>h2{order:1}.hausab__text>p{order:2;margin:0}.haus{order:3}.karten{order:4}.alle{order:5;margin:0}
+  .karte{margin-top:0}
+}
+/*@unterbau*/
+</style>
+</head>
+<body>
+<!--@vorschau-->
+<div class="buehne">
+  <header class="kopf">
+    <div class="wrap kopf__in">
+      <a class="kopf__logo" href="./" aria-label="Gebäudewerke, zur Startseite"><img src="logo/logo-quer-weiss.svg" width="156" height="40" alt="Gebäudewerke"></a>
+      <nav aria-label="Hauptmenü"><a href="#leistungen">Leistungen</a><a href="preise.html">Preise</a><a href="#team">Über uns</a><a href="#bewertungen">Bewertungen</a><a href="#aktion">Neukunden-Aktion</a><a href="kontakt.html">Kontakt</a></nav>
+      <a class="kopf__tel" href="tel:+491637221790"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>0163 7221790</span></a>
+    </div>
+  </header>
+
+  <div class="baender" aria-hidden="true">
+    <div class="band band--hohl"><span>Hausmeister</span><i></i><span>Treppenhaus</span><i></i><span>Gartenpflege</span><i></i><span>Winterdienst</span><i></i><span>Hausmeister</span><i></i><span>Treppenhaus</span><i></i><span>Gartenpflege</span><i></i><span>Winterdienst</span><i></i><span>Hausmeister</span><i></i><span>Treppenhaus</span><i></i><span>Gartenpflege</span><i></i><span>Winterdienst</span><i></i><span>Hausmeister</span><i></i><span>Treppenhaus</span><i></i><span>Gartenpflege</span><i></i><span>Winterdienst</span><i></i></div>
+    <div class="band band--voll band--rueck"><span>Entrümpelung</span><i></i><span>Reparaturen</span><i></i><span>Schlösser</span><i></i><span>Glasreinigung</span><i></i><span>Entrümpelung</span><i></i><span>Reparaturen</span><i></i><span>Schlösser</span><i></i><span>Glasreinigung</span><i></i><span>Entrümpelung</span><i></i><span>Reparaturen</span><i></i><span>Schlösser</span><i></i><span>Glasreinigung</span><i></i><span>Entrümpelung</span><i></i><span>Reparaturen</span><i></i><span>Schlösser</span><i></i><span>Glasreinigung</span><i></i></div>
+    <div class="band band--hohl"><span>Büroreinigung</span><i></i><span>Übergaben</span><i></i><span>Gebäudereinigung</span><i></i><span>Mülltonnen</span><i></i><span>Büroreinigung</span><i></i><span>Übergaben</span><i></i><span>Gebäudereinigung</span><i></i><span>Mülltonnen</span><i></i><span>Büroreinigung</span><i></i><span>Übergaben</span><i></i><span>Gebäudereinigung</span><i></i><span>Mülltonnen</span><i></i><span>Büroreinigung</span><i></i><span>Übergaben</span><i></i><span>Gebäudereinigung</span><i></i><span>Mülltonnen</span><i></i></div>
+  </div>
+
+  <main id="inhalt" class="wrap held">
+    <div>
+      <h1 id="titel"><span class="spruch">Hecke, Schnee, Treppenhaus? Wir haben Bock drauf.</span>
+        <span class="unter"><b>Hausmeisterservice, Reinigung und Gartenpflege in Bruchsal.</b> Vier Jungs aus Hambrücken, eigenes Personal, Festpreis nach dem Ortstermin.</span></h1>
+      <div class="knoepfe">
+        <a class="btn btn--ruf" href="tel:+491637221790"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>0163 7221790 anrufen</a>
+        <a class="btn btn--wa" href="https://api.whatsapp.com/send?phone=491637221790&amp;text=Hallo%20Geb%C3%A4udewerke%2C%20ich%20habe%20eine%20Anfrage%20zu%20einem%20Objekt.">WhatsApp schreiben</a>
+      </div>
+      <ul class="belege">
+        <li><a href="#bewertungen" style="color:inherit;text-decoration:none"><span class="sterne" aria-hidden="true">★★★★★</span> <b>5,0</b> bei Google</a></li>
+        <li><b>Meisterbrief</b> im Team</li>
+        <li><b>Anfahrt</b> im Preis</li>
+      </ul>
+    </div>
+    <div class="foto">
+      <figure><img src="fotos/handwerkerkoordination-bruchsal.webp" width="1200" height="900" alt="Zwei Mitarbeiter in Arbeitskleidung besprechen einen Auftrag" fetchpriority="high"><figcaption>Die Jungs. Aus Hambrücken.</figcaption></figure>
+      <a class="sticker" href="#aktion" aria-label="Neukunden-Aktion: bis zu 20 Prozent günstiger"><span class="sticker__form"><span class="sticker__in"><small>bis zu</small><b>−20 %</b><small>für Neukunden</small></span></span></a>
+    </div>
+  </main>
+
+</div>
+
+<section class="stimmen" id="bewertungen" aria-labelledby="t-stimmen">
+  <div class="wrap stimmen__kopf">
+    <h2 id="t-stimmen"><span class="sterne" aria-hidden="true">★★★★★</span>17 Bewertungen bei Google. 17 mal fünf Sterne.</h2>
+    <p class="stimmen__tun"><a href="https://share.google/v7XolrfYaCO55YrZz">Alle bei Google lesen</a><button type="button" id="anhalten" aria-pressed="false">Anhalten</button></p>
+  </div>
+  <div class="stimmen__baender">
+    <div class="sband" style="--dauer:99s">
+      <div class="sband__zug"><ul><li class="stimme" style="--w:270px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Sympathisches und kompetentes Team, sehr zuverlässig“</p></blockquote><p class="stimme__wer"><b>Nicolas B.</b>November 2026</p></li><li class="stimme" style="--w:430px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Ich war wirklich sehr zufrieden, man fühlt sich wirklich gut aufgehoben. Alles wurde zuverlässig und unkompliziert erledigt und es wurde sogar über die vereinbarten Leistungen hinaus gearbeitet. Ich würde mich jederzeit wieder für euch entscheiden, vielen Dank nochmal!“</p></blockquote><p class="stimme__wer"><b>Estelle K.</b>November 2026</p></li><li class="stimme" style="--w:430px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Habe den Hausmeisterservice bei mir in Anspruch genommen und bin sehr zufrieden. Die Arbeiten wurden sauber und ordentlich erledigt. Dazu ein netter Kontakt und unkomplizierte Absprachen. Würde ich jederzeit wieder beauftragen!“</p></blockquote><p class="stimme__wer"><b>Adil A.</b>Hausmeisterservice, November 2026</p></li><li class="stimme" style="--w:350px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Sehr gute Arbeit ich bin sehr zufrieden, und Herr Fatih ist ein sehr sympathischer und netter Mann. Dank dir sieht mein Friseur Laden viel schöner aus“</p></blockquote><p class="stimme__wer"><b>Asad N.</b>Gebäudereinigung, November 2026</p></li><li class="stimme" style="--w:430px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Junge, ambitionierte Jungs, die mich positiv überrascht haben. Alles professionell ausgemessen und die Kalkulation anschließend per Mail zugeschickt. Auch ein Dankeschön an Herrn Altun für den unkomplizierten Austausch des Torzylinders.“</p></blockquote><p class="stimme__wer"><b>Safi</b>Schlösser, November 2026</p></li><li class="stimme" style="--w:350px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Sehr professionelle und präzise Abwicklung. Vielen Dank auch für den angenehmen Kontakt. Ich weiß wo ich mich in Zukunft wieder melden werden!“</p></blockquote><p class="stimme__wer"><b>Luca F.</b>Oktober 2026</p></li><li class="stimme" style="--w:270px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><p class="stimme__ohne">Fünf Sterne, ohne Worte.</p><p class="stimme__wer"><b>Ayse G.</b>Oktober 2026</p></li><li class="stimme" style="--w:270px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Alles Top, habe nichts auszusetzen!!!!“</p></blockquote><p class="stimme__wer"><b>Stefanie F.</b>Oktober 2026</p></li><li class="stimme" style="--w:430px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Ich bin super zufrieden mit Gebäudewerke! Die Gebäudereinigung wurde professionell, gründlich und zuverlässig durchgeführt. Das Team war freundlich, pünktlich und hat wirklich auf jedes Detail geachtet. Man merkt, dass hier Sauberkeit und Kundenzufriedenheit großgeschrieben werden. Auch das Preis-Leistungs-Verhältnis ist absolut fair. Wer eine zuverlässige Gebäudereinigung in Bruchsal und Umgebung sucht, ist bei Gebäudewerke genau richtig. Ich werde die Firma definitiv wieder beauftragen und kann sie nur weiterempfehlen!“</p></blockquote><p class="stimme__wer"><b>Türhelden Schlüsseldienst</b>Gebäudereinigung, Oktober 2026</p></li></ul><ul aria-hidden="true"><li class="stimme" style="--w:270px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Sympathisches und kompetentes Team, sehr zuverlässig“</p></blockquote><p class="stimme__wer"><b>Nicolas B.</b>November 2026</p></li><li class="stimme" style="--w:430px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Ich war wirklich sehr zufrieden, man fühlt sich wirklich gut aufgehoben. Alles wurde zuverlässig und unkompliziert erledigt und es wurde sogar über die vereinbarten Leistungen hinaus gearbeitet. Ich würde mich jederzeit wieder für euch entscheiden, vielen Dank nochmal!“</p></blockquote><p class="stimme__wer"><b>Estelle K.</b>November 2026</p></li><li class="stimme" style="--w:430px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Habe den Hausmeisterservice bei mir in Anspruch genommen und bin sehr zufrieden. Die Arbeiten wurden sauber und ordentlich erledigt. Dazu ein netter Kontakt und unkomplizierte Absprachen. Würde ich jederzeit wieder beauftragen!“</p></blockquote><p class="stimme__wer"><b>Adil A.</b>Hausmeisterservice, November 2026</p></li><li class="stimme" style="--w:350px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Sehr gute Arbeit ich bin sehr zufrieden, und Herr Fatih ist ein sehr sympathischer und netter Mann. Dank dir sieht mein Friseur Laden viel schöner aus“</p></blockquote><p class="stimme__wer"><b>Asad N.</b>Gebäudereinigung, November 2026</p></li><li class="stimme" style="--w:430px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Junge, ambitionierte Jungs, die mich positiv überrascht haben. Alles professionell ausgemessen und die Kalkulation anschließend per Mail zugeschickt. Auch ein Dankeschön an Herrn Altun für den unkomplizierten Austausch des Torzylinders.“</p></blockquote><p class="stimme__wer"><b>Safi</b>Schlösser, November 2026</p></li><li class="stimme" style="--w:350px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Sehr professionelle und präzise Abwicklung. Vielen Dank auch für den angenehmen Kontakt. Ich weiß wo ich mich in Zukunft wieder melden werden!“</p></blockquote><p class="stimme__wer"><b>Luca F.</b>Oktober 2026</p></li><li class="stimme" style="--w:270px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><p class="stimme__ohne">Fünf Sterne, ohne Worte.</p><p class="stimme__wer"><b>Ayse G.</b>Oktober 2026</p></li><li class="stimme" style="--w:270px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Alles Top, habe nichts auszusetzen!!!!“</p></blockquote><p class="stimme__wer"><b>Stefanie F.</b>Oktober 2026</p></li><li class="stimme" style="--w:430px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Ich bin super zufrieden mit Gebäudewerke! Die Gebäudereinigung wurde professionell, gründlich und zuverlässig durchgeführt. Das Team war freundlich, pünktlich und hat wirklich auf jedes Detail geachtet. Man merkt, dass hier Sauberkeit und Kundenzufriedenheit großgeschrieben werden. Auch das Preis-Leistungs-Verhältnis ist absolut fair. Wer eine zuverlässige Gebäudereinigung in Bruchsal und Umgebung sucht, ist bei Gebäudewerke genau richtig. Ich werde die Firma definitiv wieder beauftragen und kann sie nur weiterempfehlen!“</p></blockquote><p class="stimme__wer"><b>Türhelden Schlüsseldienst</b>Gebäudereinigung, Oktober 2026</p></li></ul></div>
+    </div>
+    <div class="sband sband--rueck" style="--dauer:86s">
+      <div class="sband__zug"><ul><li class="stimme" style="--w:430px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Gute Absprache und saubere Ausführung! Ich kann Gebäudewerk echt weiterempfehlen. Sowohl bei den kleinen Reparaturen die angefallen sind als auch bei der Reinigung, war ich mit den Jungs echt sehr zufrieden. Überzeugt euch selbst.“</p></blockquote><p class="stimme__wer"><b>Dönerie</b>Gebäudereinigung, November 2026</p></li><li class="stimme" style="--w:270px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Rundum zufrieden!“</p></blockquote><p class="stimme__wer"><b>Alper D.</b>November 2026</p></li><li class="stimme" style="--w:350px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Ich bis sehr zufrieden mit dem Service, schnelle und klare Kommunikation, saubere Arbeit und durchweg ein nettes Team“</p></blockquote><p class="stimme__wer"><b>MonKey</b>November 2026</p></li><li class="stimme" style="--w:350px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Super Service und saubere Arbeit. Der Geschäftsführer ist sehr höflich und kompetent.“</p></blockquote><p class="stimme__wer"><b>Ali D.</b>November 2026</p></li><li class="stimme" style="--w:350px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Bin super zufrieden mit der Arbeit, kann ich nur weiterempfehlen. Weiter so! Der Winterdienst ist auch direkt gebucht.“</p></blockquote><p class="stimme__wer"><b>Andrew B.</b>Winterdienst, November 2026</p></li><li class="stimme" style="--w:270px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Bin suuper zufrieden. Gute Arbeit Jungs, gerne wieder!“</p></blockquote><p class="stimme__wer"><b>I. Bendi</b>Oktober 2026</p></li><li class="stimme" style="--w:430px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Ich bin sehr zufrieden! Schon die Beratung war super freundlich, kompetent und unkompliziert. Man hat sich Zeit genommen, ist auf meine Wünsche eingegangen und hat alles verständlich erklärt. Auch die Reinigung wurde sehr gründlich und zuverlässig durchgeführt. Kann ich definitiv weiterempfehlen! 😊“</p></blockquote><p class="stimme__wer"><b>Daniela A.</b>Gebäudereinigung, Oktober 2026</p></li><li class="stimme" style="--w:350px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Schneller und günstiger Wechsel unseres Türzylinders. Hoffentlich bleibt es beim einmaligen Kontakt, ansonsten immer wieder gerne.“</p></blockquote><p class="stimme__wer"><b>Leon G.</b>Schlösser, Oktober 2026</p></li></ul><ul aria-hidden="true"><li class="stimme" style="--w:430px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Gute Absprache und saubere Ausführung! Ich kann Gebäudewerk echt weiterempfehlen. Sowohl bei den kleinen Reparaturen die angefallen sind als auch bei der Reinigung, war ich mit den Jungs echt sehr zufrieden. Überzeugt euch selbst.“</p></blockquote><p class="stimme__wer"><b>Dönerie</b>Gebäudereinigung, November 2026</p></li><li class="stimme" style="--w:270px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Rundum zufrieden!“</p></blockquote><p class="stimme__wer"><b>Alper D.</b>November 2026</p></li><li class="stimme" style="--w:350px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Ich bis sehr zufrieden mit dem Service, schnelle und klare Kommunikation, saubere Arbeit und durchweg ein nettes Team“</p></blockquote><p class="stimme__wer"><b>MonKey</b>November 2026</p></li><li class="stimme" style="--w:350px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Super Service und saubere Arbeit. Der Geschäftsführer ist sehr höflich und kompetent.“</p></blockquote><p class="stimme__wer"><b>Ali D.</b>November 2026</p></li><li class="stimme" style="--w:350px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Bin super zufrieden mit der Arbeit, kann ich nur weiterempfehlen. Weiter so! Der Winterdienst ist auch direkt gebucht.“</p></blockquote><p class="stimme__wer"><b>Andrew B.</b>Winterdienst, November 2026</p></li><li class="stimme" style="--w:270px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Bin suuper zufrieden. Gute Arbeit Jungs, gerne wieder!“</p></blockquote><p class="stimme__wer"><b>I. Bendi</b>Oktober 2026</p></li><li class="stimme" style="--w:430px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Ich bin sehr zufrieden! Schon die Beratung war super freundlich, kompetent und unkompliziert. Man hat sich Zeit genommen, ist auf meine Wünsche eingegangen und hat alles verständlich erklärt. Auch die Reinigung wurde sehr gründlich und zuverlässig durchgeführt. Kann ich definitiv weiterempfehlen! 😊“</p></blockquote><p class="stimme__wer"><b>Daniela A.</b>Gebäudereinigung, Oktober 2026</p></li><li class="stimme" style="--w:350px"><p class="sterne" aria-label="5 von 5 Sternen">★★★★★</p><blockquote><p style="margin:0">„Schneller und günstiger Wechsel unseres Türzylinders. Hoffentlich bleibt es beim einmaligen Kontakt, ansonsten immer wieder gerne.“</p></blockquote><p class="stimme__wer"><b>Leon G.</b>Schlösser, Oktober 2026</p></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="u-ab hausab" id="leistungen" aria-labelledby="t-haus">
+  <div class="u-wrap hausab__in">
+    <div class="hausab__text">
+      <h2 id="t-haus">Vom Dach bis zum Keller. Ein Anruf.</h2>
+      <p>Hausmeisterservice, Reinigung, Garten, Winterdienst und Reparaturen in Bruchsal und Umgebung, alles aus einer Hand. Tippen Sie aufs Haus: Jeder gelbe Punkt ist etwas, das wir für Sie erledigen.</p>
+      <div class="karten" aria-live="polite">
+      <article class="karte" id="k-dach" data-k="dach" hidden>
+        <p class="karte__wo"><i></i>Dach und Haus</p>
+        <h3>Hausmeisterservice</h3>
+        <p class="karte__text">Kontrollgang, Dachrinne, Zählerstände, Licht im Flur: Wir sehen regelmäßig nach dem Rechten, bevor etwas teuer wird.</p>
+        <p class="karte__fuss"><span class="karte__preis">ab 67 € im Monat, netto</span><a href="hausmeisterservice.html">Mehr zum Hausmeisterservice</a></p>
+      </article>
+      <article class="karte" id="k-fenster" data-k="fenster" hidden>
+        <p class="karte__wo"><i></i>Fenster</p>
+        <h3>Glasreinigung</h3>
+        <p class="karte__text">Fenster, Rahmen und Glas im Treppenhaus. Streifenfrei, auch im dritten Stock.</p>
+        <p class="karte__fuss"><span class="karte__preis">ab 125 € bis 30 m² Glas, netto</span><a href="gebaeudereinigung.html">Mehr zur Gebäude- und Glasreinigung</a></p>
+      </article>
+      <article class="karte" id="k-treppe" data-k="treppe" hidden>
+        <p class="karte__wo"><i></i>Treppenhaus</p>
+        <h3>Treppenhausreinigung</h3>
+        <p class="karte__text">Stufen, Geländer, Briefkästen, Eingang. Fester Rhythmus, feste Leute, keine wechselnden Gesichter.</p>
+        <p class="karte__fuss"><a href="treppenhausreinigung.html">Mehr zur Treppenhausreinigung</a></p>
+      </article>
+      <article class="karte" id="k-wohnung" data-k="wohnung" hidden>
+        <p class="karte__wo"><i></i>Wohnung</p>
+        <h3>Wohnungsübergabe</h3>
+        <p class="karte__text">Auszug, Endreinigung, kleine Schäden, Protokoll. Danach ist die Wohnung wieder vermietbar.</p>
+        <p class="karte__fuss"><a href="wohnungsuebergabe.html">Mehr zur Wohnungsübergabe</a></p>
+      </article>
+      <article class="karte" id="k-buero" data-k="buero" hidden>
+        <p class="karte__wo"><i></i>Erdgeschoss</p>
+        <h3>Büro- und Praxisreinigung</h3>
+        <p class="karte__text">Büro, Praxis oder Laden im Erdgeschoss: Wir putzen im festen Rhythmus und zu Zeiten, die Ihren Betrieb nicht stören.</p>
+        <p class="karte__fuss"><span class="karte__preis">ab 229 € im Monat bei 50 m², netto</span><a href="bueroreinigung.html">Mehr zur Büroreinigung</a></p>
+      </article>
+      <article class="karte" id="k-tuer" data-k="tuer" hidden>
+        <p class="karte__wo"><i></i>Haustür</p>
+        <h3>Schlösser und Reparaturen</h3>
+        <p class="karte__text">Klemmende Tür, neuer Zylinder, wackliger Handlauf. Schnell erledigt und sauber hinterlassen.</p>
+        <p class="karte__fuss"><a href="metallarbeiten-schloesser.html">Schlösser und Metall</a><a href="kleinreparaturen.html">Kleinreparaturen</a></p>
+      </article>
+      <article class="karte" id="k-keller" data-k="keller" hidden>
+        <p class="karte__wo"><i></i>Keller</p>
+        <h3>Entrümpelung</h3>
+        <p class="karte__text">Keller voll, Dachboden voll? Wir räumen aus, fahren weg und kehren besenrein.</p>
+        <p class="karte__fuss"><a href="entruempelung.html">Mehr zur Entrümpelung</a></p>
+      </article>
+      <article class="karte" id="k-garten" data-k="garten" hidden>
+        <p class="karte__wo"><i></i>Garten</p>
+        <h3>Gartenpflege</h3>
+        <p class="karte__text">Hecke, Rasen, Laub und Unkraut. Im Jahresvertrag oder einmal richtig.</p>
+        <p class="karte__fuss"><a href="gartenpflege.html">Mehr zur Gartenpflege</a></p>
+      </article>
+      <article class="karte" id="k-tonnen" data-k="tonnen" hidden>
+        <p class="karte__wo"><i></i>Mülltonnen</p>
+        <h3>Mülltonnendienst</h3>
+        <p class="karte__text">Raus am Abholtag, rein danach. Sie müssen nie wieder dran denken.</p>
+        <p class="karte__fuss"><span class="karte__preis">46 bis 65 € im Monat, netto</span><a href="hausmeisterservice.html">Mehr zum Hausmeisterservice</a></p>
+      </article>
+      <article class="karte" id="k-gehweg" data-k="gehweg">
+        <p class="karte__wo"><i></i>Gehweg</p>
+        <h3>Winterdienst</h3>
+        <p class="karte__text">Räumen und Streuen, bevor die Nachbarn los müssen. Mit Streuprotokoll, damit Sie bei einem Sturz auf der sicheren Seite sind.</p>
+        <p class="karte__fuss"><span class="karte__preis">Saison ab 732 € netto</span><a href="winterdienst.html">Mehr zum Winterdienst</a></p>
+      </article>
+      </div>
+      <div class="alle">
+        <p>Oder direkt zur Leistung:</p>
+        <ul><li><a href="hausmeisterservice.html">Hausmeisterservice</a></li><li><a href="treppenhausreinigung.html">Treppenhaus</a></li><li><a href="gebaeudereinigung.html">Gebäudereinigung</a></li><li><a href="bueroreinigung.html">Büro und Praxis</a></li><li><a href="gartenpflege.html">Garten</a></li><li><a href="winterdienst.html">Winterdienst</a></li><li><a href="kleinreparaturen.html">Reparaturen</a></li><li><a href="metallarbeiten-schloesser.html">Schlösser</a></li><li><a href="entruempelung.html">Entrümpelung</a></li><li><a href="wohnungsuebergabe.html">Übergaben</a></li></ul>
+      </div>
+    </div>
+    <figure class="haus">
+      <svg viewBox="0 0 640 540" role="img" aria-label="Zeichnung eines aufgeschnittenen Mehrfamilienhauses mit Garten, Mülltonnen und verschneitem Gehweg">
+      <rect x="0" y="430" width="640" height="110" fill="#C9D4E2"/>
+      <g class="schnee" fill="#fff"><circle cx="40" cy="70" r="3"/><circle cx="120" cy="40" r="2.5"/><circle cx="96" cy="150" r="3"/><circle cx="530" cy="60" r="3"/><circle cx="590" cy="130" r="2.5"/><circle cx="560" cy="230" r="3"/><circle cx="615" cy="300" r="2.5"/><circle cx="508" cy="190" r="2"/><circle cx="30" cy="230" r="2.5"/><circle cx="600" cy="40" r="2"/></g>
+      <!-- Garten -->
+      <rect x="72" y="342" width="13" height="88" fill="#0D2B4F"/>
+      <circle cx="78" cy="314" r="52" fill="#324E70"/><circle cx="46" cy="346" r="30" fill="#324E70"/><circle cx="112" cy="344" r="28" fill="#324E70"/>
+      <rect x="6" y="396" width="140" height="34" rx="17" fill="#0D2B4F"/>
+      <!-- Haus -->
+      <rect x="395" y="78" width="24" height="50" fill="#0D2B4F"/>
+      <polygon points="138,152 315,54 492,152" fill="#0D2B4F"/>
+      <path d="M162 140 L315 66 L468 140" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="160" y="150" width="310" height="280" fill="#fff" stroke="#0D2B4F" stroke-width="3"/>
+      <rect x="160" y="150" width="80" height="280" fill="#F4F6F9" stroke="#0D2B4F" stroke-width="3"/>
+      <rect x="160" y="240" width="80" height="6" fill="#0D2B4F"/><rect x="160" y="333" width="80" height="6" fill="#0D2B4F"/>
+      <path d="M168 430 h10.7 v-14.3 h10.7 v-14.3 h10.7 v-14.3 h10.7 v-14.3 h10.7 v-14.3 h10.7 v-14.3 M168 333 h10.7 v-14.2 h10.7 v-14.2 h10.7 v-14.2 h10.7 v-14.2 h10.7 v-14.2 h10.7 v-14.2 M168 240 h10.7 v-14.2 h10.7 v-14.2 h10.7 v-14.2 h10.7 v-14.2 h10.7 v-14.2 h10.7 v-14.2" fill="none" stroke="#0D2B4F" stroke-width="2.5"/>
+      <path d="M170 404 L236 344 M170 310 L236 250 M170 217 L236 157" stroke="#324E70" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>
+      <g fill="#C9D4E2" stroke="#0D2B4F" stroke-width="3">
+        <rect x="262" y="175" width="40" height="50" rx="3"/><rect x="335" y="175" width="40" height="50" rx="3"/><rect x="408" y="175" width="40" height="50" rx="3"/>
+        <rect x="262" y="268" width="40" height="50" rx="3"/><rect x="335" y="268" width="40" height="50" rx="3"/><rect x="408" y="268" width="40" height="50" rx="3" fill="#FFE98A"/>
+        <rect x="262" y="361" width="40" height="50" rx="3"/><rect x="408" y="361" width="40" height="50" rx="3"/>
+      </g>
+      <path d="M282 175v50M262 200h40M355 175v50M335 200h40M428 175v50M408 200h40M282 268v50M262 293h40M355 268v50M335 293h40M428 268v50M408 293h40M282 361v50M262 386h40M428 361v50M408 386h40" stroke="#0D2B4F" stroke-width="2"/>
+      <rect x="335" y="360" width="40" height="70" rx="2" fill="#0D2B4F"/><circle cx="367" cy="397" r="3.5" fill="#FFD21E"/>
+      <path d="M326 352h58" stroke="#0D2B4F" stroke-width="5" stroke-linecap="round"/>
+      <!-- Keller -->
+      <rect x="160" y="430" width="310" height="82" fill="#F4F6F9" stroke="#0D2B4F" stroke-width="3"/>
+      <g fill="#C9D4E2" stroke="#0D2B4F" stroke-width="2.5"><rect x="330" y="476" width="36" height="34"/><rect x="370" y="484" width="32" height="26"/><rect x="346" y="452" width="28" height="24"/><rect x="408" y="470" width="24" height="40"/></g>
+      <path d="M330 488h36M370 496h32" stroke="#0D2B4F" stroke-width="2"/>
+      <!-- Tonnen und Gehweg -->
+      <g><rect x="488" y="390" width="30" height="40" rx="3" fill="#0D2B4F"/><rect x="485" y="383" width="36" height="9" rx="2" fill="#0D2B4F"/><rect x="526" y="390" width="30" height="40" rx="3" fill="#324E70"/><rect x="523" y="383" width="36" height="9" rx="2" fill="#324E70"/></g>
+      <path d="M556 430 q22 -26 52 -18 q20 5 32 18 z" fill="#fff" stroke="#0D2B4F" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="0" y1="430" x2="640" y2="430" stroke="#0D2B4F" stroke-width="3"/>
+    </svg>
+    <button class="punkt" type="button" style="--x:315;--y:114;--n:0" data-k="dach" aria-controls="k-dach" aria-pressed="false"><span>Dach und Haus</span></button>
+    <button class="punkt" type="button" style="--x:282;--y:200;--n:1" data-k="fenster" aria-controls="k-fenster" aria-pressed="false"><span>Fenster</span></button>
+    <button class="punkt" type="button" style="--x:200;--y:292;--n:2" data-k="treppe" aria-controls="k-treppe" aria-pressed="false"><span>Treppenhaus</span></button>
+    <button class="punkt" type="button" style="--x:428;--y:293;--n:3" data-k="wohnung" aria-controls="k-wohnung" aria-pressed="false"><span>Wohnung</span></button>
+    <button class="punkt" type="button" style="--x:282;--y:386;--n:4" data-k="buero" aria-controls="k-buero" aria-pressed="false"><span>Erdgeschoss</span></button>
+    <button class="punkt" type="button" style="--x:355;--y:396;--n:5" data-k="tuer" aria-controls="k-tuer" aria-pressed="false"><span>Haustür</span></button>
+    <button class="punkt" type="button" style="--x:280;--y:472;--n:6" data-k="keller" aria-controls="k-keller" aria-pressed="false"><span>Keller</span></button>
+    <button class="punkt" type="button" style="--x:78;--y:312;--n:7" data-k="garten" aria-controls="k-garten" aria-pressed="false"><span>Garten</span></button>
+    <button class="punkt" type="button" style="--x:522;--y:372;--n:8" data-k="tonnen" aria-controls="k-tonnen" aria-pressed="false"><span>Mülltonnen</span></button>
+    <button class="punkt" type="button" style="--x:598;--y:404;--n:9" data-k="gehweg" aria-controls="k-gehweg" aria-pressed="true"><span>Gehweg</span></button>
+      <figcaption><i></i>Auf einen gelben Punkt tippen: So sehen Sie, was wir dort machen.</figcaption>
+    </figure>
+  </div>
+</section>
+<!--@unterbau:ohne-leistungen-->
+<script>
+(function(){
+  var p=[].slice.call(document.querySelectorAll('.punkt')),k=[].slice.call(document.querySelectorAll('.karte'));
+  function zeig(n){p.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===n?'true':'false')});k.forEach(function(c){c.hidden=c.dataset.k!==n})}
+  p.forEach(function(b){b.addEventListener('click',function(){zeig(b.dataset.k)})});
+  var m=new Date().getMonth();zeig(m<2||m>10?'gehweg':m<5?'fenster':m<8?'garten':'garten');
+  var s=document.querySelector('.stimmen'),a=document.getElementById('anhalten');
+  a.addEventListener('click',function(){var an=s.classList.toggle('steht');a.setAttribute('aria-pressed',an);a.textContent=an?'Weiterlaufen':'Anhalten'});
+})();
+</script>
+</body>
+</html>

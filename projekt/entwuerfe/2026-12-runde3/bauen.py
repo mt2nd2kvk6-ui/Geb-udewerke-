@@ -8,7 +8,8 @@ WEB = os.path.join(REPO, 'website')
 AUS = os.path.join(REPO, 'ausgabe', 'startseiten-3')
 seiten = sorted(os.path.basename(p) for p in glob.glob(os.path.join(HIER, '[1-9]-*.html')))
 namen = {'1-laufband.html': 'Laufband', '2-das-ganze-jahr.html': 'Das ganze Jahr', '3-sticker.html': 'Sticker',
-         '4-ihr-haus.html': 'Ihr Haus', '5-auf-einen-blick.html': 'Auf einen Blick'}
+         '4-ihr-haus.html': 'Ihr Haus', '5-auf-einen-blick.html': 'Auf einen Blick',
+         '6-mischung.html': 'Mischung aus 1, 3 und 4'}
 unter_html = open(os.path.join(HIER, 'unterbau.html'), encoding='utf-8').read()
 unter_css = open(os.path.join(HIER, 'unterbau.css'), encoding='utf-8').read()
 VS_CSS = ('.vs{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:7px max(5vw,20px);'
@@ -33,7 +34,9 @@ os.makedirs(AUS)
 alles = ''
 for i, s in enumerate(seiten):
     t = open(os.path.join(HIER, s), encoding='utf-8').read()
+    ohne = re.sub(r'<section class="u-ab" id="leistungen".*?</section>\s*', '', unter_html, count=1, flags=re.S)
     t = t.replace('/*@unterbau*/', unter_css + VS_CSS).replace('<!--@unterbau-->', unter_html + VS_JS)
+    t = t.replace('<!--@unterbau:ohne-leistungen-->', ohne + VS_JS)
     t = t.replace('<!--@vorschau-->', vorschau(i, s))
     t = t.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
     open(os.path.join(AUS, s), 'w', encoding='utf-8').write(t)
