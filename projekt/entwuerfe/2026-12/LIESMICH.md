@@ -74,6 +74,21 @@ python3 werkzeuge/entwuerfe_bauen.py --uebernehmen c-ortsschild   # ERST NACH FR
 Alle Prüfskripte (`preise_pruefen`, `seo_pruefen`, `links_pruefen`, `wortzahl`, `layout_anwenden --pruefen`) lesen
 die Umgebungsvariable `GW_WEB`, ebenso `werkzeuge/dev_router.php`. Das Installationspaket wird erst nach Freigabe gebaut.
 
+## Messwerte (08.12.2026, lokal)
+
+Lighthouse 12.8, mobil, lokaler Testserver mit Komprimierung. Leistung / Barrierefreiheit / Best Practices / SEO.
+
+| Seite | A Hausnummer | B Ordner | C Ortsschild |
+|---|---|---|---|
+| Startseite | 98 / 100 / 100 / 100 | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+| Hausmeisterservice | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+| Preisrahmen | 98 / 100 / 100 / 100 | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+| Kontakt | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+
+LCP 1,9 bis 2,3 s, CLS überall 0. Prüfskripte (`preise_pruefen`, `seo_pruefen`, `links_pruefen`, `layout_anwenden --pruefen`)
+ohne Befunde für `website/` und alle drei Entwürfe. Startseite 3.096 bis 3.148 Wörter.
+Screenshots (doppelte Auflösung) in `screenshots/`, Übersicht aller drei Startseiten: `screenshots/uebersicht-startseiten.webp`.
+
 ## Preistabellen auf dem Handy
 
 Bis 640 px Breite werden Preistabellen gestapelt: oben der Zeilenkopf (zum Beispiel „Großes Objekt, über 20 Wohneinheiten“),
