@@ -711,6 +711,31 @@ def seiten():
     return [os.path.relpath(p, WEB).replace(os.sep, '/') for p in liste if not os.path.basename(p).startswith('_')]
 
 
+def tabellen_beschriften(main):
+    """Preistabellen: jede Zelle bekommt die Spaltenüberschrift als data-l.
+    Auf dem Handy (≤ 640 px) stapelt die CSS die Zeilen und zeigt data-l als Beschriftung vor dem Wert."""
+    def tabelle(m):
+        t = m.group(0)
+        kopf = re.search(r'<thead>(.*?)</thead>', t, re.S)
+        if not kopf:
+            return t
+        spalten = [html.unescape(re.sub(r'<[^>]+>', '', c)).strip()
+                   for c in re.findall(r'<th[^>]*>(.*?)</th>', kopf.group(1), re.S)]
+
+        def zeile(z):
+            i = -1
+
+            def zelle(c):
+                nonlocal i
+                i += 1
+                if c.group(1) != 'td' or 'data-l=' in c.group(2) or i >= len(spalten):
+                    return c.group(0)
+                return f'<td{c.group(2)} data-l="{html.escape(spalten[i], quote=True)}">'
+            return re.sub(r'<(t[hd])(\b[^>]*)>', zelle, z.group(0))
+        return t[:kopf.end()] + re.sub(r'<tr\b.*?</tr>', zeile, t[kopf.end():], flags=re.S)
+    return re.sub(r'<table class="preistabelle[^"]*".*?</table>', tabelle, main, flags=re.S)
+
+
 def anwenden(seite):
     pfad = os.path.join(WEB, seite)
     alt = open(pfad, encoding='utf-8').read()
@@ -735,6 +760,7 @@ def anwenden(seite):
     main = kontaktband_anwenden(main)
     main = kopfbeleg_anwenden(main, seite)
     main = stimme_anwenden(main, seite)
+    main = tabellen_beschriften(main)
     if seite.startswith('ratgeber/') and seite != 'ratgeber/index.php':
         main = autorenbox_anwenden(s, main)
         main = geprueft_anwenden(s, main)

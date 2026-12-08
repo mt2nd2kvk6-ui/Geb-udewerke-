@@ -1,0 +1,9 @@
+Atkinson Hyperlegible Next, Schnitte 400 und 700 (latin, aus @fontsource)
+
+Geändert am 08.12.2026 für gebaeudewerke.de: Die Ziffer Null hat keinen Schrägstrich mehr.
+Die beiden Hälften der Gegenform wurden durch eine durchgehende Gegenform ersetzt, die aus der
+Außenkontur skaliert ist. Breite, Strichstärke und alle anderen Zeichen sind unverändert.
+Grund: Der Schrägstrich wirkt in Uhrzeiten, Preisen und Telefonnummern technisch.
+
+Die Lizenz (SIL Open Font License 1.1, siehe LIZENZ-atkinson-hyperlegible-next-OFL.txt) erlaubt
+Änderungen. Für die Schrift ist kein reservierter Name eingetragen.

@@ -27,6 +27,9 @@ Jeder Entwurf beantwortet eine andere Frage, die Besucher zuerst haben.
   Atkinson Hyperlegible Next für Text und Bedienung.
 - **Farbe:** Papierweiß, Tinte #1D2630, Werkblau #14305A, Ordnerfarben nur im Regal, heller Fuß.
 - **Bewegung:** beim Laden wird der erste Ordner ein Stück herausgezogen, Seitenwechsel blättern kurz.
+- **Schriftanpassung:** Atkinson Hyperlegible Next zeichnet die Null mit Schrägstrich. Das wirkt in Uhrzeiten und
+  Preisen technisch, deshalb ist die Null in beiden Schnitten durch eine runde ersetzt
+  (`werkzeuge/einmalig/null_ohne_schraegstrich.py`, Hinweis in `b-ordner/schriften/AENDERUNG-atkinson.txt`).
 
 ### C „Ortsschild“: Kommt ihr zu mir?
 
@@ -70,6 +73,13 @@ python3 werkzeuge/entwuerfe_bauen.py --uebernehmen c-ortsschild   # ERST NACH FR
 
 Alle Prüfskripte (`preise_pruefen`, `seo_pruefen`, `links_pruefen`, `wortzahl`, `layout_anwenden --pruefen`) lesen
 die Umgebungsvariable `GW_WEB`, ebenso `werkzeuge/dev_router.php`. Das Installationspaket wird erst nach Freigabe gebaut.
+
+## Preistabellen auf dem Handy
+
+Bis 640 px Breite werden Preistabellen gestapelt: oben der Zeilenkopf (zum Beispiel „Großes Objekt, über 20 Wohneinheiten“),
+darunter je Spalte Beschriftung und Wert. Die Beschriftung setzt `werkzeuge/layout_anwenden.py` als `data-l` aus der
+Kopfzeile der Tabelle. Vorher liefen bis zu sieben Tabellen auf der Preisseite seitlich aus dem Bild (auch auf der
+jetzigen Seite). Gilt für `website/` und alle drei Entwürfe.
 
 ## Offene Punkte
 
